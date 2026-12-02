@@ -1,0 +1,18 @@
+{
+  "name": "AnimeCube",
+  "lang": "zh",
+  "versionCode": 1,
+  "nsfw": false,
+  "kind": "media",
+  "type": ["anime"],
+  "mediaApi": 1,
+  "broken": "animecube.live was redesigned in November 2026: /anime/<slug> pages and /api/anime/.../sources are gone, and episode sources now come from an obfuscated, token-gated API",
+  "upstream": {
+    "repo": "Spyou/zangetsu-providers",
+    "path": "providers/animecube.js",
+    "version": "1.0.5",
+    "commit": "1e4e39d",
+    "license": "MIT",
+    "author": "Spyou"
+  }
+}

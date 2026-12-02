@@ -1,0 +1,20 @@
+{
+  "hianime.js": {
+    "pkg": "en.hianime",
+    "version": "1.2.2",
+    "rewrite": { "https://hianime.at": "https://hianime.fm" },
+    "skip": {}
+  },
+  "anikoto.js": {
+    "pkg": "en.anikoto",
+    "version": "1.0.9",
+    "rewrite": { "https://anikototv.to": "https://anikototv.bz" },
+    "skip": {}
+  },
+  "animecube.js": {
+    "pkg": "zh.animecube",
+    "version": "1.0.5",
+    "rewrite": {},
+    "skip": {}
+  }
+}

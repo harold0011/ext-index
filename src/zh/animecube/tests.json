@@ -1,0 +1,113 @@
+{
+  "routes": [
+    {
+      "url": "https://animecube.live/",
+      "file": "fixtures/synthetic-home.html"
+    },
+    {
+      "url": "https://animecube.live/sitemap.xml",
+      "file": "fixtures/synthetic-sitemap.xml"
+    },
+    {
+      "url": "https://animecube.live/anime/soul-land-2",
+      "file": "fixtures/synthetic-anime-soul-land-2.html"
+    },
+    {
+      "url": "https://animecube.live/api/anime-sources-versions",
+      "file": "fixtures/synthetic-versions.json"
+    },
+    {
+      "url": "https://animecube.live/api/anime/soul-land-2/episode/soul-land-2-tab-1-ep-1/sources?v=v7k2x&primaryTabId=primary-1&seasonId=tab-1",
+      "file": "fixtures/synthetic-sources-ep1.json"
+    },
+    {
+      "url": "https://geo.dailymotion.com/video/k3PrivAteId.json?legacy=true&embedder=https%3A%2F%2Fanimecube.live%2Fanime%2Fsoul-land-2",
+      "file": "fixtures/synthetic-dailymotion-geo.json"
+    },
+    {
+      "url": "https://www.dailymotion.com/cdn/manifest/video/x8abc12.m3u8?sec=token",
+      "file": "fixtures/synthetic-dailymotion-master.m3u8"
+    },
+    {
+      "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v5rmbl",
+      "file": "fixtures/synthetic-rumble.json"
+    }
+  ],
+  "media": [
+    {
+      "name": "search matches every word against the sitemap slugs",
+      "call": "search",
+      "args": [
+        "soul land"
+      ],
+      "expect": {
+        "minResults": 2,
+        "firstTitleMatches": "^Soul Land 2$",
+        "count": 2
+      }
+    },
+    {
+      "name": "home builds sorted rows from the RSC cards",
+      "call": "getHome",
+      "expect": {
+        "minResults": 3,
+        "paths": {
+          "0.title": "New Episodes",
+          "0.items.0.id": "renegade-immortal",
+          "1.items.0.id": "renegade-immortal",
+          "2.items.length": 3
+        }
+      }
+    },
+    {
+      "name": "detail orders episodes by tab, then number",
+      "call": "getDetail",
+      "args": [
+        "soul-land-2"
+      ],
+      "expect": {
+        "titleMatches": "Peerless Tang Sect",
+        "hasEpisodes": true,
+        "count": 5,
+        "monotonic": true,
+        "paths": {
+          "episodes.0.url": "animecube://soul-land-2|soul-land-2-tab-1-ep-1",
+          "episodes.3.url": "animecube://soul-land-2|soul-land-2-tab-2-ep-1",
+          "year": 2023
+        }
+      }
+    },
+    {
+      "name": "episode 1: Dailymotion renditions up to 1080p, then Rumble",
+      "call": "getVideoSources",
+      "args": [
+        "animecube://soul-land-2|soul-land-2-tab-1-ep-1"
+      ],
+      "expect": {
+        "minResults": 6,
+        "someHls": true,
+        "headersHaveReferer": true,
+        "paths": {
+          "0.quality": "1080p",
+          "0.url": "https://vod1.cf.dmcdn.net/sec2(token)/video/fmp4/x8abc12/h264_aac_fhd/1/manifest.m3u8",
+          "2.quality": "480p",
+          "3.container": "hls",
+          "4.container": "mp4"
+        }
+      }
+    },
+    {
+      "name": "a malformed episode URL fails clearly",
+      "call": "getVideoSources",
+      "args": [
+        "animecube://soul-land-2"
+      ],
+      "expect": {
+        "error": "bad episode url"
+      }
+    }
+  ],
+  "mediaLive": {
+    "query": "soul land"
+  }
+}

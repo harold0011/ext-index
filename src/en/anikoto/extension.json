@@ -1,0 +1,17 @@
+{
+  "name": "AniKoto",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "kind": "media",
+  "type": ["anime"],
+  "mediaApi": 1,
+  "upstream": {
+    "repo": "Spyou/zangetsu-providers",
+    "path": "providers/anikoto.js",
+    "version": "1.0.9",
+    "commit": "1e4e39d",
+    "license": "MIT",
+    "author": "Spyou"
+  }
+}

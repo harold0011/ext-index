@@ -1,0 +1,17 @@
+{
+  "name": "HiAnime",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "kind": "media",
+  "type": ["anime"],
+  "mediaApi": 1,
+  "upstream": {
+    "repo": "Spyou/zangetsu-providers",
+    "path": "providers/hianime.js",
+    "version": "1.2.2",
+    "commit": "1e4e39d",
+    "license": "MIT",
+    "author": "Spyou"
+  }
+}
