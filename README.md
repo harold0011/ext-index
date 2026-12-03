@@ -7,18 +7,30 @@ each built into a single JavaScript file; media (anime) sources share a small ru
 Not affiliated with Tachiyomi, Mihon, TachiyomiJ2K, Keiyoushi or any app that can read this index. This repository
 hosts code only: it does not host, store or distribute any manga, anime or other content.
 
-## Using the repository
+## Repository URLs
 
-Add one of these URLs as an extension repository in a compatible app. The Publish workflow rebuilds them on the `repo`
-branch on every push to `main`:
+Paste a URL into a compatible app's repository settings. Each list is maintained by its own project; this repository
+only builds the first two.
 
-```
-https://raw.githubusercontent.com/harold0011/ext-index/repo/index.json   (manga)
-https://raw.githubusercontent.com/harold0011/ext-index/repo/media.json   (media)
-```
+| What | Format | URL |
+| --- | --- | --- |
+| **Manga (this repo)** | JS extension index | `https://raw.githubusercontent.com/harold0011/ext-index/repo/index.json` |
+| **Anime (this repo)** | media index | `https://raw.githubusercontent.com/harold0011/ext-index/repo/media.json` |
+| Aidoku community sources | Aidoku source list (`.aix`) | `https://aidoku-community.github.io/sources/index.min.json` |
+| Keiyoushi extensions | Mihon/Tachiyomi APK repo (Android) | `https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json` |
 
-Each index entry lists the script file, its SHA-256 (the app refuses a file that does not match),
-the host API level it needs, and the sources it contains with their IDs.
+- **JS and media indexes:** read by apps that run extensions in an embedded JS engine (iOS, Android and desktop).
+- **Aidoku source lists:** for apps that load Aidoku `.aix` packages.
+- **APK repos:** Android only.
+
+The third-party lists are linked as published by their projects ([aidoku-community/sources](https://github.com/aidoku-community/sources),
+[keiyoushi/extensions](https://github.com/keiyoushi/extensions)); report problems with them there.
+
+## How this repository works
+
+The Publish workflow rebuilds the `repo` branch on every push to `main`. Each index entry lists the script file, its
+SHA-256 (the app refuses a file that does not match), the host API level it needs, and the sources it contains with
+their IDs.
 
 ## Layout
 
