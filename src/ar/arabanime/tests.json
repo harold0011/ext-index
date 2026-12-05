@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://www.arabanime.net/searchq",
+      "file": "fixtures/arabanime-searchq.html"
+    },
+    {
+      "url": "https://www.arabanime.net/show-251/one-piece-movie-1",
+      "file": "fixtures/arabanime-show-251-one-piece-movie-1.html"
+    },
+    {
+      "url": "https://www.arabanime.net/watch-251/one-piece-movie-1/1",
+      "file": "fixtures/arabanime-one-piece-movie-1-1.html"
+    },
+    {
+      "url": "https://www.arabanime.net/multi?vid=TlRVd01RPT0=",
+      "file": "fixtures/arabanime-multi-TlRVd01RPT0.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?s=TlRVMU5UVXhPVE0xT1RZNU5RPT0=&ac=2",
+      "file": "fixtures/arabanime-embed-TlRVMU5UVXhPVE0xT1RZ.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?md=eyI2IjoiaHR0cDpcL1wvd3d3Lm1lZGlhZmlyZS5jb21cLz9scWZqNmRmYmtveXlwNDQifQ==",
+      "file": "fixtures/arabanime-embed-eyI2IjoiaHR0cDpcL1wv.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?ms=aHR0cHM6Ly9hbnNsYXllci5jb20vYW5pbWUvcHVibGljL3ZxLnBocD9mPW9uZV9waWVjZV9tb3ZpZV8wMV90aGVfZ3JlYXRfZ29sZF9waXJhdGUmZT0xfGIyNQ==",
+      "file": "fixtures/arabanime-embed-aHR0cHM6Ly9hbnNsYXll.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?md=WyJodHRwczpcL1wvd3d3Lm1lZGlhZmlyZS5jb21cL2ZpbGVcL2VhamN0cmdnbjExcWdleCIsImh0dHBzOlwvXC93d3cubWVkaWFmaXJlLmNvbVwvZmlsZVwvZ3dyampkcjc3eXU0YWs5Il0=",
+      "file": "fixtures/arabanime-embed-WyJodHRwczpcL1wvd3d3.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?md=WyJodHRwczpcL1wvd3d3Lm1lZGlhZmlyZS5jb21cL2ZpbGVcL3UwcmN6Zm5xN3N6dWsyYlwvW0FuaW1lZmlyZS5vcmddK09uZStQaWVjZStNb3ZpZSswMStIRC5tcDRcL2ZpbGUiLCJodHRwczpcL1wvd3d3Lm1lZGlhZmlyZS5jb21cL2ZpbGVcL2lvZGJvYzd0MHA3MWd2cFwvW0FuaW1lZmlyZS5vcmddK09uZStQaWVjZStNb3ZpZSswMStTRC5tcDRcL2ZpbGUiXQ==",
+      "file": "fixtures/arabanime-embed-WyJodHRwczpcL1wvd3d3-2.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?o=TVRVd01EUTFOVEV4TVRJMU53PT0=",
+      "file": "fixtures/arabanime-embed-TVRVd01EUTFOVEV4TVRJ.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?o=TVRZNE5qY3pNalUwTURVMU1RPT0=",
+      "file": "fixtures/arabanime-embed-TVRZNE5qY3pNalUwTURV.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?o=TWpBMU1qTXpOek13TmpJNE9BPT0=",
+      "file": "fixtures/arabanime-embed-TWpBMU1qTXpOek13TmpJ.html"
+    },
+    {
+      "url": "https://www.arabanime.net/show-4680/sousou-no-frieren",
+      "file": "fixtures/arabanime-show-4680-sousou-no-frieren.html"
+    },
+    {
+      "url": "https://www.arabanime.net/watch-4680/sousou-no-frieren/1",
+      "file": "fixtures/arabanime-sousou-no-frieren-1.html"
+    },
+    {
+      "url": "https://www.arabanime.net/multi?vid=T0RBNE16RT0=",
+      "file": "fixtures/arabanime-multi-T0RBNE16RT0.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?sa=ZXlKelpDSTZJbWgwZEhCek9sd3ZYQzl6WlhKMlpYSXVjMkZ1YVcxbExtNWxkRnd2Vm1sa1pXOWNMekV4TXpVeVhDOHhVMFF1YlhBMElpd2lhR1FpT2lKb2RIUndjenBjTDF3dmMyVnlkbVZ5TG5OaGJtbHRaUzV1WlhSY0wxWnBaR1Z2WEM4eE1UTTFNbHd2TVM1dGNEUWlmUT09",
+      "file": "fixtures/arabanime-embed-ZXlKelpDSTZJbWgwZEhC.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?md=eyI2IjoiaHR0cHM6XC9cL3d3dy5tZWRpYWZpcmUuY29tXC9maWxlXC93aGVmbW10dnp3MGRuMG4ifQ==",
+      "file": "fixtures/arabanime-embed-eyI2IjoiaHR0cHM6XC9c.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?md=WyJodHRwczpcL1wvd3d3Lm1lZGlhZmlyZS5jb21cL2ZpbGVcL3A2ZWhxMDkzaXZpMmwzcCIsImh0dHBzOlwvXC93d3cubWVkaWFmaXJlLmNvbVwvZmlsZVwvazVwYXZqcGczenM4NzNvIiwiaHR0cHM6XC9cL3d3dy5tZWRpYWZpcmUuY29tXC9maWxlXC94czd6ZXR6em93dHgxYmoiXQ==",
+      "file": "fixtures/arabanime-embed-WyJodHRwczpcL1wvd3d3-3.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?md=WyJodHRwczpcL1wvd3d3Lm1lZGlhZmlyZS5jb21cL2ZpbGVcL2c4Nmk0M294emFrbmxkZFwvW0FuaW1lZmlyZS5vcmddK1NORitFUCswMStGSEQubXA0XC9maWxlIiwiaHR0cHM6XC9cL3d3dy5tZWRpYWZpcmUuY29tXC9maWxlXC90MDYyMWdlcTA1NTY4eHBcL1tBbmltZWZpcmUub3JnXStTTkYrRVArMDErSEQubXA0XC9maWxlIiwiaHR0cHM6XC9cL3d3dy5tZWRpYWZpcmUuY29tXC9maWxlXC8xMHVneDY2cDkydWtwbm1cL1tBbmltZWZpcmUub3JnXStTTkYrRVArMDErU0QubXA0XC9maWxlIl0=",
+      "file": "fixtures/arabanime-embed-WyJodHRwczpcL1wvd3d3-4.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?o=TmpRek5UY3pPVGt5T1RJNE53PT0=",
+      "file": "fixtures/arabanime-embed-TmpRek5UY3pPVGt5T1RJ.html"
+    },
+    {
+      "url": "https://www.arabanime.net/embed?o=TmprMk1qRXdOak16Tnpnek1nPT0=",
+      "file": "fixtures/arabanime-embed-TmprMk1qRXdOak16Tnpn.html"
+    }
+  ],
+  "media": [
+    {
+      "name": "search finds One Piece",
+      "call": "search",
+      "args": ["One Piece", 1],
+      "expect": { "minResults": 1, "firstTitleMatches": "One Piece" }
+    },
+    {
+      "name": "detail includes ordered episodes",
+      "call": "getDetail",
+      "args": ["https://www.arabanime.net/show-4680/sousou-no-frieren"],
+      "expect": { "titleMatches": "Frieren", "hasEpisodes": true, "count": 28, "monotonic": true }
+    },
+    {
+      "name": "episode resolves direct MP4 qualities",
+      "call": "getVideoSources",
+      "args": ["https://www.arabanime.net/watch-4680/sousou-no-frieren/1"],
+      "expect": { "count": 2, "headersHaveReferer": true, "paths": { "0.container": "mp4", "0.kind": "sub", "1.container": "mp4" } }
+    }
+  ],
+  "mediaLive": {
+    "query": "Frieren"
+  }
+}

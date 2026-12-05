@@ -1,0 +1,17 @@
+{
+  "name": "ArabAnime",
+  "lang": "ar",
+  "versionCode": 1,
+  "nsfw": false,
+  "kind": "media",
+  "type": ["anime"],
+  "mediaApi": 1,
+  "upstream": {
+    "repo": "yuzono/anime-extensions",
+    "path": "src/ar/arabanime",
+    "version": "3",
+    "commit": "959d81c",
+    "license": "Apache-2.0",
+    "author": "Yuzono contributors"
+  }
+}
