@@ -7,6 +7,19 @@ each built into a single JavaScript file; media (anime) sources share a small ru
 Not affiliated with Tachiyomi, Mihon, TachiyomiJ2K, Keiyoushi or any app that can read this index. This repository
 hosts code only: it does not host, store or distribute any manga, anime or other content.
 
+## What is available
+
+The repository currently contains **33 extension packages**:
+
+| Kind | Published | Languages | Notes |
+| --- | ---: | --- | --- |
+| Manga | **23** | English, Spanish, multilingual | Includes MangaDex (62 language sources), MangaFire (7), Kagane (18), and Comick |
+| Anime / media | **9** | Arabic, English, Spanish | Search, details, episodes and playable streams |
+| Unpublished experiments | **1** | Chinese | AnimeCube is retained for fixtures and compatibility work but is marked broken and excluded from `media.json` |
+
+See **[SOURCES.md](SOURCES.md)** for the complete table of every package, its language, upstream,
+porting status, test coverage, and known limitations.
+
 ## Repository URLs
 
 Paste a URL into a compatible app's repository settings. Each list is maintained by its own project; this repository
@@ -64,6 +77,9 @@ Ports of keiyoushi sources are welcome, and original sources within the rules. R
 **[CONTRIBUTING.md](CONTRIBUTING.md)** first: what is accepted, licensing, content rules, the
 pull request checklist and how review works. A source that stopped working can be reported with
 the "Broken source" issue form.
+
+Agents and automated contributors must also follow **[AGENTS.md](AGENTS.md)**. It records the
+compatibility, testing, source-layout, commit-identity, and publishing rules that must survive across sessions.
 
 ## Developing
 

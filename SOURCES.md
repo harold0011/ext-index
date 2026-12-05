@@ -1,4 +1,8 @@
-# Ported sources
+# Source catalog
+
+Current inventory: **23 manga extensions**, **9 published media sources**, and **1 unpublished broken media
+experiment** (33 packages total). The tables below are the canonical human-readable inventory; the generated
+`dist/index.json` and `dist/media.json` remain the publishing authority.
 
 Every extension here was ported by hand from
 [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source). The commit column is
@@ -22,7 +26,7 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | `sdk/themes/mangathemesia` | `lib-multisrc/mangathemesia` | `d9420cd1` | `en.asterscans` |
 | `sdk/themes/mmrcms` | `lib-multisrc/mmrcms` | `d9420cd1` | `en.readcomicsonline` |
 
-## Extensions
+## Manga extensions (23 published)
 
 | Extension | Package | Upstream path | Theme / libs | Commit | Status |
 |---|---|---|---|---|---|
@@ -50,7 +54,7 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | Rakuen Translations | `es.rakuentranslations` | `src/es/rakuentranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 | Uchuujin Projects | `es.uchuujinprojects` | `src/es/uchuujinprojects` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 
-## Media sources
+## Media sources (9 published, 1 unpublished)
 
 Ports of [Spyou/zangetsu-providers](https://github.com/Spyou/zangetsu-providers) (MIT, (c) Spyou)
 at commit `1e4e39d`, published in `media.json` (mediaApi 1). See
