@@ -162,9 +162,14 @@ function rootOf(node) {
 
 /** Resolves `relative` against `base` like Jsoup's `StringUtil.resolve` (WHATWG URL rules here). */
 export function resolveUrl(base, relative) {
-  // SwiftSoup resolves with Foundation's URL(string:relativeTo:), which rejects surrounding
-  // whitespace (Jsoup trims it). Mirror the app; the SDK's absUrl retries with the trimmed value.
-  if (/^\s|\s$/.test(relative)) return "";
+  // SwiftSoup resolves with Foundation's URL(string:relativeTo:), which rejects whitespace
+  // (Jsoup trims it, and tolerates an internal space in a multi-value attribute like srcset,
+  // since Android's absUrl runs on java.net.URL, which does not percent-encode it). WHATWG's URL
+  // would silently percent-encode an internal space instead of rejecting it, corrupting a
+  // srcset's "<url> <descriptor>" pairs before getSrcSetImage can split on the space. Rejecting
+  // on any whitespace, not just leading/trailing, sends both cases through the SDK's own
+  // HttpUrl.parse retry, which preserves the value unchanged like Jsoup does.
+  if (/\s/.test(relative)) return "";
   const cleaned = relative;
   try {
     return base ? new URL(cleaned, base).toString() : new URL(cleaned).toString();

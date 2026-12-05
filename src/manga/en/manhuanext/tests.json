@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://manhuanext.com/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://manhuanext.com/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/",
+      "file": "fixtures/the_yellow_haired_villain_in_the_female.html"
+    },
+    {
+      "url": "https://manhuanext.com/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://manhuanext.com/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/chapter-1/",
+      "file": "fixtures/chapter_1.html"
+    },
+    {
+      "url": "https://manhuanext.com/manga/",
+      "file": "fixtures/manga.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "The Yellow-Haired Villain in the Female Main Character’s Novel Wants Happiness",
+        "mangas.0.url": "/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "yellow"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "The Yellow-Haired Villain in the Female Main Character’s Novel Wants Happiness",
+        "mangas.0.url": "/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "The Yellow-Haired Villain in the Female Main Character’s Novel Wants Happiness",
+        "author": "You and I are not fish",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 94,
+        "0.name": "Chapter 94",
+        "0.url": "/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/chapter-94/"
+      }
+    },
+    {
+      "name": "pages /manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/chapter-1/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/chapter-1/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 61,
+        "0.imageUrl": "https://manhuanext.com/wp-content/uploads/WP-manga/data/manga_68683c59087bc/9b526e0acb013314043ad56fce07a840/01.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

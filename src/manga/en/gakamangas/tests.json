@@ -1,0 +1,110 @@
+{
+  "routes": [
+    {
+      "url": "https://gakamangas.com/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://gakamangas.com/manga/the-anime-geniuses-meet/",
+      "file": "fixtures/the_anime_geniuses_meet.html"
+    },
+    {
+      "url": "https://gakamangas.com/manga/the-anime-geniuses-meet/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://gakamangas.com/manga/the-anime-geniuses-meet/chapter-28/",
+      "file": "fixtures/chapter_28.html"
+    },
+    {
+      "url": "https://gakamangas.com/manga/",
+      "file": "fixtures/manga.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 11,
+        "mangas.0.title": "The anime geniuses meet",
+        "mangas.0.url": "/manga/the-anime-geniuses-meet/",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "what"
+      ],
+      "expect": {
+        "mangas.length": 11,
+        "mangas.0.title": "The anime geniuses meet",
+        "mangas.0.url": "/manga/the-anime-geniuses-meet/",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "details /manga/the-anime-geniuses-meet/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/the-anime-geniuses-meet/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "The anime geniuses meet",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/the-anime-geniuses-meet/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/the-anime-geniuses-meet/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 30,
+        "0.name": "Chapter 29",
+        "0.url": "/manga/the-anime-geniuses-meet/chapter-29/"
+      }
+    },
+    {
+      "name": "pages /manga/the-anime-geniuses-meet/chapter-28/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/the-anime-geniuses-meet/chapter-28/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 19,
+        "0.imageUrl": "https://gakamangas.com/wp-content/uploads/WP-manga/data/manga_59dde12f3cfea/e3ebc96ba59fe78eea2a9df63cdd897c/IMG_6956.PNG"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

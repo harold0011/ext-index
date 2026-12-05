@@ -1,0 +1,10 @@
+{
+  "name": "GakaMangas",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/gakamangas",
+    "commit": "75042c1e"
+  }
+}

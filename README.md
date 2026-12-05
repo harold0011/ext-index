@@ -9,11 +9,11 @@ hosts code only: it does not host, store or distribute any manga, anime or other
 
 ## What is available
 
-The repository currently contains **37 extension packages**:
+The repository currently contains **40 extension packages**:
 
 | Kind | Published | Languages | Notes |
 | --- | ---: | --- | --- |
-| Manga | **27** | English, Spanish, multilingual | Includes MangaDex (62 language sources), MangaFire (7), Kagane (18), and Comick |
+| Manga | **30** | English, Spanish, multilingual | Includes MangaDex (62 language sources), MangaFire (7), Kagane (18), and Comick |
 | Anime / media | **9** | Arabic, English, Spanish | Search, details, episodes and playable streams |
 | Unpublished experiments | **1** | Chinese | AnimeCube is retained for fixtures and compatibility work but is marked broken and excluded from `media.json` |
 

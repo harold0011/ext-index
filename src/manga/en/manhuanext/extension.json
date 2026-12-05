@@ -1,0 +1,10 @@
+{
+  "name": "Manhuanext",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/manhuanext",
+    "commit": "75042c1e"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "routes": [
+    {
+      "url": "https://s2read.com/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://s2read.com/manga/",
+      "file": "fixtures/manga.html"
+    },
+    {
+      "url": "https://s2read.com/manga/under-the-oak-tree-series/",
+      "file": "fixtures/under_the_oak_tree_series.html"
+    },
+    {
+      "url": "https://s2read.com/manga/under-the-oak-tree-series/chapter-170/",
+      "file": "fixtures/chapter_170.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Under the Oak Tree",
+        "mangas.0.url": "/manga/under-the-oak-tree-series/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "rabbit"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Under the Oak Tree",
+        "mangas.0.url": "/manga/under-the-oak-tree-series/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/under-the-oak-tree-series/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/under-the-oak-tree-series/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Under the Oak Tree",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/under-the-oak-tree-series/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/under-the-oak-tree-series/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 234,
+        "0.name": "Chapter 171",
+        "0.url": "/manga/under-the-oak-tree-series/chapter-171/"
+      }
+    },
+    {
+      "name": "pages /manga/under-the-oak-tree-series/chapter-170/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/under-the-oak-tree-series/chapter-170/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 14,
+        "0.imageUrl": "https://cdn-1.s2read.com/WP-manga/data/manga_e6e964d83b00c289e4ac25b3c1f44632/chapter_e6e964d83b00c289e4ac25b3c1f44632/ch_3b04ccc60aac07e246b093a21f918df2_0d9f7298af9103d9eaab7ec2ac3f7cef.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}
