@@ -27,6 +27,24 @@ Read this file before changing the repository. Also read `CONTRIBUTING.md` and t
 6. Add or update the source row in `SOURCES.md` and keep README counts accurate.
 7. Never publish a known-broken source. Mark it broken with a clear reason so the build excludes it.
 
+## When to act on "behind upstream"
+
+`npm run upstream` reporting a port as BEHIND is not itself a reason to touch it. Keiyoushi refactors
+constantly; most of that drift is Kotlin-internal (renamed imports, a callback shape, a helper moved into
+a shared library) and has no effect on a working port here.
+
+- **Shared themes** (`sdk/themes/madara`, `mangathemesia`, `mmrcms`): worth syncing opportunistically,
+  since one fix benefits every extension built on the theme. Still skip pure internal refactors with no
+  behavioral delta; only port the part of the diff that changes what the site actually does.
+- **Standalone sources** (their own Kotlin file, no theme): leave them alone. Do not re-port a source
+  just because upstream rewrote it, however large the diff. Only act when the port is actually broken —
+  it fails a fixture or live test, or the live site visibly misbehaves (wrong chapters, missing pages,
+  search returning nothing) — or when a user asks for the specific upstream feature.
+- If a large rewrite is reviewed and nothing in it fixes an actual bug here, record that it was checked
+  (update the recorded commit) without porting the rewrite, so it stops showing as BEHIND for no reason.
+- Working code that passes its tests and works live does not need upkeep merely to track upstream's Kotlin
+  style. Match effort to user-visible breakage, not to diff size.
+
 ## Required checks
 
 Use Node 24 or newer. Before committing, run at least:
