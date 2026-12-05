@@ -1,0 +1,55 @@
+{
+  "routes": [
+    {
+      "url": "https://animewave.to/filter?keyword=frieren&page=1",
+      "file": "fixtures/animewave-filter-frieren-1.html"
+    },
+    {
+      "url": "https://animewave.to/watch/frieren-beyond-journey-s-end-season-2-cp7ym",
+      "file": "fixtures/animewave-watch-frieren-beyond-journey-s-end-seaso.html"
+    },
+    {
+      "url": "https://animewave.to/ajax/episode/list/8384",
+      "file": "fixtures/animewave-list-8384.json"
+    },
+    {
+      "url": "https://animewave.to/ajax/server/list?servers=Q2k4TzNCbzlXMVpIWFpEZ2hZaUxLUG90b29GUTA5SG1MWmJoaU9ZSVYwZmxIQUdVZWNGcUhRc1I3MUVoakw1UHdEWXJiVXM1aFFYQkxTa1BvdGdFNyt5U3BXamMxSjZIc3ZraDlQQk41Mzh1Z0RLaW9PQmRjRVdHZzdFN044U25yQ0FRdmFZSVpNRU5iUW92OVdpdDVBPT0",
+      "file": "fixtures/animewave-server-list-Q2k4TzNCbzlXMVpIWFpE.json"
+    },
+    {
+      "url": "https://animewave.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrNHVJWFRVWWRWdU5JYnhuaU95bVRYSlZMaXo5bUsyZE14S0kwRGdRLzkyenVpN2tGZHR0S2dJeEY5S1VuQmNEQ0E9PQ",
+      "file": "fixtures/animewave-ajax-server-MTF1dkFtaW9BRTZPbzJJ.json"
+    },
+    {
+      "url": "https://vidtube.site/stream/s-2/163517/sub",
+      "file": "fixtures/vidtube-163517-sub.html"
+    },
+    {
+      "url": "https://vidtube.site/stream/getSources?id=172352&type=sub",
+      "file": "fixtures/vidtube-stream-getSources-172352-sub.json"
+    }
+  ],
+  "media": [
+    {
+      "name": "search finds Frieren",
+      "call": "search",
+      "args": ["frieren", 1],
+      "expect": { "minResults": 1, "firstTitleMatches": "Frieren" }
+    },
+    {
+      "name": "detail includes episodes",
+      "call": "getDetail",
+      "args": ["frieren-beyond-journey-s-end-season-2-cp7ym"],
+      "expect": { "titleMatches": "Frieren", "hasEpisodes": true, "count": 10, "malId": 59978, "monotonic": true }
+    },
+    {
+      "name": "episode resolves to HLS",
+      "call": "getVideoSources",
+      "args": ["anikoto://sub/Q2k4TzNCbzlXMVpIWFpEZ2hZaUxLUG90b29GUTA5SG1MWmJoaU9ZSVYwZmxIQUdVZWNGcUhRc1I3MUVoakw1UHdEWXJiVXM1aFFYQkxTa1BvdGdFNyt5U3BXamMxSjZIc3ZraDlQQk41Mzh1Z0RLaW9PQmRjRVdHZzdFN044U25yQ0FRdmFZSVpNRU5iUW92OVdpdDVBPT0/11/1/59978/1/1770433218"],
+      "expect": { "someHls": true, "headersHaveReferer": true, "subtitleLangs": ["English"] }
+    }
+  ],
+  "mediaLive": {
+    "query": "frieren"
+  }
+}

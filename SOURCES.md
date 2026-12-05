@@ -50,9 +50,13 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 Ports of [Spyou/zangetsu-providers](https://github.com/Spyou/zangetsu-providers) (MIT, (c) Spyou)
 at commit `1e4e39d`, published in `media.json` (mediaApi 1). See
 [docs/ADDING-A-MEDIA-SOURCE.md](docs/ADDING-A-MEDIA-SOURCE.md).
+AniWave and AnimeKai are test ports of the Apache-2.0-licensed
+[yuzono/anime-extensions](https://github.com/yuzono/anime-extensions) AniKoto theme family.
 
 | Source | Package | Upstream file | Version | Status |
 |---|---|---|---|---|
 | HiAnime | `en.hianime` | `providers/hianime.js` | 1.2.2 | ported; fixture, compat and live tests; site moved to hianime.fm (base-URL setting); streams from Zoko/VidPlay as HLS (TS segments, need the Referer), WebVTT subtitles |
 | AniKoto | `en.anikoto` | `providers/anikoto.js` | 1.0.9 | ported; fixture, compat and live tests; site moved to anikototv.bz (base-URL setting); MegaPlay/VidWish `enc` decrypted through the host's native AES; HLS (TS segments, need the Referer), WebVTT subtitles in up to nine languages |
+| AniWave (Unoriginal) | `en.aniwave` | `src/en/aniwave` | 4 | test port from yuzono/anime-extensions; shares the proven AniKoto-family parser and extractor; fixture and full live flow verified |
+| AnimeKai (Unoriginal) | `en.kotokai` | `src/en/kotokai` | 2 | test port from yuzono/anime-extensions; shares the proven AniKoto-family parser and extractor; fixture and full live flow verified |
 | AnimeCube | `zh.animecube` | `providers/animecube.js` | 1.0.5 | ported, **broken and not published**: animecube.live was redesigned (November 2026) and its sources API is now obfuscated and token-gated; synthetic fixtures (reconstructed from what v1.0.5 parses) and compat tests only |
