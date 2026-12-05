@@ -1,0 +1,35 @@
+{
+  "routes": [
+    {
+      "url": "https://www.beatz-anime.net/lista-animes/",
+      "file": "fixtures/beatz-anime-lista-animes.html"
+    },
+    {
+      "url": "https://www.beatz-anime.net/bd/sousou-no-frieren.html",
+      "file": "fixtures/beatz-anime-bd-sousou-no-frieren-html.html"
+    }
+  ],
+  "media": [
+    {
+      "name": "search filters the catalog for Frieren",
+      "call": "search",
+      "args": ["Frieren", 1],
+      "expect": { "minResults": 1, "firstTitleMatches": "Frieren" }
+    },
+    {
+      "name": "detail includes ordered episodes",
+      "call": "getDetail",
+      "args": ["https://www.beatz-anime.net/bd/sousou-no-frieren.html"],
+      "expect": { "titleMatches": "Frieren", "hasEpisodes": true, "count": 28, "monotonic": true }
+    },
+    {
+      "name": "episode returns the direct MKV file",
+      "call": "getVideoSources",
+      "args": ["https://bz.beatz-anime.net/d/BeatZ-Anime/Anime/Sousou%20no%20Frieren/%5BOne%20Fansub%5D%20Sousou%20no%20Frieren%20-%2001%20%5B1080p%5D.mkv"],
+      "expect": { "count": 1, "headersHaveReferer": true, "paths": { "0.container": "mkv", "0.quality": "1080p", "0.kind": "sub" } }
+    }
+  ],
+  "mediaLive": {
+    "query": "Frieren"
+  }
+}

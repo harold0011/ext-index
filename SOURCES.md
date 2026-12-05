@@ -61,6 +61,7 @@ AniWave, AnimeKai, Anichi and AnimeSogo are ports of the Apache-2.0-licensed
 | AnimeSogo | `en.animesogo` | `src/en/animesogo` | 2 | ported from yuzono/anime-extensions; fixture and full live flow verified with One Piece |
 | AnimeGG | `en.animegg` | `src/en/animegg` | 3 | standalone port from yuzono/anime-extensions; fixture and full live flow verified; sub and dub MP4 streams in four qualities |
 | ArabAnime | `ar.arabanime` | `src/ar/arabanime` | 3 | standalone port from yuzono/anime-extensions; fixture and full live flow verified with Frieren; direct Arabic-subbed MP4 streams in multiple qualities |
+| BeatZ Anime | `es.beatzanime` | `src/es/beatzanime` | 4 | standalone port from yuzono/anime-extensions; fixture and full live flow verified with Frieren; direct Spanish-subbed MKV files |
 | AniWave (Unoriginal) | `en.aniwave` | `src/en/aniwave` | 4 | test port from yuzono/anime-extensions; shares the proven AniKoto-family parser and extractor; fixture and full live flow verified |
 | AnimeKai (Unoriginal) | `en.kotokai` | `src/en/kotokai` | 2 | test port from yuzono/anime-extensions; shares the proven AniKoto-family parser and extractor; fixture and full live flow verified |
 | AnimeCube | `zh.animecube` | `providers/animecube.js` | 1.0.5 | ported, **broken and not published**: animecube.live was redesigned (November 2026) and its sources API is now obfuscated and token-gated; synthetic fixtures (reconstructed from what v1.0.5 parses) and compat tests only |
