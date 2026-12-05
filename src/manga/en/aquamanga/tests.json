@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://aquamanga.io/manga/?m_orderby=views",
+      "file": "fixtures/manga_views.html"
+    },
+    {
+      "url": "https://aquamanga.io/manga/",
+      "file": "fixtures/manga.html"
+    },
+    {
+      "url": "https://aquamanga.io/manga/?m_orderby=views&search=solo",
+      "file": "fixtures/manga_views_solo.html"
+    },
+    {
+      "url": "https://aquamanga.io/manga/solo-max-level-newbie/",
+      "file": "fixtures/solo_max_level_newbie.html"
+    },
+    {
+      "url": "https://aquamanga.io/manga/solo-max-level-newbie/chapter-1/",
+      "file": "fixtures/chapter_1.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 24,
+        "mangas.0.title": "Magic Emperor",
+        "mangas.0.url": "/manga/magic-emperor/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search solo",
+      "call": "search",
+      "args": [
+        1,
+        "solo"
+      ],
+      "expect": {
+        "mangas.length": 24,
+        "mangas.0.title": "Return of the Apocalypse-Class Death Knight",
+        "mangas.0.url": "/manga/return-of-the-apocalypse-class-death-knight/",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "details /manga/solo-max-level-newbie/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/solo-max-level-newbie/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Solo Max-Level Newbie",
+        "author": "Maslow, REDICE, WAN.Z",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters https://aquamanga.io/manga/solo-max-level-newbie/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/solo-max-level-newbie/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 290,
+        "0.name": "Chapter 289",
+        "0.url": "/manga/solo-max-level-newbie/chapter-289/"
+      }
+    },
+    {
+      "name": "pages https://aquamanga.io/manga/solo-max-level-newbie/chapter-1/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/solo-max-level-newbie/chapter-1/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 6,
+        "0.imageUrl": "https://aquamanga.io/wp-content/uploads/WP-manga/data//34e8acce6140cea89a23b6cfe904e063/01.webp"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

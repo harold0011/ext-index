@@ -1,6 +1,7 @@
 {
   "baseClass": "MangaThemesia",
+  "alternatives": ["MangaThemesiaAlt"],
   "upstream": "lib-multisrc/mangathemesia",
   "commit": "92906c0382",
-  "hint": "Common overrides: mangaUrlDirectory, datePattern, hasProjectPage, pageSelector, seriesDescriptionSelector."
+  "hint": "Common overrides: mangaUrlDirectory, datePattern, hasProjectPage, pageSelector, seriesDescriptionSelector. MangaThemesiaAlt is for sites whose manga URLs rotate a random numeric prefix."
 }

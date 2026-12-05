@@ -1,0 +1,10 @@
+{
+  "name": "Rizz Comic",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/rizzcomic",
+    "commit": "75042c1e"
+  }
+}

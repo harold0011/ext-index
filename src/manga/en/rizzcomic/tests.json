@@ -1,0 +1,55 @@
+{
+  "routes": [
+    {
+      "url": "https://rizzfables.com/Index/filter_series",
+      "file": "fixtures/filter_series.html"
+    },
+    {
+      "url": "https://rizzfables.com/Index/live_search",
+      "file": "fixtures/live_search.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 87,
+        "mangas.0.title": "Solo Farming In The Tower",
+        "mangas.0.url": "/series/solo-farming-in-the-tower/#70548",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "search tower 1",
+      "call": "search",
+      "args": [
+        1,
+        "tower"
+      ],
+      "expect": {
+        "mangas.length": 1,
+        "mangas.0.title": "Solo Farming In The Tower",
+        "mangas.0.url": "/series/solo-farming-in-the-tower/#70548",
+        "hasNextPage": false
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

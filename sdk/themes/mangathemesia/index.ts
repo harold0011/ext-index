@@ -6,4 +6,5 @@
 //     readonly baseUrl = "https://asterscans.com";
 //   }
 export * from "./mangathemesia";
+export * from "./mangathemesia-alt";
 export * from "./paid-chapters";

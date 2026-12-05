@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://tritinia.org/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://tritinia.org/manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/",
+      "file": "fixtures/31c3d92e_d3f3_48c9_b151_e3e2e627acdd.html"
+    },
+    {
+      "url": "https://tritinia.org/manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://tritinia.org/manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/ch-109/",
+      "file": "fixtures/ch_109.html"
+    },
+    {
+      "url": "https://tritinia.org/manga/",
+      "file": "fixtures/manga.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Back from the Grave",
+        "mangas.0.url": "/manga/2cead637-a3b9-46c1-97e8-25e72d22dcfd/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Lord of Money",
+        "author": "Mu Jang",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 109,
+        "0.name": "Ch. 109",
+        "0.url": "/manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/ch-109/"
+      }
+    },
+    {
+      "name": "pages /manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/ch-109/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/31c3d92e-d3f3-48c9-b151-e3e2e627acdd/ch-109/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 16,
+        "0.imageUrl": "https://tritinia.org/wp-content/uploads/WP-manga/data/manga_6019045ed61d7/584ef97cdab79c3a4a31d61ea32d01c1/107-000.jpg"
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "lord"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Back from the Grave",
+        "mangas.0.url": "/manga/2cead637-a3b9-46c1-97e8-25e72d22dcfd/",
+        "hasNextPage": true
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

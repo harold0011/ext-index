@@ -1,0 +1,10 @@
+{
+  "name": "Aqua Manga",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/aquamanga",
+    "commit": "75042c1e"
+  }
+}

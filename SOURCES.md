@@ -1,7 +1,7 @@
 # Source catalog
 
-Current inventory: **23 manga extensions**, **9 published media sources**, and **1 unpublished broken media
-experiment** (33 packages total). The tables below are the canonical human-readable inventory; the generated
+Current inventory: **27 manga extensions**, **9 published media sources**, and **1 unpublished broken media
+experiment** (37 packages total). The tables below are the canonical human-readable inventory; the generated
 `dist/index.json` and `dist/media.json` remain the publishing authority.
 
 Every extension here was ported by hand from
@@ -26,7 +26,7 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | `sdk/themes/mangathemesia` | `lib-multisrc/mangathemesia` | `92906c0382` | `en.asterscans` |
 | `sdk/themes/mmrcms` | `lib-multisrc/mmrcms` | `44249edaab` | `en.readcomicsonline` |
 
-## Manga extensions (23 published)
+## Manga extensions (27 published)
 
 | Extension | Package | Upstream path | Theme / libs | Commit | Status |
 |---|---|---|---|---|---|
@@ -48,6 +48,10 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | Manga Eclipse | `en.mangaeclipse` | `src/en/mangaeclipse` | `lib-multisrc/madara` (`sdk/themes/madara`) | `d9420cd1` | ported, fixture + live tests |
 | Rackus | `en.rackus` | `src/en/rackus` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `d9420cd1` | ported (versionId 3, as upstream; upstream's package is `en.pmscans`), fixture + live tests |
 | Madara Scans | `en.madarascans` | `src/en/madarascans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `d9420cd1` | ported, fixture + live tests; hides paid chapters by default (setting, `MangaThemesiaPaidChapterHelper`) |
+| TritiniaScans | `en.tritiniascans` | `src/en/tritiniascans` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; MangaAjax chapters |
+| Aqua Manga | `en.aquamanga` | `src/en/aquamanga` | `lib-multisrc/madara` (`sdk/themes/madara`, `MadaraNoAjax`) | `75042c1e` | ported, fixture + live tests; custom aqua-\* selectors, genre data fetched into its own cache (not the base theme's `GenreRoute[]` shape) |
+| Thunder Scans | `en.thunderscans` | `src/en/thunderscans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`, `MangaThemesiaAlt`) | `75042c1e` | ported, fixture + live tests; first use of the new `MangaThemesiaAlt` (rotating-slug) base; locked chapters render with a 🔒 prefix and a `#locked-<id>` url instead of 404ing |
+| Rizz Comic | `en.rizzcomic` | `src/en/rizzcomic` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`, `MangaThemesiaAlt`) | `75042c1e` | ported; browse/latest/search go through its own `live_search`/`filter_series` JSON API and have fixture + live tests; details/chapters (which need the site's own series page) are gated behind a redirect to an ad-link service that this sandbox's DNS can't resolve to verify — untested here, same caveat as a Cloudflare-gated source |
 | AnzManga | `es.anzmanga` | `src/es/anzmanga` | `lib-multisrc/mmrcms` (`sdk/themes/mmrcms`) | `75042c1e` | ported, fixture + full live flow verified; Google Drive chapter images are rewritten to the reliable googleusercontent host |
 | UnderTranslations | `es.undertranslations` | `src/es/undertranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 | Cerberus Series | `es.cerberusseries` | `src/es/cerberusseries` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified; upstream base URL includes `/wp` |

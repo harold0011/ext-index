@@ -1,0 +1,10 @@
+{
+  "name": "Thunder Scans",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/thunderscans",
+    "commit": "75042c1e"
+  }
+}
