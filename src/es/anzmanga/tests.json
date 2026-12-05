@@ -1,0 +1,89 @@
+{
+  "routes": [
+    {
+      "url": "https://www.anzmanga25.com/filterList?page=1&sortBy=views&asc=false",
+      "file": "fixtures/filterlist_views_false.html"
+    },
+    {
+      "url": "https://www.anzmanga25.com/manga/one-punchman",
+      "file": "fixtures/one_punchman.html"
+    },
+    {
+      "url": "https://www.anzmanga25.com/manga/one-punchman/308",
+      "file": "fixtures/308.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "One Punch-Man",
+        "mangas.0.url": "/manga/one-punchman",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/one-punchman",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/one-punchman",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "One Punch-Man",
+        "author": "One",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/one-punchman",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/one-punchman",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 332,
+        "0.name": "Capítulo 308: ",
+        "0.url": "/manga/one-punchman/308"
+      }
+    },
+    {
+      "name": "pages /manga/one-punchman/308",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/one-punchman/308",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 16,
+        "0.imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1UXBSnYWDJb3BLRlieNta_neGlRJgSJVngyKBulSU6fiUZNiuqvagxX2UE9BtzwDs13XREiNTeQCQud48C-A_FMTCSm50MuGXatD2pB5Pil3HbXFfvHZ3j77Yfwzkr0J15SQIGSZOcwtK8vaDE9XQNQC63JtY81jhk8Pf3UajfCobfKJFBdAw3oh8o9zm/s1600"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

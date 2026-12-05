@@ -1,0 +1,88 @@
+{
+  "routes": [
+    {
+      "url": "https://undertranslations.com/manga/?page=1&order=popular",
+      "file": "fixtures/manga_popular.html"
+    },
+    {
+      "url": "https://undertranslations.com/manga/el-duque-villano-condenado-por-su-hija-la-dama-de-hielo/",
+      "file": "fixtures/el_duque_villano_condenado_por_su_hija_l.html"
+    },
+    {
+      "url": "https://undertranslations.com/duque-villano-capitulo-7-2/",
+      "file": "fixtures/duque_villano_capitulo_7_2.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "El Duque Villano Condenado por su Hija, la ‘Dama de Hielo’",
+        "mangas.0.url": "/manga/el-duque-villano-condenado-por-su-hija-la-dama-de-hielo/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/el-duque-villano-condenado-por-su-hija-la-dama-de-hielo/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/el-duque-villano-condenado-por-su-hija-la-dama-de-hielo/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "El Duque Villano Condenado por su Hija, la ‘Dama de Hielo’",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/el-duque-villano-condenado-por-su-hija-la-dama-de-hielo/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/el-duque-villano-condenado-por-su-hija-la-dama-de-hielo/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 13,
+        "0.name": "Capítulo 7.2",
+        "0.url": "/duque-villano-capitulo-7-2/"
+      }
+    },
+    {
+      "name": "pages /duque-villano-capitulo-7-2/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/duque-villano-capitulo-7-2/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 22,
+        "0.imageUrl": "https://undertranslations.com/wp-content/uploads/2026/11/0000000.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -44,6 +44,8 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | Manga Eclipse | `en.mangaeclipse` | `src/en/mangaeclipse` | `lib-multisrc/madara` (`sdk/themes/madara`) | `d9420cd1` | ported, fixture + live tests |
 | Rackus | `en.rackus` | `src/en/rackus` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `d9420cd1` | ported (versionId 3, as upstream; upstream's package is `en.pmscans`), fixture + live tests |
 | Madara Scans | `en.madarascans` | `src/en/madarascans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `d9420cd1` | ported, fixture + live tests; hides paid chapters by default (setting, `MangaThemesiaPaidChapterHelper`) |
+| AnzManga | `es.anzmanga` | `src/es/anzmanga` | `lib-multisrc/mmrcms` (`sdk/themes/mmrcms`) | `75042c1e` | ported, fixture + full live flow verified; Google Drive chapter images are rewritten to the reliable googleusercontent host |
+| UnderTranslations | `es.undertranslations` | `src/es/undertranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 
 ## Media sources
 

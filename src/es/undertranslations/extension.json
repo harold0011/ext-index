@@ -1,0 +1,10 @@
+{
+  "name": "UnderTranslations",
+  "lang": "es",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/es/undertranslations",
+    "commit": "75042c1e"
+  }
+}
