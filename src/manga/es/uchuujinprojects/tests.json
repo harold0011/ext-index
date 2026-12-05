@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "url": "https://uchuujinmangas.com/manga/?page=1&order=popular",
+      "file": "fixtures/manga_popular.html"
+    },
+    {
+      "url": "https://uchuujinmangas.com/manga/fragante/",
+      "file": "fixtures/fragante.html"
+    },
+    {
+      "url": "https://uchuujinmangas.com/2026/12/02/kao-capitulo-208/",
+      "file": "fixtures/kao_capitulo_208.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "La Elegante Flor Florece con Dignidad",
+        "mangas.0.url": "/manga/fragante/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "mangaUpdate /manga/fragante/",
+      "call": "mangaUpdate",
+      "args": [
+        {
+          "url": "/manga/fragante/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "manga.title": "La Elegante Flor Florece con Dignidad",
+        "manga.author": "MIKAMI Saka",
+        "manga.status": 1,
+        "chapters.length": 231,
+        "chapters.0.name": "Capítulo 208 - Disciplina y Amabilidad.",
+        "chapters.0.url": "/2026/12/02/kao-capitulo-208/"
+      }
+    },
+    {
+      "name": "pages /2026/12/02/kao-capitulo-208/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/2026/12/02/kao-capitulo-208/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 31,
+        "0.imageUrl": "https://img.uchuujinmangas.com/2026/12/KaoC208-1.webp"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

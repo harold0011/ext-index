@@ -1,0 +1,10 @@
+{
+  "name": "Uchuujin Projects",
+  "lang": "es",
+  "versionCode": 1,
+  "nsfw": true,
+  "upstream": {
+    "path": "src/es/uchuujinprojects",
+    "commit": "75042c1e"
+  }
+}
