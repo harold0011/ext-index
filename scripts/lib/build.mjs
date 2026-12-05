@@ -13,6 +13,21 @@ import { LoadedMedia, MEDIA_API, PRELUDE_FILE } from "./media-runner.mjs";
 
 export const isMedia = (meta) => meta?.kind === "media";
 
+/**
+ * esbuild labels bundled modules with their repository path. Keep those labels on the historical
+ * `src/<lang>/<name>/...` shape so a contributor-only move between kind directories does not
+ * change the published script bytes, SHA-256 or required versionCode.
+ */
+async function normalizeSourcePathComments(outfile) {
+  const code = await readFile(outfile, "utf8");
+  const normalized = normalizeSourcePaths(code);
+  if (normalized !== code) await writeFile(outfile, normalized);
+}
+
+export function normalizeSourcePaths(code) {
+  return code.replace(/^(\s*\/\/\s+)src\/(?:manga|media)\//gm, "$1src/");
+}
+
 /** Loads a built bundle with a stub host and returns what each source says about itself. */
 export function describeSources(code, pkg) {
   const stubHost = {
@@ -29,7 +44,7 @@ export function describeSources(code, pkg) {
   return { api: exported.api, sources: exported.sources.map((_, index) => JSON.parse(exported.describe(index))) };
 }
 
-/** Copies src/<lang>/<name>/icon.png to dist/icon/<pkg>.png; returns its path relative to the index. */
+/** Copies a source's icon.png to dist/icon/<pkg>.png; returns its path relative to the index. */
 async function copyIcon(extension) {
   const source = path.join(extension.dir, "icon.png");
   try {
@@ -76,6 +91,7 @@ async function buildMediaExtension(extension, meta) {
     banner: { js: `// ${meta.name} ${meta.versionCode}, a media source (mediaApi ${MEDIA_API}).${upstream}` },
     logLevel: "warning",
   });
+  await normalizeSourcePathComments(outfile);
   const code = await readFile(outfile);
   const description = describeMedia(code.toString("utf8"), extension.pkg, extension.name);
   if (description.format !== "sdk") throw new Error(`${extension.pkg}: the bundle does not export defineMediaExtension(...)`);
@@ -120,6 +136,7 @@ export async function buildExtension(extension) {
     banner: { js: `// ${meta.name} ${meta.versionCode}, ported from keiyoushi/extensions-source (Apache-2.0).` },
     logLevel: "warning",
   });
+  await normalizeSourcePathComments(outfile);
   const code = await readFile(outfile);
   const { api, sources } = describeSources(code.toString("utf8"), extension.pkg);
   const icon = await copyIcon(extension);

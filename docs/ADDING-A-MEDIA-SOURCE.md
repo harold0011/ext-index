@@ -30,7 +30,7 @@ On top of [CONTRIBUTING.md](../CONTRIBUTING.md):
 ## The layout
 
 ```
-src/<lang>/<site>/
+src/media/<lang>/<site>/
   extension.json   name, lang, versionCode, nsfw, "kind": "media", type, mediaApi, upstream
   index.ts         the MediaSource subclass: one method per app call; fetches, delegates
   api.ts           pure request building: URLs, headers, the episode-URL format
@@ -134,7 +134,7 @@ fix.
 
 1. Copy the provider into `test/compat/zangetsu/` **unchanged**, and add it to `compat.json` with
    its version.
-2. `npm run new` is for manga; create `src/<lang>/<site>/` by hand from an existing media port.
+2. `npm run new` is for manga; create `src/media/<lang>/<site>/` by hand from an existing media port.
 3. Every `.ts` file's first line says what the file is and ends with the credit, for example
    `// HiAnime parsing: …. Port of Spyou/zangetsu-providers providers/hianime.js v1.2.2 (MIT, (c) Spyou).`
    `npm run validate` checks the path, version and `MIT, (c) Spyou`.

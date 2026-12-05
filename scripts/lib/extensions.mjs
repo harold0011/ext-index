@@ -8,27 +8,54 @@ export const srcDir = path.join(root, "src");
 export const distDir = path.join(root, "dist");
 export const themesDir = path.join(root, "sdk/themes");
 
-/** Every `src/<lang>/<name>/` with an extension.json, sorted by package name. */
+/**
+ * Every extension in the contributor-facing kind layout, plus the legacy layout during migration:
+ * `src/<kind>/<lang>/<name>/` or `src/<lang>/<name>/`.
+ *
+ * Package IDs deliberately remain `<lang>.<name>` so moving a source never changes its published
+ * script, icon, index entry or consumer URL.
+ */
 export function findExtensions() {
   const found = [];
-  for (const lang of readdirSync(srcDir)) {
-    const langDir = path.join(srcDir, lang);
-    if (!statSync(langDir).isDirectory()) continue;
+  const seen = new Set();
+  const addLanguageDirectory = (langDir, lang, kind = null) => {
+    if (!existsSync(langDir) || !statSync(langDir).isDirectory()) return;
     for (const name of readdirSync(langDir)) {
       const dir = path.join(langDir, name);
-      if (existsSync(path.join(dir, "extension.json"))) found.push({ pkg: `${lang}.${name}`, lang, name, dir });
+      if (!existsSync(path.join(dir, "extension.json"))) continue;
+      const pkg = `${lang}.${name}`;
+      if (seen.has(pkg)) throw new Error(`Duplicate extension package '${pkg}' in the source tree`);
+      seen.add(pkg);
+      found.push({ pkg, lang, name, kind, dir });
     }
+  };
+
+  for (const kind of ["manga", "media"]) {
+    const kindDir = path.join(srcDir, kind);
+    if (!existsSync(kindDir)) continue;
+    for (const lang of readdirSync(kindDir)) addLanguageDirectory(path.join(kindDir, lang), lang, kind);
+  }
+
+  // Keep accepting the old layout so branches and in-flight contributor work do not break.
+  for (const lang of readdirSync(srcDir)) {
+    if (lang === "manga" || lang === "media") continue;
+    addLanguageDirectory(path.join(srcDir, lang), lang);
   }
   return found.sort((a, b) => a.pkg.localeCompare(b.pkg));
 }
 
 /**
- * Resolves what a person typed (`en.mangahere`, `mangahere`, `src/en/mangahere`) to one extension.
+ * Resolves what a person typed (`en.mangahere`, `mangahere`, `src/manga/en/mangahere`, or a
+ * legacy `src/en/mangahere` path) to one extension.
  * Throws with the close matches when it is ambiguous or unknown.
  */
 export function resolveExtension(query) {
   const all = findExtensions();
-  const cleaned = query.replace(/\/+$/, "").replace(/^(\.\/)?src\//, "").replace("/", ".");
+  const cleaned = query
+    .replace(/\/+$/, "")
+    .replace(/^(\.\/)?src\//, "")
+    .replace(/^(manga|media)\//, "")
+    .replaceAll("/", ".");
   const exact = all.find((extension) => extension.pkg === cleaned);
   if (exact) return exact;
   const byName = all.filter((extension) => extension.name === cleaned);

@@ -5,10 +5,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { before, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { build } from "../../../scripts/lib/build.mjs";
-import { createHost } from "../../../scripts/lib/host/fake-host.mjs";
-import { LoadedExtension } from "../../../scripts/lib/runner.mjs";
-import { generateId } from "../../../scripts/source-id.mjs";
+import { build } from "../../../../scripts/lib/build.mjs";
+import { createHost } from "../../../../scripts/lib/host/fake-host.mjs";
+import { LoadedExtension } from "../../../../scripts/lib/runner.mjs";
+import { generateId } from "../../../../scripts/source-id.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => readFileSync(path.join(dir, "fixtures", name), "utf8");

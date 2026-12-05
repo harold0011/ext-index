@@ -21,7 +21,7 @@ export function standaloneFiles({ header, className, sourceFields, langsConst, s
 //
 // The flow only: each call builds its URL in api.ts, fetches it with this.client and hands the
 // response to parse.ts. Filters are in filters.ts, settings in settings.ts. Each method links to
-// the section of ${DOCS} that explains it; src/en/weebcentral is a finished example.
+// the section of ${DOCS} that explains it; src/manga/en/weebcentral is a finished example.
 import {
   defineExtension,
   Fetch,

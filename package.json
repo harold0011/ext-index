@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit -p .",
     "test": "npm run test:sdk && npm run test:unit && node scripts/test.mjs && npm run test:compat",
     "test:sdk": "node --test \"sdk/test/**/*.test.mjs\"",
-    "test:unit": "node --test \"src/**/*.test.mjs\"",
+    "test:unit": "node --test \"src/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
     "test:ext": "node scripts/test.mjs",
     "test:compat": "node scripts/compat.mjs",
     "validate": "node scripts/validate.mjs",

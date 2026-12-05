@@ -4,7 +4,7 @@ How a TypeScript port becomes a script the apps run, what the apps provide, and 
 tooling fits in. For the step-by-step guide, see [ADDING-A-SOURCE.md](ADDING-A-SOURCE.md).
 
 ```
-src/<lang>/<name>/index.ts ──► esbuild ──► dist/<pkg>.js ──► CI ──► repo branch ──► apps
+src/<kind>/<lang>/<name>/index.ts ──► esbuild ──► dist/<pkg>.js ──► CI ──► repo branch ──► apps
         │                                     │                      (index.json,
         ├─ @sdk               (sdk/src)       │                       scripts, icons)
         └─ @sdk/themes/<x>    (sdk/themes)    └─► Node harness (scripts/) for tests and debugging
@@ -18,7 +18,7 @@ src/<lang>/<name>/index.ts ──► esbuild ──► dist/<pkg>.js ──► C
 | Runtime | `sdk/src/runtime.ts` | `defineExtension([...])`: the `__extension.default` object the app calls (`describe`, `invoke`, `rateLimitFor`, `cookiesFor`). Turns errors into "Source (EN) method failed: …" and logs them through the host. |
 | SDK | `sdk/src/*.ts` | The Kotlin API in TypeScript: `KeiSource`, models (`SManga`, `SChapter`, `Page`), filters, preferences, `HttpClient`/`Fetch`/`FormBody`, OkHttp's `HttpUrl`, Jsoup-style `Element`, Kotlin string helpers, dates, `Intl`, crypto, the filter-data cache, common settings. Import everything from `"@sdk"`. |
 | Themes | `sdk/themes/<theme>/` | Ports of keiyoushi's `lib-multisrc` (Madara, MangaThemesia, MMRCMS). A site on a theme is a subclass with a few overrides. Import from `"@sdk/themes/<theme>"`. Each theme has a `theme.json` (base class, upstream path and the commit it was ported from). |
-| Extensions | `src/<lang>/<name>/` | One port each: `extension.json`, the source, `icon.png`, `fixtures/`, `tests.json`, and optionally a Node unit test `<name>.test.mjs`. A theme port is one `index.ts`; a standalone source uses the layout below. |
+| Extensions | `src/manga/<lang>/<name>/` and `src/media/<lang>/<name>/` | One port each: `extension.json`, the source, `icon.png`, `fixtures/`, `tests.json`, and optionally a Node unit test `<name>.test.mjs`. The kind directory is contributor-facing only; published packages remain `<lang>.<name>`. |
 | Tooling | `scripts/` | Build, Node harness, validation, scaffolding, debugging, maintenance. Plain Node ESM, no build step. |
 
 ### SDK files
@@ -84,7 +84,7 @@ changing its `lang` or `versionId` changes the ID and orphans every library entr
 
 `scripts/lib/build.mjs` (used by `npm run build`, the test runner, `debug`, `validate`):
 
-1. Finds every `src/<lang>/<name>/extension.json`.
+1. Finds every `src/<kind>/<lang>/<name>/extension.json` (and accepts the legacy `src/<lang>/<name>/` layout for in-flight branches).
 2. Bundles `index.ts` with esbuild (`iife`, `es2020`, `@sdk` paths from `tsconfig.json`, working
    directory fixed so the output is byte-for-byte reproducible).
 3. Loads the bundle with a stub host to read each source's `describe()` (name, lang, baseUrl, id).
@@ -105,7 +105,7 @@ A source without a theme follows one layout, so every custom source reads the sa
 ([ADDING-A-SOURCE.md](ADDING-A-SOURCE.md#the-layout) has the reasons and a walkthrough):
 
 ```
-src/<lang>/<name>/
+src/manga/<lang>/<name>/
   index.ts      the KeiSource subclass: client setup and one method per app call; fetches, delegates
   api.ts        pure request building: URLs and bodies
   parse.ts      pure response parsing: Document / DTO → SManga, SChapter, Page, MangasPage
@@ -131,7 +131,7 @@ Anime (and later movie/TV) sources are a separate track with their own contract,
 the manga host above is not touched.
 
 ```
-src/<lang>/<site>/index.ts ──► esbuild (globalName __mediaExtension) ──► dist/<pkg>.js ──► media.json
+src/media/<lang>/<site>/index.ts ──► esbuild (globalName __mediaExtension) ──► dist/<pkg>.js ──► media.json
         └─ @sdk/media (sdk/media) ─ pure parts of sdk/src (html, url, crypto, http's Response)
 apps: one context per source: __mediaHost bridge ─► media-prelude.js ─► script ─► __mediaRuntime
 ```
@@ -141,7 +141,7 @@ apps: one context per source: __mediaHost bridge ─► media-prelude.js ─► 
 | Bridge | [MEDIA-HOST.md](MEDIA-HOST.md) | `__mediaHost`: `http`, `setTimer`/`clearTimer`, `aes`, `log`, optional `parseHtml`. Implemented by both apps and `scripts/lib/media-runner.mjs` |
 | Prelude | `sdk/media/media-prelude.js` | Our own, from the Zangetsu provider contract: `fetch` (timeouts, no local network, Cloudflare checks become errors), timers, Base64, SHA-256, AES via the bridge, `unpackJs`, `htmlText`, `absUrl`. Registers an SDK bundle (`__mediaExtension`) or Zangetsu global functions, and exposes `__mediaRuntime.describe()/invoke()`. Bundled in the apps, pinned by `media-prelude.sha256` |
 | SDK | `sdk/media/` | `MediaSource`, models, `defineMediaExtension`, `MediaClient`, `hls.ts` |
-| Ports | `src/<lang>/<site>/` with `"kind": "media"` | HiAnime, AniKoto, AnimeCube (from Spyou/zangetsu-providers, MIT) |
+| Ports | `src/media/<lang>/<site>/` with `"kind": "media"` | HiAnime, AniKoto, AnimeCube (from Spyou/zangetsu-providers, MIT) |
 | Index | `dist/media.json` | Array entries `{name, pkg, kind, mediaApi, type, versionCode, versionName, lang, nsfw, file, sha256, icon, id, baseUrl, hasSettings}`; sources marked `broken` are left out |
 | Tests | `tests.json` `media` cases, `npm run test:compat` | The Node harness runs bundles and the raw Zangetsu files (`test/compat/zangetsu/`) through the real prelude against the same fixtures |
 

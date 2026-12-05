@@ -42,7 +42,8 @@ sdk/themes/<theme>/    ports of keiyoushi's lib-multisrc themes: madara, mangath
 sdk/media/             the media SDK (import from "@sdk/media") and media-prelude.js, the runtime
                        the apps load before every media source
 sdk/test/              unit tests for the SDK, the prelude and the Node harness
-src/<lang>/<name>/     one extension
+src/manga/<lang>/<name>/ one manga extension
+src/media/<lang>/<name>/ one media extension; both kinds still publish as <lang>.<name>
   extension.json       name, lang, versionCode, nsfw, upstream path and commit
   index.ts             the source class; `export default defineExtension([...])`
   api.ts, parse.ts …   standalone sources only: requests, parsing, dto.ts, filters.ts, settings.ts
@@ -50,7 +51,7 @@ src/<lang>/<name>/     one extension
   icon.png             upstream's res/mipmap-xxxhdpi/ic_launcher.png (the theme's for multisrc ports)
   fixtures/            saved responses from the site
   tests.json           what the port should return for those fixtures
-  "kind": "media"      media (anime) sources use the same folders; see docs/ADDING-A-MEDIA-SOURCE.md
+  "kind": "media"      marks media metadata; see docs/ADDING-A-MEDIA-SOURCE.md
 test/compat/zangetsu/  unmodified Zangetsu provider scripts (MIT, (c) Spyou), run through the prelude
 scripts/               build, Node test harness, validation, scaffolding and debugging tools
 docs/                  ADDING-A-SOURCE.md (the guide) and ARCHITECTURE.md

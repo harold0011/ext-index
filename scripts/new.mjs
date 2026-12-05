@@ -1,4 +1,4 @@
-// Creates a new extension: src/<lang>/<pkg>/ with extension.json, the source (one index.ts on a
+// Creates a new manga extension: src/manga/<lang>/<pkg>/ with extension.json, the source (one index.ts on a
 // theme, or the standard layout for a standalone source: index.ts, api.ts, parse.ts, dto.ts,
 // filters.ts, settings.ts), fixtures/, tests.json and, when upstream has one, icon.png.
 //
@@ -101,7 +101,7 @@ if (upstreamPath && !commit) {
 }
 rl?.close();
 
-const dir = path.join(srcDir, langDir, pkgName);
+const dir = path.join(srcDir, "manga", langDir, pkgName);
 // A folder started earlier (fixtures, translations) but without extension.json is filled in;
 // files already there are kept.
 const started = existsSync(dir) && !existsSync(path.join(dir, "extension.json"));

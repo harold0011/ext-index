@@ -54,7 +54,7 @@ If `build.gradle.kts` has `theme = "…"` and `sdk/themes/<theme>/` exists, the 
 with a handful of overrides (often none):
 
 ```ts
-// src/en/mangasushi/index.ts
+// src/manga/en/mangasushi/index.ts
 import { defineExtension } from "@sdk";
 import { ChapterMode, Madara } from "@sdk/themes/madara";
 
@@ -91,7 +91,7 @@ npm run new                                     # asks for everything
 npm run new -- --name "My Site" --lang en --base-url https://mysite.com --theme none --yes
 ```
 
-It creates `src/<lang>/<name>/` with `extension.json`, the source (a theme subclass in `index.ts`,
+It creates `src/manga/<lang>/<name>/` with `extension.json`, the source (a theme subclass in `index.ts`,
 or for a standalone source the [standard layout](#the-layout) with placeholder code to fill in),
 `fixtures/`, a `tests.json` skeleton and upstream's `icon.png`, and prints
 the source ID it will get. With `--upstream` and no terminal (a script or an agent), it takes
@@ -272,7 +272,7 @@ override getFilterList(): FilterList {
 One extension can hold many sources; each gets its own ID from its name and `lang`:
 
 ```ts
-// src/all/mysite/index.ts, extension.json "lang": "all"
+// src/manga/all/mysite/index.ts, extension.json "lang": "all"
 class MySite extends KeiSource {
   readonly name = "MySite";
   readonly baseUrl = "https://mysite.com";
@@ -458,9 +458,9 @@ an unknown key in a case (`"expects"`, `"sorce"`), and a case with no or an empt
 passes whatever the source returns).
 
 What a case cannot express (filter states, settings, source IDs, timing) goes in a unit test next
-to the source, `src/<lang>/<name>/<name>.test.mjs` (`node:test`, run by `npm run test:unit` and
+to the source, `src/manga/<lang>/<name>/<name>.test.mjs` (`node:test`, run by `npm run test:unit` and
 `npm test`). It loads the built bundle with the Node host, stored settings and canned answers;
-`src/all/mangadex/mangadex.test.mjs` is the example. These run in Node only.
+`src/manga/all/mangadex/mangadex.test.mjs` is the example. These run in Node only.
 The file name must end in `.test.mjs`; `validate` fails on `.test.js`, `.spec.mjs` and the like,
 which no runner picks up.
 
@@ -524,8 +524,8 @@ Rules that go with it:
 - **Small sources may stay in one `index.ts`** while it is under 200 lines. Above that, use the
   layout. `npm run validate` warns when a standalone `index.ts` is over 200 lines without
   `api.ts` and `parse.ts`, builds its settings inline, or is over 400 lines.
-- `src/en/weebcentral` (HTML), `src/en/asurascans` (JSON API + Astro props, `descrambler.ts`),
-  `src/en/comix` (WebView, `webview.ts`), `src/all/kagane` and `src/all/mangadex` (several
+- `src/manga/en/weebcentral` (HTML), `src/manga/en/asurascans` (JSON API + Astro props, `descrambler.ts`),
+  `src/manga/en/comix` (WebView, `webview.ts`), `src/manga/all/kagane` and `src/manga/all/mangadex` (several
   languages, settings, tokens) are finished examples.
 
 ### The template
@@ -542,7 +542,7 @@ below that explains it. Every line you have to change is marked `TODO(new)`, and
 the settings if the site has none (return `[]`, leave `setupPreferenceScreen` empty).
 
 The rest of this section walks through the template with Weeb Central
-(`src/en/weebcentral`, upstream `WeebCentral.kt`) as the worked example.
+(`src/manga/en/weebcentral`, upstream `WeebCentral.kt`) as the worked example.
 
 ### Popular and latest
 
@@ -663,7 +663,7 @@ return new MangasPage((result.data ?? []).map(toSManga), result.meta?.has_more ?
 ```
 
 Keep upstream's DTO and field names; the mappers upstream writes as `MangaDto.toSManga()` become
-functions in `parse.ts` with the same name (`toSManga(dto)`). `src/en/asurascans` is a full
+functions in `parse.ts` with the same name (`toSManga(dto)`). `src/manga/en/asurascans` is a full
 example (its mappers also return the site's random slug, which upstream keeps in `memo`).
 
 ### Before opening a pull request

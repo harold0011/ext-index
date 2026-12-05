@@ -52,11 +52,14 @@ function checkExtensionJson(extension) {
     error(where, `not valid JSON (${cause.message})`);
     return null;
   }
+  if (extension.kind && extension.kind !== (isMedia(meta) ? "media" : "manga")) {
+    error(where, `${isMedia(meta) ? "media" : "manga"} metadata does not belong under src/${extension.kind}/`);
+  }
   if (isMedia(meta)) return checkMediaJson(extension, meta, where);
   if (typeof meta.name !== "string" || meta.name.trim() === "") error(where, `"name" must be a non-empty string`);
   if (typeof meta.lang !== "string" || !LANG.test(meta.lang)) error(where, `"lang" must be "all" or a language tag such as "en" or "pt-BR"`);
-  else if (meta.lang !== "all" && meta.lang.split("-")[0].toLowerCase() !== extension.lang) error(where, `"lang" ${meta.lang} does not belong in src/${extension.lang}/`);
-  else if (meta.lang === "all" && extension.lang !== "all") error(where, `"lang": "all" belongs in src/all/`);
+  else if (meta.lang !== "all" && meta.lang.split("-")[0].toLowerCase() !== extension.lang) error(where, `"lang" ${meta.lang} does not belong in a ${extension.lang}/ language directory`);
+  else if (meta.lang === "all" && extension.lang !== "all") error(where, `"lang": "all" belongs in the manga/all/ language directory`);
   if (!Number.isInteger(meta.versionCode) || meta.versionCode < 1) error(where, `"versionCode" must be an integer >= 1`);
   if (typeof meta.nsfw !== "boolean") error(where, `"nsfw" must be true or false`);
   if (meta.upstream !== undefined) {
