@@ -1,0 +1,79 @@
+{
+  "routes": [
+    {
+      "url": "https://animesogo.to/filter?keyword=frieren&page=1",
+      "file": "fixtures/animesogo-filter-frieren-1.html"
+    },
+    {
+      "url": "https://animesogo.to/watch/sousou-no-frieren-3rd-season",
+      "file": "fixtures/animesogo-watch-sousou-no-frieren-3rd-season.html"
+    },
+    {
+      "url": "https://animesogo.to/ajax/episode/list/8842",
+      "file": "fixtures/animesogo-list-8842.json"
+    },
+    {
+      "url": "https://animesogo.to/filter?keyword=dandadan&page=1",
+      "file": "fixtures/animesogo-filter-dandadan-1.html"
+    },
+    {
+      "url": "https://animesogo.to/watch/dandadan-3rd-season",
+      "file": "fixtures/animesogo-watch-dandadan-3rd-season.html"
+    },
+    {
+      "url": "https://animesogo.to/ajax/episode/list/8837",
+      "file": "fixtures/animesogo-list-8837.json"
+    },
+    {
+      "url": "https://animesogo.to/filter?keyword=one%20piece&page=1",
+      "file": "fixtures/animesogo-filter-one-piece-1.html"
+    },
+    {
+      "url": "https://animesogo.to/watch/one-piece-odmau",
+      "file": "fixtures/animesogo-watch-one-piece-odmau.html"
+    },
+    {
+      "url": "https://animesogo.to/ajax/episode/list/1642",
+      "file": "fixtures/animesogo-list-1642.json"
+    },
+    {
+      "url": "https://animesogo.to/ajax/server/list?servers=cTFsbUc1WkRESy9LdjF0QWw0WHcva1drYWRyMzRSTE5IUFRHSVlLRVkxbWxheXV2MkJXUjRpZUxvV043TFA1QUllaG5CWnZpQ0NraE4vMWFaSkdoYVZJS2YyblI3V0ZISUZwV24wWDd5amhiZzBpT0RHRXdmcDMvblYvbmFoR2JPQmQ2aVk1ekcxQnZGWFc2aUF4Qi9BPT0",
+      "file": "fixtures/animesogo-server-list-cTFsbUc1WkRESy9LdjF0.json"
+    },
+    {
+      "url": "https://animesogo.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOHZoTmFvRkZwdFlNWkZKMUJNRzVKTmIrZVZRR1JlalBQN2V6L21lZUtiT1E9PQ",
+      "file": "fixtures/animesogo-ajax-server-MTF1dkFtaW9BRTZPbzJJ.json"
+    },
+    {
+      "url": "https://megaplay.buzz/stream/s-2/2142/sub",
+      "file": "fixtures/megaplay-2142-sub.html"
+    },
+    {
+      "url": "https://megaplay.buzz/stream/getSourcesNew?id=36396&type=sub",
+      "file": "fixtures/megaplay-stream-getSourcesNew-36396-sub.json"
+    }
+  ],
+  "media": [
+    {
+      "name": "search finds One Piece",
+      "call": "search",
+      "args": ["one piece", 1],
+      "expect": { "minResults": 1, "firstTitleMatches": "One Piece" }
+    },
+    {
+      "name": "detail includes episodes",
+      "call": "getDetail",
+      "args": ["one-piece-odmau"],
+      "expect": { "titleMatches": "One Piece", "hasEpisodes": true, "count": 1180, "malId": 21, "monotonic": true }
+    },
+    {
+      "name": "episode resolves to HLS",
+      "call": "getVideoSources",
+      "args": ["anikoto://sub/cTFsbUc1WkRESy9LdjF0QWw0WHcva1drYWRyMzRSTE5IUFRHSVlLRVkxbWxheXV2MkJXUjRpZUxvV043TFA1QUllaG5CWnZpQ0NraE4vMWFaSkdoYVZJS2YyblI3V0ZISUZwV24wWDd5amhiZzBpT0RHRXdmcDMvblYvbmFoR2JPQmQ2aVk1ekcxQnZGWFc2aUF4Qi9BPT0/11/1/21/1/1778430601"],
+      "expect": { "someHls": true, "headersHaveReferer": true, "subtitleLangs": ["English"] }
+    }
+  ],
+  "mediaLive": {
+    "query": "one piece"
+  }
+}

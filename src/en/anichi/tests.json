@@ -1,0 +1,59 @@
+{
+  "routes": [
+    {
+      "url": "https://anichi.to/filter?keyword=frieren&page=1",
+      "file": "fixtures/anichi-filter-frieren-1.html"
+    },
+    {
+      "url": "https://anichi.cz/filter?keyword=frieren&page=1",
+      "file": "fixtures/anichi-filter-frieren-1-2.html"
+    },
+    {
+      "url": "https://anichi.cz/anime/sousou-no-frieren-marumaru-no-mahou-mini-anime-5pfgv",
+      "file": "fixtures/anichi-anime-sousou-no-frieren-marumaru-no-maho.html"
+    },
+    {
+      "url": "https://anichi.cz/ajax/episode/list/6180",
+      "file": "fixtures/anichi-list-6180.json"
+    },
+    {
+      "url": "https://anichi.cz/ajax/server/list?servers=MnRIUzlianZHM01ydTRPQkI0Y3lzak5teXpxeFRrMDdKNkJZYlFWbTlETVY4VS9EQTJDeFdwdHg1NU9rWFFzSEZsSU5FSEVmaGpaUFlaOUtYd0hjYVl1UWgvZlpkZTNHT0lnZzNWbzAzS2JzeUY0aUpCQmZ5TkJWY0ZpMFc1TFdUY0pTWThreVFINWRiNS9qV0ZWRGdxd0J2NnZzMDRCQWpJZ1NiQWdpWnVvPQ",
+      "file": "fixtures/anichi-server-list-MnRIUzlianZHM01ydTRP.json"
+    },
+    {
+      "url": "https://anichi.cz/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrNHVJWFRVWWRWdU5JYnhuaU95bVRYS2pmZjdDQ05KZUtaYzIrTlZPZWFybXJXYnNucXJDL1FpcUFwaE90R2hsMzBaaXRINWt3Mkp4SnVpb3BVWGc5NVU9",
+      "file": "fixtures/anichi-ajax-server-MTF1dkFtaW9BRTZPbzJJ.json"
+    },
+    {
+      "url": "https://vidtube.site/stream/s-2/109186/sub",
+      "file": "fixtures/vidtube-109186-sub.html"
+    },
+    {
+      "url": "https://vidtube.site/stream/getSources?id=11117&type=sub",
+      "file": "fixtures/vidtube-stream-getSources-11117-sub.json"
+    }
+  ],
+  "media": [
+    {
+      "name": "search finds Frieren",
+      "call": "search",
+      "args": ["frieren", 1],
+      "expect": { "minResults": 1, "firstTitleMatches": "Frieren|Sousou" }
+    },
+    {
+      "name": "detail includes episodes",
+      "call": "getDetail",
+      "args": ["sousou-no-frieren-marumaru-no-mahou-mini-anime-5pfgv"],
+      "expect": { "titleMatches": "Frieren", "hasEpisodes": true, "count": 23, "malId": 56885, "monotonic": true }
+    },
+    {
+      "name": "episode resolves to HLS",
+      "call": "getVideoSources",
+      "args": ["anikoto://sub/MnRIUzlianZHM01ydTRPQkI0Y3lzak5teXpxeFRrMDdKNkJZYlFWbTlETVY4VS9EQTJDeFdwdHg1NU9rWFFzSEZsSU5FSEVmaGpaUFlaOUtYd0hjYVl1UWgvZlpkZTNHT0lnZzNWbzAzS2JzeUY0aUpCQmZ5TkJWY0ZpMFc1TFdUY0pTWThreVFINWRiNS9qV0ZWRGdxd0J2NnZzMDRCQWpJZ1NiQWdpWnVvPQ/11/1/56885/1/1729241892"],
+      "expect": { "someHls": true, "headersHaveReferer": true, "subtitleLangs": ["English"] }
+    }
+  ],
+  "mediaLive": {
+    "query": "frieren"
+  }
+}

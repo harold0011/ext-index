@@ -9,6 +9,7 @@ export interface SiblingConfig {
   name: string;
   defaultBaseUrl: string;
   mirrors: string[];
+  watchPath?: "watch" | "anime";
 }
 
 export class AnikotoSibling extends MediaSource {
@@ -50,7 +51,9 @@ export class AnikotoSibling extends MediaSource {
   override async search(query: string, page: number): Promise<MediaItem[]> {
     const q = query.trim();
     if (!q) return [];
-    return parse.parseSearch(await this.page(api.searchUrl(this.baseUrl, q, page)), this.sourceId);
+    let html = await this.page(api.searchUrl(this.baseUrl, q, page));
+    if (this.config.watchPath === "anime") html = html.replace(/\/anime\//g, "/watch/");
+    return parse.parseSearch(html, this.sourceId);
   }
 
   override async getHome(): Promise<HomeSection[]> {
@@ -60,7 +63,8 @@ export class AnikotoSibling extends MediaSource {
   override async getDetail(url: string, options?: MediaOptions): Promise<MediaDetail> {
     const slug = String(url);
     const category: api.Category = options?.category === "dub" ? "dub" : "sub";
-    const { detail, animeId } = parse.parseDetail(await this.page(api.watchUrl(this.baseUrl, slug)), slug, this.sourceId);
+    const detailUrl = `${this.baseUrl}/${this.config.watchPath ?? "watch"}/${encodeURIComponent(slug)}`;
+    const { detail, animeId } = parse.parseDetail(await this.page(detailUrl), slug, this.sourceId);
     if (!animeId) return detail;
     const list = await this.ajax(api.episodeListUrl(this.baseUrl, animeId));
     const listHtml = typeof list === "string" ? list : "";
