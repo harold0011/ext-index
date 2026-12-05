@@ -2,6 +2,6 @@
   "baseClass": "Madara",
   "alternatives": ["MadaraNoAjax"],
   "upstream": "lib-multisrc/madara",
-  "commit": "d9420cd1",
+  "commit": "1b7f0378a1",
   "hint": "Common overrides: chapterMode (ChapterMode.MangaAjax, AdminAjax, …), mangaSubString, chapterDateFormat, selectors such as mangaDetailsSelectorDescription."
 }

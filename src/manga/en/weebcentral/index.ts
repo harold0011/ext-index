@@ -1,4 +1,4 @@
-// Port of src/en/weebcentral/.../WeebCentral.kt @ d9420cd1. Method names follow the original.
+// Port of src/en/weebcentral/.../WeebCentral.kt @ 92906c0382. Method names follow the original.
 //
 // The source's flow. URLs are built in api.ts, HTML is read in parse.ts, the filters and the
 // setting live in filters.ts and settings.ts.

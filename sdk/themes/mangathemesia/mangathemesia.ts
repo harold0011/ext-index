@@ -1,4 +1,4 @@
-// Port of lib-multisrc/mangathemesia/.../MangaThemesia.kt @ d9420cd1 (formerly WPMangaStream and
+// Port of lib-multisrc/mangathemesia/.../MangaThemesia.kt @ 92906c0382 (formerly WPMangaStream and
 // WPMangaReader). Kotlin `open val`s are getters, so a site overrides them safely.
 //
 // Differences from upstream: the post ID for the view counter is read from the page each time
@@ -120,10 +120,15 @@ export abstract class MangaThemesia extends KeiSource {
 
   protected override async getMangaByUrl(url: HttpUrl): Promise<SManga | null> {
     if (url.host !== toHttpUrl(this.baseUrl).host) return null;
-    const manga = SManga.create();
-    manga.url = url.encodedPath;
-    const details = await this.getMangaDetails(manga);
-    return details.title ? details : null;
+    const page = (await this.client.get(toHttpUrl(this.baseUrl).resolve(url.encodedPath)!.toString(), Fetch.DOCUMENT)).asJsoup();
+    // A chapter page links to its series.
+    const seriesLink = page.selectFirst(".allc a[href]");
+    const document = seriesLink ? (await this.client.get(seriesLink.attr("abs:href"), Fetch.DOCUMENT.from(page.location()))).asJsoup() : page;
+    // Other pages, like the home page, have no series title.
+    if (!document.selectFirst(this.seriesDetailsSelector)?.selectFirst(this.seriesTitleSelector)) return null;
+    const manga = this.mangaDetailsParse(document);
+    manga.initialized = true;
+    return manga;
   }
 
   protected searchMangaUrl(page: number, query: string, filters: FilterList = []): HttpUrlBuilder {

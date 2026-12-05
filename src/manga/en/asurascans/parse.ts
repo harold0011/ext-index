@@ -1,4 +1,4 @@
-// Port of src/en/asurascans/.../Dto.kt and AsuraScans.kt @ d9420cd1: API JSON and Astro props → SManga, SChapter, Page.
+// Port of src/en/asurascans/.../Dto.kt and AsuraScans.kt @ 92906c0382: API JSON and Astro props → SManga, SChapter, Page.
 //
 // Upstream keeps the random slug of the site's URL (`/comics/<slug>-<8 chars>`) in `SManga.memo`
 // and `SChapter.memo`. The SDK's models have no memo, so the mappers return it next to the model

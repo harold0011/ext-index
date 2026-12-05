@@ -1,4 +1,4 @@
-// Port of src/all/kagane/.../Kagane.kt @ d9420cd1: the per-book page tokens (pageTokens and refreshToken).
+// Port of src/all/kagane/.../Kagane.kt @ 92906c0382: the per-book page tokens (pageTokens and refreshToken).
 // Tokens are valid for one book only; the newest one known for a book replaces the one in a page URL.
 
 const TOKEN_REFRESH_INTERVAL_MS = 60_000;

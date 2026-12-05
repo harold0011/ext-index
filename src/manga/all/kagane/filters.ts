@@ -1,4 +1,4 @@
-// Port of src/all/kagane/.../Filters.kt @ d9420cd1.
+// Port of src/all/kagane/.../Filters.kt @ 92906c0382.
 import { CheckBox, Group, Sort, type SortSelection, Text, TriState } from "@sdk";
 import type { SourceDto } from "./dto";
 

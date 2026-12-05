@@ -1,4 +1,4 @@
-// Port of src/all/comicklive/.../Dto.kt @ d9420cd1.
+// Port of src/all/comicklive/.../Dto.kt @ 92906c0382.
 import { SManga } from "@sdk";
 
 export interface Data<T> {

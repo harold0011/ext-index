@@ -1,4 +1,4 @@
-// Port of keiyoushi's MarkdownDescription.Builder (core/.../utils/Markdown.kt) @ d9420cd1, which the SDK
+// Port of keiyoushi's MarkdownDescription.Builder (core/.../utils/Markdown.kt) @ 92906c0382, which the SDK
 // does not have: the parts Kagane uses (markdown, rating, field, links and altTitles).
 
 const MARKDOWN_INDENT = /^[ \t]+/gm;

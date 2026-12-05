@@ -1,4 +1,4 @@
-// Port of lib-multisrc/mmrcms/.../MMRCMS.kt @ d9420cd1 (the theme ReadComicsOnline is built on).
+// Port of lib-multisrc/mmrcms/.../MMRCMS.kt @ 44249edaab (the theme ReadComicsOnline is built on).
 // Kotlin `open val`s are getters here so that subclasses can override them without
 // field-initialisation order problems.
 import {
@@ -253,12 +253,14 @@ export abstract class MMRCMS extends KeiSource {
   }
 
   protected override async getMangaByUrl(url: HttpUrl): Promise<SManga | null> {
-    if (url.host !== toHttpUrl(this.baseUrl).host || url.pathSegments.length < 2 || url.pathSegments[0] !== this.itemPath) {
-      return null;
-    }
+    if (url.host.replace(/^www\./, "") !== toHttpUrl(this.baseUrl).host.replace(/^www\./, "")) return null;
+    if (url.pathSegments.length < 2 || url.pathSegments[0] !== this.itemPath) return null;
 
-    const manga = this.mangaDetailsParse((await this.client.get(url, Fetch.DOCUMENT)).asJsoup());
-    manga.setUrlWithoutDomain(url.toString());
+    const mangaUrl = `/${this.itemPath}/${url.pathSegments[1]}`;
+    const document = (await this.client.get(toHttpUrl(this.baseUrl).resolve(mangaUrl)!.toString(), Fetch.DOCUMENT)).asJsoup();
+    const manga = this.mangaDetailsParse(document);
+    manga.url = mangaUrl;
+    manga.initialized = true;
     return manga;
   }
 
@@ -297,17 +299,18 @@ export abstract class MMRCMS extends KeiSource {
       let key = element.text().toLowerCase();
       if (key.endsWith(":")) key = key.slice(0, -1);
       if (this.detailAuthor.has(key)) {
-        manga.author = element.nextElementSibling()!.text();
+        manga.author = element.nextElementSibling()?.text() || null;
       } else if (this.detailArtist.has(key)) {
-        manga.artist = element.nextElementSibling()!.text();
+        manga.artist = element.nextElementSibling()?.text() || null;
       } else if (this.detailGenre.has(key)) {
-        manga.genre = element
-          .nextElementSibling()!
-          .select("a")
-          .map((it) => it.text())
-          .join(", ");
+        manga.genre =
+          element
+            .nextElementSibling()
+            ?.select("a")
+            .map((it) => it.text())
+            .join(", ") || null;
       } else if (this.detailStatus.has(key)) {
-        manga.status = this.parseDetailStatus(element.nextElementSibling()!.text());
+        manga.status = this.parseDetailStatus(element.nextElementSibling()?.text() ?? "");
       }
     }
     return manga;

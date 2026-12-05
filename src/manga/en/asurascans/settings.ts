@@ -1,4 +1,4 @@
-// Port of src/en/asurascans/.../AsuraScans.kt @ d9420cd1: setupPreferenceScreen and the stored values it reads.
+// Port of src/en/asurascans/.../AsuraScans.kt @ 92906c0382: setupPreferenceScreen and the stored values it reads.
 import { type PreferenceScreen, type SharedPreferences, SwitchPreferenceCompat } from "@sdk";
 
 const PREF_HIDE_PREMIUM_CHAPTERS = "pref_hide_premium_chapters";

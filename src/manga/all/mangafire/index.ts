@@ -1,4 +1,4 @@
-// Port of src/all/mangafire/.../MangaFire.kt @ d9420cd1. Method names follow the original.
+// Port of src/all/mangafire/.../MangaFire.kt @ de6282d728. Method names follow the original.
 //
 // The SDK has no interceptors, so every /api/ request goes through `apiGet`, which does what
 // upstream's two interceptors do: VrfSigner (sort the query, add `vrf`) and

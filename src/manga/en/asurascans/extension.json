@@ -3,5 +3,5 @@
   "lang": "en",
   "versionCode": 3,
   "nsfw": false,
-  "upstream": { "path": "src/en/asurascans", "commit": "d9420cd1" }
+  "upstream": { "path": "src/en/asurascans", "commit": "92906c0382" }
 }

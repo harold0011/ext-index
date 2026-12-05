@@ -1,7 +1,7 @@
 {
   "name": "UnderTranslations",
   "lang": "es",
-  "versionCode": 1,
+  "versionCode": 2,
   "nsfw": false,
   "upstream": {
     "path": "src/es/undertranslations",

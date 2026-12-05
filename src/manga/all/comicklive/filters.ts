@@ -1,4 +1,4 @@
-// Port of src/all/comicklive/.../Filters.kt @ d9420cd1.
+// Port of src/all/comicklive/.../Filters.kt @ 92906c0382.
 import { CheckBox, Group, Select, Sort, Text, TriState } from "@sdk";
 import type { MetadataName } from "./dto";
 

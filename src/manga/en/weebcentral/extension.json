@@ -3,5 +3,5 @@
   "lang": "en",
   "versionCode": 3,
   "nsfw": true,
-  "upstream": { "path": "src/en/weebcentral", "commit": "d9420cd1" }
+  "upstream": { "path": "src/en/weebcentral", "commit": "92906c0382" }
 }

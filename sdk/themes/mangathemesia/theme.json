@@ -1,6 +1,6 @@
 {
   "baseClass": "MangaThemesia",
   "upstream": "lib-multisrc/mangathemesia",
-  "commit": "d9420cd1",
+  "commit": "92906c0382",
   "hint": "Common overrides: mangaUrlDirectory, datePattern, hasProjectPage, pageSelector, seriesDescriptionSelector."
 }

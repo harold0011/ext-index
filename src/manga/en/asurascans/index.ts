@@ -1,4 +1,4 @@
-// Port of src/en/asurascans/.../AsuraScans.kt @ d9420cd1. Method names follow the original.
+// Port of src/en/asurascans/.../AsuraScans.kt @ 92906c0382. Method names follow the original.
 //
 // The source's flow. URLs are built in api.ts, API JSON and Astro props are read in parse.ts
 // (shapes in dto.ts), scrambled pages are drawn by descrambler.ts.

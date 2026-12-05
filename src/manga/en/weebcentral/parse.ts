@@ -1,4 +1,4 @@
-// Port of src/en/weebcentral/.../WeebCentral.kt @ d9420cd1: the site's HTML → SManga, SChapter and Page.
+// Port of src/en/weebcentral/.../WeebCentral.kt @ 92906c0382: the site's HTML → SManga, SChapter and Page.
 import { type Document, type Element, MangasPage, Page, parseIsoDate, SChapter, SManga } from "@sdk";
 
 const seasonRegex = /(Season|S)\s*\d+/i;

@@ -1,4 +1,4 @@
-// Port of src/all/kagane/.../Kagane.kt @ d9420cd1: the API URLs and the search request body.
+// Port of src/all/kagane/.../Kagane.kt @ 92906c0382: the API URLs and the search request body.
 import { type FilterList, type HttpUrl, toHttpUrl } from "@sdk";
 import {
   ChapterCountFilter,

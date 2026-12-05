@@ -1,4 +1,4 @@
-// Port of src/en/asurascans/.../Dto.kt @ d9420cd1: the API and Astro prop shapes. Mapping them is in parse.ts.
+// Port of src/en/asurascans/.../Dto.kt @ 92906c0382: the API and Astro prop shapes. Mapping them is in parse.ts.
 
 export interface DataDto<T> {
   data?: T | null;

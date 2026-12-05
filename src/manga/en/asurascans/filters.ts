@@ -1,4 +1,4 @@
-// Port of src/en/asurascans/.../Filters.kt @ d9420cd1.
+// Port of src/en/asurascans/.../Filters.kt @ 92906c0382.
 import { CheckBox, Group, type HttpUrlBuilder, Select, Sort, Text } from "@sdk";
 import type { GenreDto } from "./dto";
 

@@ -1,4 +1,4 @@
-// Port of src/en/asurascans/.../AsuraScans.kt @ d9420cd1: the API and page URLs.
+// Port of src/en/asurascans/.../AsuraScans.kt @ 92906c0382: the API and page URLs.
 import { type FilterList, type HttpUrl, substringAfter, substringBefore, toHttpUrl } from "@sdk";
 import { isUriFilter } from "./filters";
 

@@ -1,4 +1,4 @@
-// Port of src/all/kagane/.../Dto.kt @ d9420cd1: the shapes of the API responses. Turning them into
+// Port of src/all/kagane/.../Dto.kt @ 92906c0382: the shapes of the API responses. Turning them into
 // SManga/SChapter is in parse.ts.
 
 export interface GenreDto {

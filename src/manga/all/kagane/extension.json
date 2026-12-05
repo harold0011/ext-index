@@ -3,5 +3,5 @@
   "lang": "all",
   "versionCode": 3,
   "nsfw": true,
-  "upstream": { "path": "src/all/kagane", "commit": "d9420cd1" }
+  "upstream": { "path": "src/all/kagane", "commit": "92906c0382" }
 }

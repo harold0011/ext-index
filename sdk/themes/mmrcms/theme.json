@@ -1,6 +1,6 @@
 {
   "baseClass": "MMRCMS",
   "upstream": "lib-multisrc/mmrcms",
-  "commit": "d9420cd1",
+  "commit": "44249edaab",
   "hint": "Common overrides: itemPath, dateFormat, fetchFilterOptions, supportsAdvancedSearch, detailsTitleSelector."
 }

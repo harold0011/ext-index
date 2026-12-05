@@ -1,4 +1,4 @@
-// Port of src/en/weebcentral/.../WeebCentral.kt @ d9420cd1: the URLs each call requests.
+// Port of src/en/weebcentral/.../WeebCentral.kt @ 92906c0382: the URLs each call requests.
 import { type FilterList, type HttpUrl, toHttpUrl, toHttpUrlOrNull } from "@sdk";
 import { isUriFilter } from "./filters";
 

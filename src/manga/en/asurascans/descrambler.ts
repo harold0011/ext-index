@@ -1,4 +1,4 @@
-// Port of src/en/asurascans/.../AsuraScans.kt (scrambledImageInterceptor) @ d9420cd1, as tile moves for getImageTransform.
+// Port of src/en/asurascans/.../AsuraScans.kt (scrambledImageInterceptor) @ 92906c0382, as tile moves for getImageTransform.
 import type { ImageTile, ImageTransform } from "@sdk";
 import type { PageData } from "./dto";
 

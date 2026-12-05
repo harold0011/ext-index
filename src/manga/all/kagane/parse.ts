@@ -1,4 +1,4 @@
-// Port of src/all/kagane/.../Dto.kt and Kagane.kt @ d9420cd1: API responses → SManga, SChapter and Page.
+// Port of src/all/kagane/.../Dto.kt and Kagane.kt @ 92906c0382: API responses → SManga, SChapter and Page.
 import { Page, parseHtml, parseIsoDate, SChapter, SManga } from "@sdk";
 import { pageImageUrl } from "./api";
 import type {

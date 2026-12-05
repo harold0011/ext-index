@@ -105,7 +105,7 @@
         "manga.author": "Hokazono Takeru",
         "manga.artist": "Hokazono Takeru",
         "manga.status": 1,
-        "manga.genre": "Manga, Action, Comedy, Drama, Mystery, Crime, Tragedy, Mature, Mafia, Magic, Ninja, Samurai, Supernatural",
+        "manga.genre": "Manga, Action, Comedy, Drama, Mystery, Crime, Tragedy, Mature, Shounen, Mafia, Magic, Ninja, Samurai, Supernatural",
         "manga.description": {
           "contains": "Young Chihiro spends his days training"
         },
@@ -118,7 +118,7 @@
         "chapters.0.date_upload": 1794182500000,
         "chapters.1.name": "Ch. 138",
         "chapters.1.scanlator": "unofficial",
-        "chapters.51.name": "Chapter 112.5 [LuCaZ]",
+        "chapters.51.name": "Ch. 112.5 - Chapter 112.5 [LuCaZ]",
         "chapters.51.chapter_number": 112.5,
         "chapters.51.url": "/title/v92q7-kagurabachii/9406250-chapter-112.5-en",
         "chapters.53.url": "/title/v92q7-kagurabachii/7369690-chapter-112.1-en",

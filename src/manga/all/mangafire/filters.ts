@@ -1,4 +1,4 @@
-// Port of src/all/mangafire/.../Filters.kt @ d9420cd1.
+// Port of src/all/mangafire/.../Filters.kt @ de6282d728.
 import { CheckBox, Group, type HttpUrlBuilder, Select, Text, TriState } from "@sdk";
 
 export interface UriFilter {

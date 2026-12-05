@@ -1,4 +1,4 @@
-// Port of src/en/mangahere/.../Filters.kt @ d9420cd1.
+// Port of src/en/mangahere/.../Filters.kt @ 92906c0382.
 import { Group, Select, Text, TriState } from "@sdk";
 
 export class Genre extends TriState {

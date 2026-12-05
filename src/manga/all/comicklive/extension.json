@@ -1,7 +1,7 @@
 {
   "name": "Comick (Unoriginal)",
   "lang": "all",
-  "versionCode": 2,
+  "versionCode": 3,
   "nsfw": true,
-  "upstream": { "path": "src/all/comicklive", "commit": "d9420cd1" }
+  "upstream": { "path": "src/all/comicklive", "commit": "92906c0382" }
 }

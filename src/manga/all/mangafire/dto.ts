@@ -1,4 +1,4 @@
-// Port of src/all/mangafire/.../Dto.kt @ d9420cd1.
+// Port of src/all/mangafire/.../Dto.kt @ de6282d728.
 import { removeSuffix, SChapter, SManga } from "@sdk";
 
 export interface ApiResponse<T> {
@@ -58,6 +58,7 @@ export interface MangaDetailsDto extends MangaDto {
   artists?: EntityDto[] | null;
   genres?: EntityDto[] | null;
   themes?: EntityDto[] | null;
+  demographics?: EntityDto[] | null;
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", "#39": "'" };
@@ -100,6 +101,7 @@ export function detailsToSManga(dto: MangaDetailsDto): SManga {
   const genres: string[] = [];
   if (dto.type != null) genres.push(dto.type.charAt(0).toUpperCase() + dto.type.slice(1));
   dto.genres?.forEach((it) => genres.push(it.title));
+  dto.demographics?.forEach((it) => genres.push(it.title));
   dto.themes?.forEach((it) => genres.push(it.title));
   manga.genre = genres.join(", ");
   switch (dto.status?.toLowerCase()) {
@@ -126,7 +128,6 @@ export interface VolumeDto {
   id: number;
   number: number;
   name?: string | null;
-  chapterCount: number;
   language: string;
 }
 
@@ -135,7 +136,6 @@ export function volumeToSChapter(dto: VolumeDto, mangaUrl: string): SChapter {
   chapter.url = `${mangaUrl}/volume/${dto.id}`;
   chapter.chapter_number = dto.number;
   chapter.name = `Vol. ${dto.number}` + (dto.name ? ` - ${dto.name}` : "");
-  chapter.scanlator = `${dto.chapterCount} chapters`;
   return chapter;
 }
 
@@ -147,8 +147,6 @@ export interface ChapterDto {
   type?: string | null;
 }
 
-const chapterRegex = /(?<=\b(?:ch(?:\.|apter)?|ep(?:\.|isode)?)\s?)\d+(?:\.\d+)?/i;
-
 /** Kotlin's `Float.toString().removeSuffix(".0")` for the numbers the site uses. */
 function numberText(number: number): string {
   return removeSuffix(String(number), ".0");
@@ -158,22 +156,10 @@ export function chapterToSChapter(dto: ChapterDto, mangaUrl: string, langCode: s
   const chapter = SChapter.create();
   const number = numberText(dto.number);
   chapter.url = `${mangaUrl}/${dto.id}-chapter-${number}-${langCode}`;
-  if (!dto.name || dto.name.trim() === "") {
-    chapter.chapter_number = dto.number;
-    chapter.name = `Ch. ${number}`;
-  } else {
-    const match = chapterRegex.exec(dto.name)?.[0];
-    const extracted = match !== undefined ? parseFloat(match) : NaN;
-    if (Number.isNaN(extracted)) {
-      chapter.chapter_number = dto.number;
-      chapter.name = `Ch. ${number} - ${dto.name}`;
-    } else {
-      chapter.chapter_number = extracted;
-      chapter.name = dto.name;
-    }
-  }
-  chapter.scanlator = dto.type ?? "Unknown";
-  chapter.date_upload = dto.createdAt != null ? dto.createdAt * 1000 : 0;
+  chapter.chapter_number = dto.number;
+  chapter.name = `Ch. ${number}` + (dto.name && dto.name.trim() !== "" ? ` - ${dto.name}` : "");
+  chapter.scanlator = dto.type ?? null;
+  if (dto.createdAt != null) chapter.date_upload = dto.createdAt * 1000;
   return chapter;
 }
 

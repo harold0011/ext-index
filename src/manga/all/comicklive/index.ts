@@ -1,4 +1,4 @@
-// Port of src/all/comicklive/.../Comick.kt @ d9420cd1. Method names follow the original.
+// Port of src/all/comicklive/.../Comick.kt @ 92906c0382. Method names follow the original.
 import {
   type ClientBuilder,
   defineExtension,
@@ -140,6 +140,7 @@ class Comick extends KeiSource {
 
   async getLatestUpdates(page: number): Promise<MangasPage> {
     if (page === 1) this.latestNextCursor = null;
+    else if (this.latestNextCursor === null) throw new Error(`Can't load page ${page} before page 1`);
 
     const url = toHttpUrl(`${this.baseUrl}/api/chapters/latest`).newBuilder();
     url.addQueryParameter("order", "new");
@@ -162,6 +163,7 @@ class Comick extends KeiSource {
 
   async getSearchMangaList(page: number, query: string, filters: FilterList): Promise<MangasPage> {
     if (page === 1) this.searchNextCursor = null;
+    else if (this.searchNextCursor === null) throw new Error(`Can't load page ${page} before page 1`);
 
     const url = toHttpUrl(`${this.baseUrl}/api/search`).newBuilder();
 

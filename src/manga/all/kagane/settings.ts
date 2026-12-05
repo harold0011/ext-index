@@ -1,4 +1,4 @@
-// Port of src/all/kagane/.../Kagane.kt @ d9420cd1: setupPreferenceScreen and the preference getters.
+// Port of src/all/kagane/.../Kagane.kt @ 92906c0382: setupPreferenceScreen and the preference getters.
 import {
   ListPreference,
   MultiSelectListPreference,

@@ -1,4 +1,4 @@
-// Port of src/all/kagane/.../Kagane.kt @ d9420cd1. Method names follow the original.
+// Port of src/all/kagane/.../Kagane.kt @ 92906c0382. Method names follow the original.
 //
 // Files: api.ts (URLs and the search body), parse.ts (API responses → models), dto.ts (response
 // shapes), filters.ts, settings.ts (preferences), tokens.ts (page tokens), markdown.ts (description

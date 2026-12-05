@@ -22,24 +22,24 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 
 | Theme | Upstream | Commit | Example |
 |---|---|---|---|
-| `sdk/themes/madara` | `lib-multisrc/madara` | `d9420cd1` | `en.mangasushi` |
-| `sdk/themes/mangathemesia` | `lib-multisrc/mangathemesia` | `d9420cd1` | `en.asterscans` |
-| `sdk/themes/mmrcms` | `lib-multisrc/mmrcms` | `d9420cd1` | `en.readcomicsonline` |
+| `sdk/themes/madara` | `lib-multisrc/madara` | `1b7f0378a1` | `en.mangasushi` |
+| `sdk/themes/mangathemesia` | `lib-multisrc/mangathemesia` | `92906c0382` | `en.asterscans` |
+| `sdk/themes/mmrcms` | `lib-multisrc/mmrcms` | `44249edaab` | `en.readcomicsonline` |
 
 ## Manga extensions (23 published)
 
 | Extension | Package | Upstream path | Theme / libs | Commit | Status |
 |---|---|---|---|---|---|
-| Mangahere | `en.mangahere` | `src/en/mangahere` | — | `d9420cd1` | ported, fixture + live tests |
-| Weeb Central | `en.weebcentral` | `src/en/weebcentral` | — | `d9420cd1` | ported, fixture + live tests |
-| MangaDex | `all.mangadex` | `src/all/mangadex` | `lib:i18n` | `d9420cd1` | ported (62 languages, source IDs equal upstream's), fixture + live tests, unit tests for filters, settings and the MD@Home refresh; no login, no MD@Home reports (upstream has none) |
+| Mangahere | `en.mangahere` | `src/en/mangahere` | — | `92906c0382` | ported, fixture + live tests |
+| Weeb Central | `en.weebcentral` | `src/en/weebcentral` | — | `92906c0382` | ported, fixture + live tests |
+| MangaDex | `all.mangadex` | `src/all/mangadex` | `lib:i18n` | `d9420cd1` | ported (62 languages, source IDs equal upstream's), fixture + live tests, unit tests for filters, settings and the MD@Home refresh; no login, no MD@Home reports (upstream has none); **behind**: upstream's `48c302ab7b` is a near-total rewrite (DTOs/filters consolidated, an author filter, a 3-way title-preference setting, the custom-User-Agent setting dropped) — needs its own porting pass with live verification, not a mechanical sync |
 | Read Comics Online | `en.readcomicsonline` | `src/en/readcomicsonline` | `lib-multisrc/mmrcms` (`sdk/themes/mmrcms`) | `d9420cd1` | ported, no fixtures (site behind a Cloudflare check; a 2026 web archive copy has an older layout); live test in the app only |
-| Comick (Unoriginal) | `all.comicklive` | `src/all/comicklive` | — | `d9420cd1` | ported, fixture + live tests |
-| Atsumaru | `en.atsumaru` | `src/en/atsumaru` | — | `d9420cd1` | ported, fixture + live tests |
-| Asura Scans | `en.asurascans` | `src/en/asurascans` | — | `d9420cd1` | ported, fixture + live tests; tile unscrambling via `getImageTransform` |
-| Kagane | `all.kagane` | `src/all/kagane` | — | `d9420cd1` | ported (18 languages), fixtures built from upstream's DTOs (API behind a Cloudflare check); live tests need the check solved |
-| MangaFire | `all.mangafire` | `src/all/mangafire` | — | `d9420cd1` | ported (7 languages), fixture + live tests; VRF signing verified against a JVM run of upstream's code; automatic shape-captcha solving runs upstream's OpenCV.js solver in the host WebView but has never run against a live captcha (otherwise "Open in WebView") |
-| Comix | `en.comix` | `src/en/comix` | — | `d9420cd1` | ported; details have fixture + live tests; browse, chapter list and reader run upstream's page scripts in the host WebView (checked in desktop Chrome, not in the app; no tests); no native taps or request blocking; grid descrambling via `getImageTransform` (unit cases only); XOR-encoded images not supported |
+| Comick (Unoriginal) | `all.comicklive` | `src/all/comicklive` | — | `92906c0382` | ported, fixture + live tests; stateful pagination now rejects a page requested before page 1 |
+| Atsumaru | `en.atsumaru` | `src/en/atsumaru` | — | `d9420cd1` | ported, fixture + live tests; **behind**: upstream's `9068def024` rewrites search (separate 18+ browse vs. search-adult settings, max-chapters filter, multi-year filter, random sort) and chapter-limit/promo-page retry handling — needs its own porting pass |
+| Asura Scans | `en.asurascans` | `src/en/asurascans` | — | `92906c0382` | ported, fixture + live tests; tile unscrambling via `getImageTransform` |
+| Kagane | `all.kagane` | `src/all/kagane` | — | `92906c0382` | ported (18 languages), fixtures built from upstream's DTOs (API behind a Cloudflare check); live tests need the check solved |
+| MangaFire | `all.mangafire` | `src/all/mangafire` | — | `de6282d728` | ported (7 languages), fixture + live tests; chapter numbering now always trusts the site's own number (no more regex-guessed numbers from the chapter title); genre list includes demographics; VRF signing verified against a JVM run of upstream's code; automatic shape-captcha solving runs upstream's OpenCV.js solver in the host WebView but has never run against a live captcha (otherwise "Open in WebView") |
+| Comix | `en.comix` | `src/en/comix` | — | `d9420cd1` | ported; details have fixture + live tests; browse, chapter list and reader run upstream's page scripts in the host WebView (checked in desktop Chrome, not in the app; no tests); no native taps or request blocking; grid descrambling via `getImageTransform` (unit cases only); XOR-encoded images not supported; **behind**: upstream rewrote the site's whole challenge/key layer (`128f31037c` and others drop ~2600 lines of captcha/descrambling code for a new SecureKey/SiteKey scheme) — needs its own porting pass, not a mechanical sync |
 | Mangasushi | `en.mangasushi` | `src/en/mangasushi` | `lib-multisrc/madara` (`sdk/themes/madara`) | `d9420cd1` | ported, fixture + live tests; theme example (MangaAjax chapters) |
 | Aster Scans | `en.asterscans` | `src/en/asterscans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `d9420cd1` | ported, fixture + live tests; theme example |
 | Manhua Plus | `en.manhuaplus` | `src/en/manhuaplus` | `lib-multisrc/madara` (`sdk/themes/madara`) | `d9420cd1` | ported, fixture + live tests; upstream's User-Agent swap for *.wordpress.com images is not needed (the apps send a browser's headers) |

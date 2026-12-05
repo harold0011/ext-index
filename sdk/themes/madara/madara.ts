@@ -1,6 +1,6 @@
-// Port of lib-multisrc/madara/.../Madara.kt @ d9420cd1: browse and search through admin-ajax.php
+// Port of lib-multisrc/madara/.../Madara.kt @ 1b7f0378a1: browse and search through admin-ajax.php
 // (`madara_load_more`).
-import { Fetch, type FilterList, FormBody, Header, MangasPage, Separator } from "@sdk";
+import { Fetch, type FilterList, FormBody, Header, MangasPage, type SManga, Separator } from "@sdk";
 import {
   AdultFilter,
   GenreConditionFilter,
@@ -31,8 +31,16 @@ export abstract class Madara extends MadaraBase {
     return this.ajaxList(page, "latest");
   }
 
-  getSearchMangaList(page: number, query: string, filters: FilterList): Promise<MangasPage> {
-    return this.ajaxList(page, "search", query, filters);
+  async getSearchMangaList(page: number, query: string, filters: FilterList): Promise<MangasPage> {
+    if (!query.trim()) return this.ajaxList(page, "search", query, filters);
+    // WordPress search skips alternative names, which WP Manga keeps in post meta.
+    const [byTitle, byAltName] = await Promise.all([
+      this.ajaxList(page, "search", query, filters),
+      this.ajaxList(page, "search", query, filters, true),
+    ]);
+    const seen = new Set<string>();
+    const mangas = [...byTitle.mangas, ...byAltName.mangas].filter((manga: SManga) => (seen.has(manga.url) ? false : seen.add(manga.url)));
+    return new MangasPage(mangas, byTitle.hasNextPage || byAltName.hasNextPage);
   }
 
   protected getFilterListFromData(genres: GenreRoute[]): FilterList {
@@ -55,7 +63,7 @@ export abstract class Madara extends MadaraBase {
     return filters;
   }
 
-  private async ajaxList(page: number, mode: BrowseMode, query = "", filters: FilterList = []): Promise<MangasPage> {
+  private async ajaxList(page: number, mode: BrowseMode, query = "", filters: FilterList = [], byAltName = false): Promise<MangasPage> {
     const body = new FormBody()
       .add("action", "madara_load_more")
       .add("page", String(page - 1))
@@ -72,7 +80,14 @@ export abstract class Madara extends MadaraBase {
     }
     if (mode === "popular") sort(body, "_wp_manga_views");
     else if (mode === "latest") sort(body, "_latest_update");
-    else this.addFilters(body, query, filters, this.filterNonMangaItems ? 1 : 0);
+    else this.addFilters(body, filters, this.filterNonMangaItems ? 1 : 0);
+    if (byAltName) {
+      body.add("vars[meta_query][alternative][key]", "_wp_manga_alternative");
+      body.add("vars[meta_query][alternative][value]", query);
+      body.add("vars[meta_query][alternative][compare]", "LIKE");
+    } else if (query.trim()) {
+      body.add("vars[s]", query);
+    }
     const response = await this.client.post(`${this.baseUrl}/wp-admin/admin-ajax.php`, body.build(), {
       headers: this.xhrHeaders,
       fetch: Fetch.XHR,
@@ -81,8 +96,7 @@ export abstract class Madara extends MadaraBase {
     return new MangasPage(mangas, mangas.length === this.pageSize);
   }
 
-  private addFilters(body: FormBody, query: string, filters: FilterList, initialMetaQueryIndex: number): void {
-    if (query.trim()) body.add("vars[s]", query);
+  private addFilters(body: FormBody, filters: FilterList, initialMetaQueryIndex: number): void {
     let metaQueryIndex = initialMetaQueryIndex;
     let taxonomyQueryIndex = 0;
     const genreList = filters.find((filter): filter is GenreList => filter instanceof GenreList);
@@ -137,7 +151,7 @@ export abstract class Madara extends MadaraBase {
           metaQueryIndex++;
         }
       } else if (filter instanceof GenreConditionFilter) {
-        if (filter.state === 1 && genres.length > 0) body.add(`vars[tax_query][${taxonomyQueryIndex}][operation]`, "AND");
+        if (filter.state === 1 && genres.length > 0) body.add(`vars[tax_query][${taxonomyQueryIndex}][operator]`, "AND");
       } else if (filter instanceof GenreList) {
         if (genres.length > 0) {
           body.add(`vars[tax_query][${taxonomyQueryIndex}][taxonomy]`, "wp-manga-genre");

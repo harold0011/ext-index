@@ -1,4 +1,4 @@
-// Port of lib-multisrc/madara/.../MadaraBase.kt @ d9420cd1.
+// Port of lib-multisrc/madara/.../MadaraBase.kt @ 1b7f0378a1.
 //
 // Differences from upstream, because the host contract has no `memo` on SManga/SChapter:
 // - Manga URLs are paths (`/manga/<slug>/`), as Madara used before lib 1.6, instead of the post ID
@@ -30,6 +30,7 @@ import {
   substringBefore,
   substringBeforeLast,
   toHttpUrl,
+  toHttpUrlOrNull,
   urlWithoutDomain,
   base64Decode,
 } from "@sdk";
@@ -128,6 +129,7 @@ export abstract class MadaraBase extends KeiSource {
       [this.intl.get("status_filter_ongoing"), "on-going"],
       [this.intl.get("status_filter_canceled"), "canceled"],
       [this.intl.get("status_filter_on_hold"), "on-hold"],
+      [this.intl.get("status_filter_upcoming"), "upcoming"],
     ];
   }
 
@@ -284,14 +286,29 @@ export abstract class MadaraBase extends KeiSource {
 
   protected override async getMangaByUrl(url: HttpUrl): Promise<SManga | null> {
     if (url.host !== toHttpUrl(this.baseUrl).host) return null;
-    const document = (await this.client.get(url, Fetch.DOCUMENT)).asJsoup();
+    const page = (await this.client.get(url, Fetch.DOCUMENT)).asJsoup();
+    // A chapter page carries the post id of its series, not the series' own markup.
+    const document = page.selectFirst("body.reading-manga") ? await this.seriesDocumentFromChapterPage(page) : page;
+    // Other pages, like the home page or a genre, have no series title.
+    if (!document || !document.selectFirst(this.mangaDetailsSelectorTitle)?.ownText()) return null;
     const manga = this.parseDetails(document);
     manga.initialized = true;
     return manga;
   }
 
+  private async seriesDocumentFromChapterPage(page: Document): Promise<Document | null> {
+    const seriesId = this.mangaId(page);
+    if (!seriesId) return null;
+    return (await this.client.get(this.postUrl(seriesId), Fetch.DOCUMENT.from(page.location()))).asJsoup();
+  }
+
+  // Some sites send a bare ?p= to the home page.
+  private postUrl(id: string): string {
+    return toHttpUrl(this.baseUrl).newBuilder().addQueryParameter("post_type", "wp-manga").addQueryParameter("p", id).build().toString();
+  }
+
   override getMangaUrl(manga: SManga): string {
-    return isDigits(manga.url) ? `${this.baseUrl}/?p=${manga.url}` : toHttpUrl(this.baseUrl).resolve(manga.url)?.toString() ?? this.baseUrl + manga.url;
+    return isDigits(manga.url) ? this.postUrl(manga.url) : toHttpUrl(this.baseUrl).resolve(manga.url)?.toString() ?? this.baseUrl + manga.url;
   }
 
   async fetchMangaUpdate(manga: SManga, chapters: SChapter[], _fetchDetails: boolean, fetchChapters: boolean): Promise<SMangaUpdate> {
@@ -321,7 +338,7 @@ export abstract class MadaraBase extends KeiSource {
       manga.description = paragraphs.isNotEmpty() ? paragraphs.map((p) => p.text()).join("\n\n") : descriptionElement.text();
     }
     const alternative = document.selectFirst(this.altNameSelector)?.ownText();
-    if (alternative && !this.isUpdating(alternative)) {
+    if (alternative && alternative !== manga.title && !this.isUpdating(alternative)) {
       manga.description = [manga.description, `${this.intl.get("alt_names_heading")} ${alternative}`].filter((part) => part !== null).join("\n\n");
     }
     const thumbnail = document.selectFirst(this.mangaDetailsSelectorThumbnail);
@@ -406,8 +423,12 @@ export abstract class MadaraBase extends KeiSource {
 
   protected chapterFromElement(element: Element): SChapter | null {
     const link = element.selectFirst(this.chapterUrlSelector);
-    const href = link?.attr("abs:href");
-    if (!link || !href) return null;
+    if (!link) return null;
+    // Locked premium chapters link to "#" until bought, which would resolve to the request URL.
+    const rawHref = link.attr("href").trim();
+    if (rawHref.startsWith("#") || rawHref.startsWith("javascript:")) return null;
+    const href = link.attr("abs:href");
+    if (!href) return null;
     const chapter = SChapter.create();
     chapter.url = toHttpUrl(href).encodedPath;
     const nameSelector = this.chapterNameSelector;
@@ -453,6 +474,10 @@ export abstract class MadaraBase extends KeiSource {
         const url = img ? this.imageFromElement(img) : null;
         if (url) pages.push(new Page(index, document.location(), url));
       });
+      // The notice WP Manga shows guests on chapters set to need an account.
+      if (pages.length === 0 && document.selectFirst(".content-blocked.login-required")) {
+        throw new Error(this.intl.get("login_required"));
+      }
       return pages;
     }
     const src = protector.attr("src");
@@ -581,8 +606,9 @@ export abstract class MadaraBase extends KeiSource {
       nonBlank(document.selectFirst("input.rating-post-id")?.attr("value")) ??
       nonBlank(document.selectFirst("a[data-post]")?.attr("data-post")) ??
       (() => {
-        const href = document.selectFirst("link[rel=shortlink]")?.attr("href") ?? "";
-        return href.includes("?p=") ? nonBlank(substringBefore(substringAfter(href, "?p="), "&")) : null;
+        const href = document.selectFirst("link[rel=shortlink]")?.attr("abs:href");
+        const parsed = href ? toHttpUrlOrNull(href) : null;
+        return nonBlank(parsed?.queryParameter("p") ?? undefined);
       })()
     );
   }

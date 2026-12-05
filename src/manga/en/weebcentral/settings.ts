@@ -1,4 +1,4 @@
-// Port of src/en/weebcentral/.../WeebCentral.kt @ d9420cd1: setupPreferenceScreen and the preference it reads.
+// Port of src/en/weebcentral/.../WeebCentral.kt @ 92906c0382: setupPreferenceScreen and the preference it reads.
 import { type PreferenceScreen, type SharedPreferences, SwitchPreferenceCompat } from "@sdk";
 
 const PREF_CLEAN_TITLE = "pref_clean_title";

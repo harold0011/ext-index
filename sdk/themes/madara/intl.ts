@@ -1,4 +1,4 @@
-// lib-multisrc/madara/assets/i18n/messages_*.properties @ d9420cd1, standing in for lib:i18n.
+// lib-multisrc/madara/assets/i18n/messages_*.properties @ 1b7f0378a1, standing in for lib:i18n.
 import { Intl } from "@sdk";
 
 export const intlFor = (lang: string) => new Intl(lang, messages);
@@ -13,6 +13,7 @@ const messages: Record<string, Record<string, string>> = {
     status_filter_ongoing: "Ongoing",
     status_filter_canceled: "Canceled",
     status_filter_on_hold: "On Hold",
+    status_filter_upcoming: "Upcoming",
     order_by_filter_title: "Order By",
     order_by_filter_relevance: "Relevance",
     order_by_filter_latest: "Latest",
@@ -32,6 +33,7 @@ const messages: Record<string, Record<string, string>> = {
     genre_filter_title: "Genres",
     genre_missing_warning: "Press 'Reset' to attempt to show the genres",
     alt_names_heading: "Alternative Names:",
+    login_required: "Log in to the site in WebView to read this chapter",
   },
   "es": {
     author_filter_title: "Autor",
@@ -42,6 +44,7 @@ const messages: Record<string, Record<string, string>> = {
     status_filter_ongoing: "En curso",
     status_filter_canceled: "Cancelado",
     status_filter_on_hold: "En pausa",
+    status_filter_upcoming: "Próximamente",
     order_by_filter_title: "Ordenar por",
     order_by_filter_relevance: "Relevancia",
     order_by_filter_latest: "Reciente",
@@ -60,6 +63,7 @@ const messages: Record<string, Record<string, string>> = {
     genre_filter_title: "Géneros",
     genre_missing_warning: "Presione 'Restablecer' para intentar mostrar los géneros",
     alt_names_heading: "Nombres Alternativos:",
+    login_required: "Inicie sesión en WebView para leer este capítulo",
   },
   "pt-BR": {
     author_filter_title: "Autor",
@@ -70,6 +74,7 @@ const messages: Record<string, Record<string, string>> = {
     status_filter_ongoing: "Em andamento",
     status_filter_canceled: "Cancelado",
     status_filter_on_hold: "Pausado",
+    status_filter_upcoming: "Em breve",
     order_by_filter_title: "Ordenar por",
     order_by_filter_relevance: "Relevância",
     order_by_filter_latest: "Recentes",
@@ -88,6 +93,7 @@ const messages: Record<string, Record<string, string>> = {
     genre_filter_title: "Gêneros",
     genre_missing_warning: "Aperte 'Redefinir' para tentar mostrar os gêneros",
     alt_names_heading: "Nomes alternativos:",
+    login_required: "Faça login no WebView para ler este capítulo",
   },
   "uk": {
     author_filter_title: "Автор",
@@ -98,6 +104,7 @@ const messages: Record<string, Record<string, string>> = {
     status_filter_ongoing: "Триває",
     status_filter_canceled: "Скасовано",
     status_filter_on_hold: "Призупинено",
+    status_filter_upcoming: "Анонсовано",
     order_by_filter_title: "Сортування",
     order_by_filter_relevance: "За релевантністю",
     order_by_filter_latest: "Останні",
@@ -117,5 +124,6 @@ const messages: Record<string, Record<string, string>> = {
     genre_filter_title: "Жанри",
     genre_missing_warning: "Натисніть «Скинути», щоб спробувати показати жанри",
     alt_names_heading: "Альтернативні назви:",
+    login_required: "Увійдіть на сайт у WebView, щоб читати цей розділ",
   },
 };

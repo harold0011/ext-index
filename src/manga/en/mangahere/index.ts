@@ -1,4 +1,4 @@
-// Port of src/en/mangahere/.../Mangahere.kt @ d9420cd1. Method names follow the original.
+// Port of src/en/mangahere/.../Mangahere.kt @ 92906c0382. Method names follow the original.
 import {
   type ClientBuilder,
   defineExtension,
