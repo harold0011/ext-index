@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "url": "https://legionscans.com/wp/manga/?page=1&order=popular",
+      "file": "fixtures/manga_popular.html"
+    },
+    {
+      "url": "https://legionscans.com/wp/wp/manga/gacha-infinita-nivel-9999/",
+      "file": "fixtures/gacha_infinita_nivel_9999.html"
+    },
+    {
+      "url": "https://legionscans.com/wp/wp/2026/11/19/220-5/",
+      "file": "fixtures/220_5.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "GACHA INFINITA",
+        "mangas.0.url": "/wp/manga/gacha-infinita-nivel-9999/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "mangaUpdate /wp/manga/gacha-infinita-nivel-9999/",
+      "call": "mangaUpdate",
+      "args": [
+        {
+          "url": "/wp/manga/gacha-infinita-nivel-9999/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "manga.title": "GACHA INFINITA",
+        "manga.author": "MEIKYOU Shisui",
+        "manga.status": 1,
+        "chapters.length": 237,
+        "chapters.0.name": "Chapter 220",
+        "chapters.0.url": "/wp/2026/11/19/220-5/"
+      }
+    },
+    {
+      "name": "pages /wp/2026/11/19/220-5/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/wp/2026/11/19/220-5/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 18,
+        "0.imageUrl": "https://i1.wp.com/imagizer.imageshack.com/v2/xq70/924/jZQnxl.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -46,6 +46,8 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | Madara Scans | `en.madarascans` | `src/en/madarascans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `d9420cd1` | ported, fixture + live tests; hides paid chapters by default (setting, `MangaThemesiaPaidChapterHelper`) |
 | AnzManga | `es.anzmanga` | `src/es/anzmanga` | `lib-multisrc/mmrcms` (`sdk/themes/mmrcms`) | `75042c1e` | ported, fixture + full live flow verified; Google Drive chapter images are rewritten to the reliable googleusercontent host |
 | UnderTranslations | `es.undertranslations` | `src/es/undertranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
+| Cerberus Series | `es.cerberusseries` | `src/es/cerberusseries` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified; upstream base URL includes `/wp` |
+| Rakuen Translations | `es.rakuentranslations` | `src/es/rakuentranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 
 ## Media sources
 

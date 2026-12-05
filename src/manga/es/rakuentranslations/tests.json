@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "url": "https://rakuentranslations.com/manga/?page=1&order=popular",
+      "file": "fixtures/manga_popular.html"
+    },
+    {
+      "url": "https://rakuentranslations.com/manga/class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta/",
+      "file": "fixtures/class_no_daikirai_na_joshi_to_kekkon_sur.html"
+    },
+    {
+      "url": "https://rakuentranslations.com/class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta-capitulo-56-2/",
+      "file": "fixtures/class_no_daikirai_na_joshi_to_kekkon_sur_2.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "Class no Daikirai na Joshi to Kekkon Suru Koto ni Natta",
+        "mangas.0.url": "/manga/class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "mangaUpdate /manga/class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta/",
+      "call": "mangaUpdate",
+      "args": [
+        {
+          "url": "/manga/class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "manga.title": "Class no Daikirai na Joshi to Kekkon Suru Koto ni Natta",
+        "manga.author": "AMANO Seiju",
+        "manga.status": 1,
+        "chapters.length": 69,
+        "chapters.0.name": "Capítulo 56.2",
+        "chapters.0.url": "/class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta-capitulo-56-2/"
+      }
+    },
+    {
+      "name": "pages /class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta-capitulo-56-2/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta-capitulo-56-2/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 17,
+        "0.imageUrl": "https://i1.wp.com/rakuentranslations.com/wp-content/uploads/2026/10/0.1-89.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Rakuen Translations",
+  "lang": "es",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/es/rakuentranslations",
+    "commit": "75042c1e"
+  }
+}

@@ -22,9 +22,9 @@ test("new and legacy source queries resolve to the same stable package", () => {
   assert.equal(resolveExtension("es.anzmanga").pkg, extension.pkg);
 });
 
-test("every migrated source has a kind directory without changing its package ID", () => {
+test("every discovered source has a kind directory without changing its package ID", () => {
   const extensions = findExtensions();
-  assert.equal(extensions.length, 30);
+  assert.equal(extensions.length, 32);
   assert.ok(extensions.every((extension) => extension.kind === "manga" || extension.kind === "media"));
   assert.equal(new Set(extensions.map((extension) => extension.pkg)).size, extensions.length);
 });
