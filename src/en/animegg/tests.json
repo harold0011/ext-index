@@ -1,0 +1,47 @@
+{
+  "routes": [
+    {
+      "url": "https://www.animegg.org/search/?q=frieren",
+      "file": "fixtures/animegg-search-frieren.html"
+    },
+    {
+      "url": "https://www.animegg.org/series/sousou-no-frieren",
+      "file": "fixtures/animegg-series-sousou-no-frieren.html"
+    },
+    {
+      "url": "https://www.animegg.org/sousou-no-frieren-episode-1",
+      "file": "fixtures/animegg-sousou-no-frieren-episode-1.html"
+    },
+    {
+      "url": "https://www.animegg.org/embed/131519",
+      "file": "fixtures/animegg-embed-131519.html"
+    },
+    {
+      "url": "https://www.animegg.org/embed/131769",
+      "file": "fixtures/animegg-embed-131769.html"
+    }
+  ],
+  "media": [
+    {
+      "name": "search finds Frieren",
+      "call": "search",
+      "args": ["frieren", 1],
+      "expect": { "minResults": 1, "firstTitleMatches": "Frieren" }
+    },
+    {
+      "name": "detail includes episodes",
+      "call": "getDetail",
+      "args": ["https://www.animegg.org/series/sousou-no-frieren"],
+      "expect": { "titleMatches": "Frieren", "hasEpisodes": true, "count": 25, "monotonic": true }
+    },
+    {
+      "name": "episode resolves MP4 qualities",
+      "call": "getVideoSources",
+      "args": ["https://www.animegg.org/sousou-no-frieren-episode-1"],
+      "expect": { "headersHaveReferer": true, "paths": { "0.container": "mp4", "0.quality": "1080p", "0.kind": "sub" } }
+    }
+  ],
+  "mediaLive": {
+    "query": "frieren"
+  }
+}
