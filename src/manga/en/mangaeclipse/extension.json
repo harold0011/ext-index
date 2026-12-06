@@ -1,7 +1,7 @@
 {
   "name": "Manga Eclipse",
   "lang": "en",
-  "versionCode": 2,
+  "versionCode": 3,
   "nsfw": false,
   "upstream": {
     "path": "src/en/mangaeclipse",

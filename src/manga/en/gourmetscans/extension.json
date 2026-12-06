@@ -1,0 +1,10 @@
+{
+  "name": "Gourmet Scans",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": true,
+  "upstream": {
+    "path": "src/en/gourmetscans",
+    "commit": "75042c1e"
+  }
+}

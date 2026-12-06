@@ -1,7 +1,7 @@
 # Source catalog
 
-Current inventory: **40 manga extensions**, **9 published media sources**, and **1 unpublished broken media
-experiment** (50 packages total). The tables below are the canonical human-readable inventory; the generated
+Current inventory: **45 manga extensions**, **9 published media sources**, and **1 unpublished broken media
+experiment** (55 packages total). The tables below are the canonical human-readable inventory; the generated
 `dist/index.json` and `dist/media.json` remain the publishing authority.
 
 Every extension here was ported by hand from
@@ -26,7 +26,7 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | `sdk/themes/mangathemesia` | `lib-multisrc/mangathemesia` | `92906c0382` | `en.asterscans` |
 | `sdk/themes/mmrcms` | `lib-multisrc/mmrcms` | `44249edaab` | `en.readcomicsonline` |
 
-## Manga extensions (40 published)
+## Manga extensions (45 published)
 
 | Extension | Package | Upstream path | Theme / libs | Commit | Status |
 |---|---|---|---|---|---|
@@ -65,6 +65,11 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | Violet Scans | `en.violetscans` | `src/en/violetscans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + live tests; fixed source id (upstream's `pkgName` is `en.shojoscans`, a rebrand) |
 | Eva Scans | `en.evascans` | `src/en/evascans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + live tests; paid-chapter helper with a site-specific locked-chapter selector; no locked chapters seen live to exercise the 🔒 path |
 | Scythe Scans | `en.erosscans` | `src/en/erosscans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + live tests; fixed source id, rate limited |
+| Manhwa Reads | `en.manhwareads` | `src/en/manhwareads` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; MangaAjax chapters |
+| GalaxyDegenScans | `en.galaxydegenscans` | `src/en/galaxydegenscans` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; MangaAjax chapters |
+| Gourmet Scans | `en.gourmetscans` | `src/en/gourmetscans` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture for popular/search only; details/chapters/pages are behind a Cloudflare check (same caveat as `en.readcomicsonline`), live test in the app only; `mangaSubString = "project"` |
+| Manhwatop | `en.manhwatop` | `src/en/manhwatop` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, no fixtures — the site is behind a Cloudflare check from the first request; live test in the app only; does not flag non-manga items (`filterNonMangaItems = false`) |
+| Frieren Online | `en.frierenonline` | `src/en/frierenonline` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; single-series site, no latest/filters; its details page redirects to `/`, so `parseDetails` now takes an optional `preserveUrl` (ported from upstream, previously dropped) to keep the manga's real url on update instead of adopting the redirect target; chapter urls get `/manga` re-prepended after the same redirect |
 | AnzManga | `es.anzmanga` | `src/es/anzmanga` | `lib-multisrc/mmrcms` (`sdk/themes/mmrcms`) | `75042c1e` | ported, fixture + full live flow verified; Google Drive chapter images are rewritten to the reliable googleusercontent host |
 | UnderTranslations | `es.undertranslations` | `src/es/undertranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 | Cerberus Series | `es.cerberusseries` | `src/es/cerberusseries` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified; upstream base URL includes `/wp` |

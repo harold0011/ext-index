@@ -1,0 +1,10 @@
+{
+  "name": "GalaxyDegenScans",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": true,
+  "upstream": {
+    "path": "src/en/galaxydegenscans",
+    "commit": "75042c1e"
+  }
+}

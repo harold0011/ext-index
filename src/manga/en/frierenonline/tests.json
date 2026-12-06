@@ -1,0 +1,56 @@
+{
+  "routes": [
+    {
+      "url": "https://www.frieren.online/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://www.frieren.online/manga/sousou-no-frieren/",
+      "file": "fixtures/sousou_no_frieren.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 1,
+        "mangas.0.title": "Frieren: Beyond Journey’s End",
+        "mangas.0.url": "/manga/sousou-no-frieren/",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "details /manga/sousou-no-frieren/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/sousou-no-frieren/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Frieren: Beyond Journey's End Manga",
+        "author": "YAMADA Kanehito",
+        "status": 1
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

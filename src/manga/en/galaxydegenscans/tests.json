@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://gdscans.com/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://gdscans.com/manga/",
+      "file": "fixtures/manga.html"
+    },
+    {
+      "url": "https://gdscans.com/manga/rhxs/",
+      "file": "fixtures/rhxs.html"
+    },
+    {
+      "url": "https://gdscans.com/manga/rhxs/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://gdscans.com/manga/rhxs/volume-9/ch-40/",
+      "file": "fixtures/ch_40.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Reincarnated • The Hero Marries the Sage",
+        "mangas.0.url": "/manga/rhxs/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/rhxs/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/rhxs/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Reincarnated • The Hero Marries the Sage",
+        "author": "Fujiki Washiro",
+        "status": 1
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "hero"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Reincarnated • The Hero Marries the Sage",
+        "mangas.0.url": "/manga/rhxs/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "chapters /manga/rhxs/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/rhxs/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 44,
+        "0.name": "Ch.40 - Golden World Tree",
+        "0.url": "/manga/rhxs/volume-9/ch-40/"
+      }
+    },
+    {
+      "name": "pages /manga/rhxs/volume-9/ch-40/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/rhxs/volume-9/ch-40/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 34,
+        "0.imageUrl": "https://gdscans.com/wp-content/uploads/WP-manga/data/manga_6402c2a2e68ee/d81d3ff1ffb18106fa6823d6fd60c035/000.webp"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

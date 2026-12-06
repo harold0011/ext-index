@@ -1,0 +1,10 @@
+{
+  "name": "Manhwa Reads",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": true,
+  "upstream": {
+    "path": "src/en/manhwareads",
+    "commit": "75042c1e"
+  }
+}

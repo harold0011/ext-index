@@ -315,14 +315,16 @@ export abstract class MadaraBase extends KeiSource {
     const document = (await this.client.get(this.getMangaUrl(manga), Fetch.DOCUMENT)).asJsoup();
     this.enqueueViewCount(document);
     const mangaPath = toHttpUrl(document.location()).encodedPath;
-    const updated = this.parseDetails(document);
+    // Some sites redirect every manga path to a fixed page (e.g. a single-series site's details
+    // page redirecting to "/"); keep the known-good url rather than adopting the redirect target.
+    const updated = this.parseDetails(document, manga.url);
     const updatedChapters = fetchChapters ? await this.fetchChapters(mangaPath, document) : chapters;
     return new SMangaUpdate(updated, updatedChapters);
   }
 
-  protected parseDetails(document: Document): SManga {
+  protected parseDetails(document: Document, preserveUrl?: string): SManga {
     const manga = SManga.create();
-    manga.url = urlWithoutDomain(document.location());
+    manga.url = preserveUrl ?? urlWithoutDomain(document.location());
     manga.title = document.expectFirst(this.mangaDetailsSelectorTitle).ownText();
     const people = (selector: string) =>
       document

@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://manhwareads.com/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://manhwareads.com/manga/black-clover/",
+      "file": "fixtures/black_clover.html"
+    },
+    {
+      "url": "https://manhwareads.com/manga/black-clover/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://manhwareads.com/manga/black-clover/05/vol-05-chapter-044-siblings/",
+      "file": "fixtures/vol_05_chapter_044_siblings.html"
+    },
+    {
+      "url": "https://manhwareads.com/manga/",
+      "file": "fixtures/manga.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "The Little Brat Runs Wild",
+        "mangas.0.url": "/manga/the-little-brat-runs-wild/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "brat"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "The Little Brat Runs Wild",
+        "mangas.0.url": "/manga/the-little-brat-runs-wild/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/black-clover/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/black-clover/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Black Clover",
+        "author": "TABATA Yuuki",
+        "status": 2
+      }
+    },
+    {
+      "name": "chapters /manga/black-clover/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/black-clover/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 343,
+        "0.name": "Chapter 035.5",
+        "0.url": "/manga/black-clover/chapter-035-5/"
+      }
+    },
+    {
+      "name": "pages /manga/black-clover/05/vol-05-chapter-044-siblings/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/black-clover/05/vol-05-chapter-044-siblings/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 17,
+        "0.imageUrl": "https://manhwareads.com/wp-content/uploads/WP-manga/data/manga_6ae72cc8f29db/vol-05-chapter-044-siblings/v001.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}
