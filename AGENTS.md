@@ -2,6 +2,13 @@
 
 Read this file before changing the repository. Also read `CONTRIBUTING.md` and the relevant guide in `docs/`.
 
+Picking the next source to port? [`docs/porting-triage.html`](docs/porting-triage.html) is a filterable
+triage of every candidate in `keiyoushi/extensions-source` and `yuzono/anime-extensions` (open it in a
+browser), bucketed by expected effort, with a "dropped" bucket recording what was tried and rejected this
+session (and why) so it isn't re-attempted blind. It's a snapshot from 2026-12-06 — re-check the live
+site before trusting a bucket, since several "easy" ones turned out Cloudflare-gated or dead despite every
+static signal looking fine.
+
 ## Repository invariants
 
 - Manga lives in `src/manga/<lang>/<name>/`; anime/video lives in `src/media/<lang>/<name>/`.
@@ -19,7 +26,9 @@ Read this file before changing the repository. Also read `CONTRIBUTING.md` and t
 
 ## Porting workflow
 
-1. Prefer a source that matches an existing SDK theme or proven media-family adapter.
+1. Prefer a source that matches an existing SDK theme or proven media-family adapter. See
+   `docs/porting-triage.html` for a pre-sorted candidate list; verify reachability and scan the
+   Kotlin for a captcha/challenge solver before committing to one (static signals undersell both).
 2. Scaffold manga ports with `npm run new -- --upstream src/<lang>/<name> --yes` when possible.
 3. Port upstream behavior, not only enough markup to make one page pass.
 4. Verify the complete live flow: browse/search, details, chapters/episodes, and pages/streams.
