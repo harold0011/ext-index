@@ -1,0 +1,55 @@
+{
+  "routes": [
+    {
+      "url": "https://luciferdonghua.in/page/1/?s=Renegade%20Immortal",
+      "file": "fixtures/luciferdonghua-page-1-Renegade-Immortal.html"
+    },
+    {
+      "url": "https://luciferdonghua.in/anime/renegade-immortal-xian-ni/",
+      "file": "fixtures/luciferdonghua-anime-renegade-immortal-xian-ni.html"
+    },
+    {
+      "url": "https://luciferdonghua.in/renegade-immortal-xian-ni-episode-169-lucifer-donghua/",
+      "file": "fixtures/luciferdonghua-renegade-immortal-xian-ni-episode-169-lu.html"
+    },
+    {
+      "url": "https://luciferdonghua.in/renegade-immortal-xian-ni-episode-169-lucifer-donghua/v/1/",
+      "file": "fixtures/luciferdonghua-v-1.html"
+    },
+    {
+      "url": "https://luciferdonghua.in/renegade-immortal-xian-ni-episode-169-lucifer-donghua/v/2/",
+      "file": "fixtures/luciferdonghua-v-2.html"
+    },
+    {
+      "url": "https://luciferdonghua.in/renegade-immortal-xian-ni-episode-169-lucifer-donghua/v/4/",
+      "file": "fixtures/luciferdonghua-v-4.html"
+    },
+    {
+      "url": "https://luciferdonghua.in/renegade-immortal-xian-ni-episode-169-lucifer-donghua/v/3/",
+      "file": "fixtures/luciferdonghua-v-3.html"
+    },
+    {
+      "url": "https://geo.dailymotion.com/video/k6hsHGnP9ZKm8nNdxcq.json?legacy=true&embedder=https%3A%2F%2Fluciferdonghua.in%2Frenegade-immortal-xian-ni-episode-169-lucifer-donghua%2F",
+      "file": "fixtures/geo-video-k6hsHGnP9ZKm8nNdxcq-json-true-https-luciferdo.json"
+    },
+    {
+      "url": "https://cdndirector.dailymotion.com/cdn/manifest/video/xc0zub2.m3u8?sec=zEDO5OYvCPalb-qyzekUAFxrA5_um6DAVSg70UCpBkOWukbK9tIVDqpb11OaaxzL2o0RGw_cjCr_Zbbjg5FiuA&dmTs=&dmV1st=",
+      "file": "fixtures/cdndirector-video-xc0zub2-m3u8-zEDO5OYvCPalb-qyzekU.m3u8",
+      "status": 403
+    },
+    {
+      "url": "https://ok.ru/videoembed/17703108086274?nochat=1",
+      "file": "fixtures/ok-videoembed-17703108086274-1.html"
+    },
+    {
+      "url": "https://rumble.com/hls-vod/7gx33g/playlist.m3u8",
+      "file": "fixtures/rumble-7gx33g-playlist-m3u8.m3u8"
+    }
+  ],
+  "media": [
+    { "name": "search finds Renegade Immortal", "call": "search", "args": ["Renegade Immortal"], "expect": { "minResults": 1, "firstTitleMatches": "^Renegade Immortal" } },
+    { "name": "detail", "call": "getDetail", "args": ["https://luciferdonghua.in/anime/renegade-immortal-xian-ni/"], "expect": { "hasEpisodes": true, "count": 170, "monotonic": true } },
+    { "name": "sources", "call": "getVideoSources", "args": ["https://luciferdonghua.in/renegade-immortal-xian-ni-episode-169-lucifer-donghua/"], "expect": { "someHls": true, "headersHaveReferer": true } }
+  ],
+  "mediaLive": { "query": "Renegade Immortal" }
+}

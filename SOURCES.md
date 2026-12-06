@@ -82,13 +82,17 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | Rakuen Translations | `es.rakuentranslations` | `src/es/rakuentranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 | Uchuujin Projects | `es.uchuujinprojects` | `src/es/uchuujinprojects` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 
-## Media sources (9 published, 1 unpublished)
+## Media sources (11 published, 1 unpublished)
 
 Ports of [Spyou/zangetsu-providers](https://github.com/Spyou/zangetsu-providers) (MIT, (c) Spyou)
 at commit `1e4e39d`, published in `media.json` (mediaApi 1). See
 [docs/ADDING-A-MEDIA-SOURCE.md](docs/ADDING-A-MEDIA-SOURCE.md).
 AniWave, AnimeKai, Anichi and AnimeSogo are ports of the Apache-2.0-licensed
 [yuzono/anime-extensions](https://github.com/yuzono/anime-extensions) AniKoto theme family.
+LuciferDonghua and DonghuaStream are the first ports of that repo's AnimeStream theme
+(`lib-multisrc/animestream`, commit `959d81c`): the shared base and Dailymotion/Rumble/Ok.ru
+extractors live in `src/media/en/luciferdonghua/` (`animestream.ts`, `extractors/`) and
+DonghuaStream imports them, the same way the AniKoto family shares `anikoto/sibling.ts`.
 
 | Source | Package | Upstream file | Version | Status |
 |---|---|---|---|---|
@@ -101,4 +105,6 @@ AniWave, AnimeKai, Anichi and AnimeSogo are ports of the Apache-2.0-licensed
 | BeatZ Anime | `es.beatzanime` | `src/es/beatzanime` | 4 | standalone port from yuzono/anime-extensions; fixture and full live flow verified with Frieren; direct Spanish-subbed MKV files |
 | AniWave (Unoriginal) | `en.aniwave` | `src/en/aniwave` | 4 | test port from yuzono/anime-extensions; shares the proven AniKoto-family parser and extractor; fixture and full live flow verified |
 | AnimeKai (Unoriginal) | `en.kotokai` | `src/en/kotokai` | 2 | test port from yuzono/anime-extensions; shares the proven AniKoto-family parser and extractor; fixture and full live flow verified |
+| LuciferDonghua | `en.luciferdonghua` | `src/en/luciferdonghua` | 21 | ported from yuzono/anime-extensions; first port of the AnimeStream theme (`animestream.ts`, shared with DonghuaStream); fixture and full live flow verified; Dailymotion/Rumble HLS and Ok.ru MP4 renditions; VidHide mirror not ported (packed-JS, one of four mirrors) |
+| DonghuaStream | `en.donghuastream` | `src/en/donghuastream` | 25 | ported from yuzono/anime-extensions; shares LuciferDonghua's AnimeStream base; fixture and full live flow verified; Dailymotion/Rumble HLS and Ok.ru MP4 renditions; StreamPlay mirror not ported (packed-JS, one of four mirrors) |
 | AnimeCube | `zh.animecube` | `providers/animecube.js` | 1.0.5 | ported, **broken and not published**: animecube.live was redesigned (November 2026) and its sources API is now obfuscated and token-gated; synthetic fixtures (reconstructed from what v1.0.5 parses) and compat tests only |
