@@ -1,0 +1,211 @@
+[
+  {
+    "name": "ArabAnime",
+    "pkg": "ar.arabanime",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "ar",
+    "nsfw": false,
+    "file": "ar.arabanime.js",
+    "sha256": "6a0745cc0bd7395b756102c76823d316929994803e3526ffd200e74e7e221a1c",
+    "icon": "icon/ar.arabanime.png",
+    "id": "arabanime",
+    "baseUrl": "https://www.arabanime.net",
+    "hasSettings": false
+  },
+  {
+    "name": "Anichi",
+    "pkg": "en.anichi",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "en",
+    "nsfw": true,
+    "file": "en.anichi.js",
+    "sha256": "dd160bf7f0543d758c096c16a4ba5ba6ea850d02a6e424bf5fabf6e3c5d53ba3",
+    "icon": "icon/en.anichi.png",
+    "id": "anichi",
+    "baseUrl": "https://anichi.cz",
+    "hasSettings": true
+  },
+  {
+    "name": "AniKoto",
+    "pkg": "en.anikoto",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "en",
+    "nsfw": false,
+    "file": "en.anikoto.js",
+    "sha256": "407206cc6a61a2eca784b80b4b66d8b4aec2f43b26b80936f8010434bb82f016",
+    "icon": "icon/en.anikoto.png",
+    "id": "anikoto",
+    "baseUrl": "https://anikototv.bz",
+    "hasSettings": true
+  },
+  {
+    "name": "AnimeGG",
+    "pkg": "en.animegg",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "en",
+    "nsfw": false,
+    "file": "en.animegg.js",
+    "sha256": "c1ba1aa60ba73070d3ec07bc8e992a9983d7214f3af03da332a94e50d7516154",
+    "icon": "icon/en.animegg.png",
+    "id": "animegg",
+    "baseUrl": "https://www.animegg.org",
+    "hasSettings": true
+  },
+  {
+    "name": "AnimeSogo",
+    "pkg": "en.animesogo",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "en",
+    "nsfw": true,
+    "file": "en.animesogo.js",
+    "sha256": "90ddb16fe7943c707bed6255e6a9fce54ac181b29e36b40fa0528271538d6353",
+    "icon": "icon/en.animesogo.png",
+    "id": "animesogo",
+    "baseUrl": "https://animesogo.to",
+    "hasSettings": true
+  },
+  {
+    "name": "AniWave (Unoriginal)",
+    "pkg": "en.aniwave",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 2,
+    "versionName": "1.2",
+    "lang": "en",
+    "nsfw": true,
+    "file": "en.aniwave.js",
+    "sha256": "fa5e57fe3e8fde771c09416e7fea941a76f4fdb84f0d8ae4c090ad149969c63c",
+    "icon": "icon/en.aniwave.png",
+    "id": "aniwave",
+    "baseUrl": "https://animewave.to",
+    "hasSettings": true
+  },
+  {
+    "name": "DonghuaStream",
+    "pkg": "en.donghuastream",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "en",
+    "nsfw": false,
+    "file": "en.donghuastream.js",
+    "sha256": "e3d5ca677cc76125492ac6fd6a63b0b5039503828bf194f6f9908a5ac8e5c716",
+    "icon": "icon/en.donghuastream.png",
+    "id": "donghuastream",
+    "baseUrl": "https://donghuastream.org",
+    "hasSettings": true
+  },
+  {
+    "name": "HiAnime",
+    "pkg": "en.hianime",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "en",
+    "nsfw": false,
+    "file": "en.hianime.js",
+    "sha256": "b4a19c2e20026429de5f9dae06252ede370ed0862244deb77846d090e44717fe",
+    "icon": "icon/en.hianime.png",
+    "id": "hianime",
+    "baseUrl": "https://hianime.fm",
+    "hasSettings": true
+  },
+  {
+    "name": "AnimeKai (Unoriginal)",
+    "pkg": "en.kotokai",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 2,
+    "versionName": "1.2",
+    "lang": "en",
+    "nsfw": true,
+    "file": "en.kotokai.js",
+    "sha256": "ede2cda38b3e054f7d0721a06b514c5d5022f8bc3b59ae18e376aea20fe20160",
+    "icon": "icon/en.kotokai.png",
+    "id": "kotokai",
+    "baseUrl": "https://animekaitv.to",
+    "hasSettings": true
+  },
+  {
+    "name": "LuciferDonghua",
+    "pkg": "en.luciferdonghua",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "en",
+    "nsfw": false,
+    "file": "en.luciferdonghua.js",
+    "sha256": "519634f29968843e5178c1f591eadc86decd0a92e71bfbe63ccf53ebf4088d20",
+    "icon": "icon/en.luciferdonghua.png",
+    "id": "luciferdonghua",
+    "baseUrl": "https://luciferdonghua.in",
+    "hasSettings": true
+  },
+  {
+    "name": "BeatZ Anime",
+    "pkg": "es.beatzanime",
+    "kind": "media",
+    "mediaApi": 1,
+    "type": [
+      "anime"
+    ],
+    "versionCode": 1,
+    "versionName": "1.1",
+    "lang": "es",
+    "nsfw": false,
+    "file": "es.beatzanime.js",
+    "sha256": "7f68f6772a305ef3b21635646c237d78b3bca56b82067e4857bc6e77b7bb197d",
+    "icon": "icon/es.beatzanime.png",
+    "id": "beatzanime",
+    "baseUrl": "https://www.beatz-anime.net",
+    "hasSettings": false
+  }
+]
