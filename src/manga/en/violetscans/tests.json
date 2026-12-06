@@ -1,0 +1,123 @@
+{
+  "routes": [
+    {
+      "url": "https://violetmanga.com/comics/?page=1&order=popular",
+      "file": "fixtures/comics_popular.html"
+    },
+    {
+      "url": "https://violetmanga.com/comics/?page=1&order=update",
+      "file": "fixtures/comics_update.html"
+    },
+    {
+      "url": "https://violetmanga.com/comics/?title=princess&page=1&status=&type=&order=",
+      "file": "fixtures/comics_princess.html"
+    },
+    {
+      "url": "https://violetmanga.com/comics/a-fortune-telling-princess/",
+      "file": "fixtures/a_fortune_telling_princess.html"
+    },
+    {
+      "url": "https://violetmanga.com/a-fortune-telling-princess-chapter-180/",
+      "file": "fixtures/a_fortune_telling_princess_chapter_180.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 30,
+        "mangas.0.title": "I’ll Be The Matriarch In This Life",
+        "mangas.0.url": "/comics/ill-be-the-matriarch-in-this-life/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "latest 1",
+      "call": "latest",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 29,
+        "mangas.0.title": "Lucia",
+        "mangas.0.url": "/comics/lucia/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search princess 1",
+      "call": "search",
+      "args": [
+        1,
+        "princess"
+      ],
+      "expect": {
+        "mangas.length": 28,
+        "mangas.0.title": "A Fortune-Telling Princess",
+        "mangas.0.url": "/comics/a-fortune-telling-princess/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /comics/a-fortune-telling-princess/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/comics/a-fortune-telling-princess/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "A Fortune-Telling Princess",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters https://violetmanga.com/comics/a-fortune-telling-princess/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/comics/a-fortune-telling-princess/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 181,
+        "0.name": "Chapter 180",
+        "0.url": "/a-fortune-telling-princess-chapter-180/"
+      }
+    },
+    {
+      "name": "pages /a-fortune-telling-princess-chapter-180/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/a-fortune-telling-princess-chapter-180/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 11,
+        "0.imageUrl": "https://violetmanga.com/wp-content/uploads/manga/72b6e6128e1c2c14df4ac279fc9a77cf/0001_9f4c966f.webp"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

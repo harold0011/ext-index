@@ -24,7 +24,7 @@ test("new and legacy source queries resolve to the same stable package", () => {
 
 test("every discovered source has a kind directory without changing its package ID", () => {
   const extensions = findExtensions();
-  assert.equal(extensions.length, 40);
+  assert.equal(extensions.length, 50);
   assert.ok(extensions.every((extension) => extension.kind === "manga" || extension.kind === "media"));
   assert.equal(new Set(extensions.map((extension) => extension.pkg)).size, extensions.length);
 });

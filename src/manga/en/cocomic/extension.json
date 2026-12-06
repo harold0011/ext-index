@@ -1,0 +1,10 @@
+{
+  "name": "Cocomic",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": true,
+  "upstream": {
+    "path": "src/en/cocomic",
+    "commit": "75042c1e"
+  }
+}

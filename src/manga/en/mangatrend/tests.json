@@ -1,0 +1,123 @@
+{
+  "routes": [
+    {
+      "url": "https://mangatrend.org/manga/?page=1&order=popular",
+      "file": "fixtures/manga_popular.html"
+    },
+    {
+      "url": "https://mangatrend.org/manga/?page=1&order=update",
+      "file": "fixtures/manga_update.html"
+    },
+    {
+      "url": "https://mangatrend.org/manga/?title=hunter&page=1&status=&type=&order=",
+      "file": "fixtures/manga_hunter.html"
+    },
+    {
+      "url": "https://mangatrend.org/manga/one-piece-english/",
+      "file": "fixtures/one_piece_english.html"
+    },
+    {
+      "url": "https://mangatrend.org/read-one-piece-1200-english/",
+      "file": "fixtures/read_one_piece_1200_english.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "One Piece English",
+        "mangas.0.url": "/manga/one-piece-english/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "latest 1",
+      "call": "latest",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "Delusion Manhwa (Portraits of Delusion): Story, Episodes and Where to Read",
+        "mangas.0.url": "/manga/delusion-manhwa/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search hunter 1",
+      "call": "search",
+      "args": [
+        1,
+        "hunter"
+      ],
+      "expect": {
+        "mangas.length": 1,
+        "mangas.0.title": "Hunter x Hunter English",
+        "mangas.0.url": "/manga/hunter-x-hunter/",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "details /manga/one-piece-english/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/one-piece-english/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "One Piece English",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/one-piece-english/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/one-piece-english/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 29,
+        "0.name": "Chapter 1201",
+        "0.url": "/read-one-piece-1201-english/"
+      }
+    },
+    {
+      "name": "pages /read-one-piece-1200-english/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/read-one-piece-1200-english/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 16,
+        "0.imageUrl": "https://i3.wp.com/mangatrend.org/wp-content/uploads/2026/11/71279311-9ca2-48c2-8cda-fa113cce6d95.webp"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

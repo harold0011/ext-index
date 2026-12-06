@@ -1,0 +1,10 @@
+{
+  "name": "Hunlight Comics",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": true,
+  "upstream": {
+    "path": "src/en/hunlightcomics",
+    "commit": "75042c1e"
+  }
+}

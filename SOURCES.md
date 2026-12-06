@@ -1,7 +1,7 @@
 # Source catalog
 
-Current inventory: **30 manga extensions**, **9 published media sources**, and **1 unpublished broken media
-experiment** (40 packages total). The tables below are the canonical human-readable inventory; the generated
+Current inventory: **40 manga extensions**, **9 published media sources**, and **1 unpublished broken media
+experiment** (50 packages total). The tables below are the canonical human-readable inventory; the generated
 `dist/index.json` and `dist/media.json` remain the publishing authority.
 
 Every extension here was ported by hand from
@@ -26,7 +26,7 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | `sdk/themes/mangathemesia` | `lib-multisrc/mangathemesia` | `92906c0382` | `en.asterscans` |
 | `sdk/themes/mmrcms` | `lib-multisrc/mmrcms` | `44249edaab` | `en.readcomicsonline` |
 
-## Manga extensions (30 published)
+## Manga extensions (40 published)
 
 | Extension | Package | Upstream path | Theme / libs | Commit | Status |
 |---|---|---|---|---|---|
@@ -55,6 +55,16 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | GakaMangas | `en.gakamangas` | `src/en/gakamangas` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; includes non-manga items in the archive (`filterNonMangaItems = false`), MangaAjax chapters |
 | S2Manga | `en.s2manga` | `src/en/s2manga` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; trims whitespace the site leaves around its image URLs |
 | Manhuanext | `en.manhuanext` | `src/en/manhuanext` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; MangaAjax chapters; setting to show/hide premium chapters (default hidden) |
+| LovesjaneScans | `en.lovesjanescans` | `src/en/lovesjanescans` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; paginated MangaAjax chapters |
+| Kissmanga.in | `en.kissmangain` | `src/en/kissmangain` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; `mangaSubString = "kissmanga"`, MangaAjax chapters, trims whitespace from image URLs |
+| KaliScan.org (unoriginal) | `en.kaliscanorg` | `src/en/kaliscanorg` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; MangaAjax chapters; adult content, nsfw flagged |
+| Hunlight Comics | `en.hunlightcomics` | `src/en/hunlightcomics` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; MangaAjax chapters |
+| Cocomic | `en.cocomic` | `src/en/cocomic` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; Asura-theme-style selectors, post id read from a base64-embedded script, MangaAjax chapters, rate limited; the site's own 404-to-cdn2 image fallback is not ported (no response-retry hook in the host contract, and the common case — `/wp-content/uploads/` — doesn't need it) |
+| Manga Trend | `en.mangatrend` | `src/en/mangatrend` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + live tests; zero overrides needed |
+| RokariComics | `en.rokaricomics` | `src/en/rokaricomics` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`, `MangaThemesiaAlt`) | `75042c1e` | ported, fixture + live tests; popular/latest scraped from the homepage's "Popular Today"/"Latest Update" sections (no pagination on popular), search via `/?s=`, excludes coin-locked chapters |
+| Violet Scans | `en.violetscans` | `src/en/violetscans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + live tests; fixed source id (upstream's `pkgName` is `en.shojoscans`, a rebrand) |
+| Eva Scans | `en.evascans` | `src/en/evascans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + live tests; paid-chapter helper with a site-specific locked-chapter selector; no locked chapters seen live to exercise the 🔒 path |
+| Scythe Scans | `en.erosscans` | `src/en/erosscans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + live tests; fixed source id, rate limited |
 | AnzManga | `es.anzmanga` | `src/es/anzmanga` | `lib-multisrc/mmrcms` (`sdk/themes/mmrcms`) | `75042c1e` | ported, fixture + full live flow verified; Google Drive chapter images are rewritten to the reliable googleusercontent host |
 | UnderTranslations | `es.undertranslations` | `src/es/undertranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |
 | Cerberus Series | `es.cerberusseries` | `src/es/cerberusseries` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified; upstream base URL includes `/wp` |

@@ -1,0 +1,110 @@
+{
+  "routes": [
+    {
+      "url": "https://kaliscan.org/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://kaliscan.org/manga/the-hole-is-open/",
+      "file": "fixtures/the_hole_is_open.html"
+    },
+    {
+      "url": "https://kaliscan.org/manga/the-hole-is-open/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://kaliscan.org/manga/the-hole-is-open/chap-59/",
+      "file": "fixtures/chap_59.html"
+    },
+    {
+      "url": "https://kaliscan.org/manga/",
+      "file": "fixtures/manga.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "JINX [UNCENSORED VERSION R19+]",
+        "mangas.0.url": "/manga/jinx-uncensored-version-r19/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "hole"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "JINX [UNCENSORED VERSION R19+]",
+        "mangas.0.url": "/manga/jinx-uncensored-version-r19/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/the-hole-is-open/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/the-hole-is-open/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "The Hole is Open Manhwa 18+",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/the-hole-is-open/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/the-hole-is-open/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 61,
+        "0.name": "chap 61",
+        "0.url": "/manga/the-hole-is-open/chap-61/"
+      }
+    },
+    {
+      "name": "pages /manga/the-hole-is-open/chap-59/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/the-hole-is-open/chap-59/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 17,
+        "0.imageUrl": "https://cdn.pornwa.club/images/2023/11/27/018ffd06b187ddbbb5.jpeg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

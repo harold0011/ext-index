@@ -1,0 +1,10 @@
+{
+  "name": "Violet Scans",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/violetscans",
+    "commit": "75042c1e"
+  }
+}

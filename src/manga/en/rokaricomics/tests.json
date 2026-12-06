@@ -1,0 +1,123 @@
+{
+  "routes": [
+    {
+      "url": "https://rokaricomics.com",
+      "file": "fixtures/rokaricomics_com.html"
+    },
+    {
+      "url": "https://rokaricomics.com/?s=camping&page=1",
+      "file": "fixtures/rokaricomics_com_camping.html"
+    },
+    {
+      "url": "https://rokaricomics.com/manga/list-mode/",
+      "file": "fixtures/list_mode.html"
+    },
+    {
+      "url": "https://rokaricomics.com/manga/peaceful-camping-life-in-another-world/",
+      "file": "fixtures/peaceful_camping_life_in_another_world.html"
+    },
+    {
+      "url": "https://rokaricomics.com/peaceful-camping-life-in-another-world-chapter-122/",
+      "file": "fixtures/peaceful_camping_life_in_another_world_c.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 10,
+        "mangas.0.title": "Peaceful Camping Life in Another World",
+        "mangas.0.url": "/manga/peaceful-camping-life-in-another-world/",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "latest 1",
+      "call": "latest",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "A Bad Example of a Perfect Curse",
+        "mangas.0.url": "/manga/a-bad-example-of-a-perfect-curse/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search camping 1",
+      "call": "search",
+      "args": [
+        1,
+        "camping"
+      ],
+      "expect": {
+        "mangas.length": 1,
+        "mangas.0.title": "Peaceful Camping Life in Another World",
+        "mangas.0.url": "/manga/peaceful-camping-life-in-another-world/",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "details /manga/peaceful-camping-life-in-another-world/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/peaceful-camping-life-in-another-world/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Peaceful Camping Life in Another World",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/peaceful-camping-life-in-another-world/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/peaceful-camping-life-in-another-world/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 64,
+        "0.name": "Chapter 122",
+        "0.url": "/peaceful-camping-life-in-another-world-chapter-122/"
+      }
+    },
+    {
+      "name": "pages /peaceful-camping-life-in-another-world-chapter-122/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/peaceful-camping-life-in-another-world-chapter-122/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 14,
+        "0.imageUrl": "https://rokaricomics.com/wp-content/uploads/manga/db7924b6777a21be5610b45e8734db6f/2c73ad393bf8469e7c4fb250e12c2082.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

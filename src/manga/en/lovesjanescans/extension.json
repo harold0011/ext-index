@@ -1,0 +1,10 @@
+{
+  "name": "Lovesjane Scans",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/lovesjanescans",
+    "commit": "75042c1e"
+  }
+}

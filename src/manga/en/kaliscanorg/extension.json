@@ -1,0 +1,10 @@
+{
+  "name": "KaliScan.org (unoriginal)",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": true,
+  "upstream": {
+    "path": "src/en/kaliscanorg",
+    "commit": "75042c1e"
+  }
+}

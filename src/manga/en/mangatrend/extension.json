@@ -1,0 +1,10 @@
+{
+  "name": "Manga Trend",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/mangatrend",
+    "commit": "75042c1e"
+  }
+}

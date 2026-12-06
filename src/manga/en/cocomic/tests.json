@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://cocomic.co/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://cocomic.co/manga/",
+      "file": "fixtures/manga.html"
+    },
+    {
+      "url": "https://cocomic.co/manga/the-cheat-batter-takes-all/",
+      "file": "fixtures/the_cheat_batter_takes_all.html"
+    },
+    {
+      "url": "https://cocomic.co/manga/the-cheat-batter-takes-all/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://cocomic.co/manga/the-cheat-batter-takes-all/chapter-105/",
+      "file": "fixtures/chapter_105.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "The Cheat Batter Takes All",
+        "mangas.0.url": "/manga/the-cheat-batter-takes-all/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "reading"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "The Cheat Batter Takes All",
+        "mangas.0.url": "/manga/the-cheat-batter-takes-all/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/the-cheat-batter-takes-all/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/the-cheat-batter-takes-all/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "The Cheat Batter Takes All",
+        "author": "Epiphany",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters https://cocomic.co/manga/the-cheat-batter-takes-all/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/the-cheat-batter-takes-all/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 105,
+        "0.name": "Chapter 105",
+        "0.url": "/manga/the-cheat-batter-takes-all/chapter-105/"
+      }
+    },
+    {
+      "name": "pages /manga/the-cheat-batter-takes-all/chapter-105/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/the-cheat-batter-takes-all/chapter-105/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 2,
+        "0.imageUrl": "https://cocomic.co/wp-content/uploads/2026/11/page_00.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

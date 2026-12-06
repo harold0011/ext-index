@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://hunlightcomics.com/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://hunlightcomics.com/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/",
+      "file": "fixtures/reincarnated_fighting_gamer_an_old_mans.html"
+    },
+    {
+      "url": "https://hunlightcomics.com/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://hunlightcomics.com/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/chapter-24/",
+      "file": "fixtures/chapter_24.html"
+    },
+    {
+      "url": "https://hunlightcomics.com/manga/",
+      "file": "fixtures/manga.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Reincarnated Fighting Gamer",
+        "mangas.0.url": "/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "reincarnated"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Reincarnated Fighting Gamer",
+        "mangas.0.url": "/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Reincarnated Fighting Gamer",
+        "author": "Yamaguchi Mikoto",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 26,
+        "0.name": "Chapter 26",
+        "0.url": "/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/chapter-26/"
+      }
+    },
+    {
+      "name": "pages /m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/chapter-24/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/m/reincarnated-fighting-gamer-an-old-mans-guide-to-conquering-another-world/chapter-24/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 24,
+        "0.imageUrl": "https://hunlightcomics.com/wp-content/uploads/WP-manga/data/manga_6a25f884ddf4c/c0a54e3450b3f9df997f58c753849a11/000.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

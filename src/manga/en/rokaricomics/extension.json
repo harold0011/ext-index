@@ -1,0 +1,10 @@
+{
+  "name": "RokariComics",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/rokaricomics",
+    "commit": "75042c1e"
+  }
+}
