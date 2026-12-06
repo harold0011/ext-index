@@ -1,0 +1,111 @@
+{
+  "routes": [
+    {
+      "url": "https://linkmanga.com/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://linkmanga.com/manga/magic-emperor/",
+      "file": "fixtures/magic_emperor.html"
+    },
+    {
+      "url": "https://linkmanga.com/manga/rise-of-the-devourer/",
+      "file": "fixtures/rise_of_the_devourer.html"
+    },
+    {
+      "url": "https://linkmanga.com/manga/rise-of-the-devourer/ch-050/",
+      "file": "fixtures/ch_050.html"
+    },
+    {
+      "url": "https://linkmanga.com/manga/",
+      "file": "fixtures/manga.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Magic Emperor",
+        "mangas.0.url": "/manga/magic-emperor/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "magic"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Magic Emperor",
+        "mangas.0.url": "/manga/magic-emperor/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/magic-emperor/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/magic-emperor/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Magic Emperor",
+        "author": "Ye Xiao",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/rise-of-the-devourer/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/rise-of-the-devourer/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 51,
+        "0.name": "chapter 50",
+        "0.url": "/manga/rise-of-the-devourer/ch-050/"
+      }
+    },
+    {
+      "name": "pages /manga/rise-of-the-devourer/ch-050/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/rise-of-the-devourer/ch-050/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 19,
+        "0.imageUrl": "https://f1link.linkmanga.com/manga/eng1/data/manga_6a955b6a930b4/ch-050/f20260324_1311d8_3751.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

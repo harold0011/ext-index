@@ -1,0 +1,89 @@
+{
+  "routes": [
+    {
+      "url": "https://www.deatte5.com/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://www.deatte5.com/manga/deatte_5_byou_de_battle/",
+      "file": "fixtures/deatte_5_byou_de_battle.html"
+    },
+    {
+      "url": "https://www.deatte5.com/manga/deatte_5_byou_de_battle-chapter-243/",
+      "file": "fixtures/deatte_5_byou_de_battle_chapter_243.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 1,
+        "mangas.0.title": "Battle in 5 Seconds After Meeting",
+        "mangas.0.url": "/manga/deatte_5_byou_de_battle/",
+        "hasNextPage": false
+      }
+    },
+    {
+      "name": "details /manga/deatte_5_byou_de_battle/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/deatte_5_byou_de_battle/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Battle in 5 Seconds After Meeting Manga",
+        "author": "HARAWATA Saizou",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/deatte_5_byou_de_battle/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/deatte_5_byou_de_battle/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 282,
+        "0.name": "Chapter 243",
+        "0.url": "deatte_5_byou_de_battle-chapter-243"
+      }
+    },
+    {
+      "name": "pages deatte_5_byou_de_battle-chapter-243",
+      "call": "pages",
+      "args": [
+        {
+          "url": "deatte_5_byou_de_battle-chapter-243",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 1,
+        "0.imageUrl": "https://img.spoilerhat.com/img/?url=https://jjk0.com/bUqKp0v.png"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Battle In 5 Seconds After Meeting",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": false,
+  "upstream": {
+    "path": "src/en/battleinfivesecondsaftermeeting",
+    "commit": "75042c1e"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "routes": [
+    {
+      "url": "https://akazascans.org/manga/?page=1&order=popular",
+      "file": "fixtures/manga_popular.html"
+    },
+    {
+      "url": "https://akazascans.org/manga/?page=1&order=update",
+      "file": "fixtures/manga_update.html"
+    },
+    {
+      "url": "https://akazascans.org/manga/?title=a&page=1&status=&type=&order=",
+      "file": "fixtures/manga_a.html"
+    },
+    {
+      "url": "https://akazascans.org/manga/fair-trade-commission/",
+      "file": "fixtures/fair_trade_commission.html"
+    },
+    {
+      "url": "https://akazascans.org/fair-trade-commission-chapter-51/",
+      "file": "fixtures/fair_trade_commission_chapter_51.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "Shadow Slave",
+        "mangas.0.url": "/manga/shadow-slave/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "latest 1",
+      "call": "latest",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "Emperor’s Domination",
+        "mangas.0.url": "/manga/emperors-domination/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search a 1",
+      "call": "search",
+      "args": [
+        1,
+        "a"
+      ],
+      "expect": {
+        "mangas.length": 20,
+        "mangas.0.title": "Apollo Savings Bank",
+        "mangas.0.url": "/manga/apollo-savings-bank/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/fair-trade-commission/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/fair-trade-commission/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Fair Trade Commission",
+        "author": "Hyunwoo Kwon Oh-Joon",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/fair-trade-commission/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/fair-trade-commission/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 15,
+        "0.name": "Chapter 51",
+        "0.url": "/fair-trade-commission-chapter-51/"
+      }
+    },
+    {
+      "name": "pages /fair-trade-commission-chapter-51/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/fair-trade-commission-chapter-51/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 9,
+        "0.imageUrl": "https://akazascans.org/wp-content/uploads/manga/86c2ca353db8f0133da4f0851b6a43a6/d2d81c1d90ffda461c2d0dbc2b87ce2b.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "routes": [
+    {
+      "url": "https://mangatop.org/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://mangatop.org/series/",
+      "file": "fixtures/series.html"
+    },
+    {
+      "url": "https://mangatop.org/series/martial-peak/",
+      "file": "fixtures/martial_peak.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/",
+      "file": "fixtures/i_became_the_wife_of_the_male_lead.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/ajax/chapters/?t=1",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/ajax/chapters/?t=2",
+      "file": "fixtures/chapters_2.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/ajax/chapters/?t=3",
+      "file": "fixtures/chapters_3.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/ajax/chapters/?t=4",
+      "file": "fixtures/chapters_4.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/ajax/chapters/?t=5",
+      "file": "fixtures/chapters_5.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/ajax/chapters/?t=6",
+      "file": "fixtures/chapters_6.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/ajax/chapters/?t=7",
+      "file": "fixtures/chapters_7.html"
+    },
+    {
+      "url": "https://mangatop.org/series/i-became-the-wife-of-the-male-lead/chapter-150/",
+      "file": "fixtures/chapter_150.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Martial Peak",
+        "mangas.0.url": "/series/martial-peak/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "martial"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Martial Peak",
+        "mangas.0.url": "/series/martial-peak/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /series/martial-peak/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/series/martial-peak/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Martial Peak",
+        "author": "Momo (II), Momo (III)",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /series/i-became-the-wife-of-the-male-lead/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/series/i-became-the-wife-of-the-male-lead/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 176,
+        "0.name": "Chapter 150",
+        "0.url": "/series/i-became-the-wife-of-the-male-lead/chapter-150/"
+      }
+    },
+    {
+      "name": "pages /series/i-became-the-wife-of-the-male-lead/chapter-150/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/series/i-became-the-wife-of-the-male-lead/chapter-150/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 35,
+        "0.imageUrl": "https://u1.manhuatop.org/manga_612e5640a8dcb/0663950b16f70e62995e956f3911bb48/0.webp"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Source catalog
 
-Current inventory: **45 manga extensions**, **9 published media sources**, and **1 unpublished broken media
-experiment** (55 packages total). The tables below are the canonical human-readable inventory; the generated
+Current inventory: **51 manga extensions**, **9 published media sources**, and **1 unpublished broken media
+experiment** (61 packages total). The tables below are the canonical human-readable inventory; the generated
 `dist/index.json` and `dist/media.json` remain the publishing authority.
 
 Every extension here was ported by hand from
@@ -26,7 +26,7 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | `sdk/themes/mangathemesia` | `lib-multisrc/mangathemesia` | `92906c0382` | `en.asterscans` |
 | `sdk/themes/mmrcms` | `lib-multisrc/mmrcms` | `44249edaab` | `en.readcomicsonline` |
 
-## Manga extensions (45 published)
+## Manga extensions (51 published)
 
 | Extension | Package | Upstream path | Theme / libs | Commit | Status |
 |---|---|---|---|---|---|
@@ -69,6 +69,12 @@ Port the changes, bump `versionCode` (`npm run bump -- <ext>`), and update the c
 | GalaxyDegenScans | `en.galaxydegenscans` | `src/en/galaxydegenscans` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; MangaAjax chapters |
 | Gourmet Scans | `en.gourmetscans` | `src/en/gourmetscans` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture for popular/search only; details/chapters/pages are behind a Cloudflare check (same caveat as `en.readcomicsonline`), live test in the app only; `mangaSubString = "project"` |
 | Manhwatop | `en.manhwatop` | `src/en/manhwatop` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, no fixtures — the site is behind a Cloudflare check from the first request; live test in the app only; does not flag non-manga items (`filterNonMangaItems = false`) |
+| MangaGG | `en.mangagg` | `src/en/mangagg` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, no fixtures — Cloudflare-gated from the first ajax call; live test in the app only; `mangaSubString = "comic"`, paginated MangaAjax |
+| Top Manhua | `en.topmanhua` | `src/en/topmanhua` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; paginated MangaAjax, rate limited, does not flag non-manga items |
+| MangaRead.org | `en.mangareadorg` | `src/en/mangareadorg` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; MangaAjax chapters |
+| LinkManga | `en.linkmanga` | `src/en/linkmanga` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; zero overrides needed (MangaPage chapters) |
+| Akaza Scans | `en.akazascans` | `src/en/akazascans` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + live tests; zero overrides needed |
+| Battle In 5 Seconds After Meeting | `en.battleinfivesecondsaftermeeting` | `src/en/battleinfivesecondsaftermeeting` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; custom chapter-list parsing and chapter url scheme; the site's own `.chapter-item .post-on` date selector matches nothing live, same as upstream, so dates come through as unknown (0), not a porting bug |
 | Frieren Online | `en.frierenonline` | `src/en/frierenonline` | `lib-multisrc/madara` (`sdk/themes/madara`) | `75042c1e` | ported, fixture + live tests; single-series site, no latest/filters; its details page redirects to `/`, so `parseDetails` now takes an optional `preserveUrl` (ported from upstream, previously dropped) to keep the manga's real url on update instead of adopting the redirect target; chapter urls get `/manga` re-prepended after the same redirect |
 | AnzManga | `es.anzmanga` | `src/es/anzmanga` | `lib-multisrc/mmrcms` (`sdk/themes/mmrcms`) | `75042c1e` | ported, fixture + full live flow verified; Google Drive chapter images are rewritten to the reliable googleusercontent host |
 | UnderTranslations | `es.undertranslations` | `src/es/undertranslations` | `lib-multisrc/mangathemesia` (`sdk/themes/mangathemesia`) | `75042c1e` | ported, fixture + full live flow verified |

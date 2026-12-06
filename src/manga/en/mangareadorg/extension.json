@@ -1,0 +1,10 @@
+{
+  "name": "MangaRead.org",
+  "lang": "en",
+  "versionCode": 1,
+  "nsfw": true,
+  "upstream": {
+    "path": "src/en/mangareadorg",
+    "commit": "75042c1e"
+  }
+}

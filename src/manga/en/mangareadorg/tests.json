@@ -1,0 +1,115 @@
+{
+  "routes": [
+    {
+      "url": "https://www.mangaread.org/wp-admin/admin-ajax.php",
+      "file": "fixtures/admin_ajax_php.html"
+    },
+    {
+      "url": "https://www.mangaread.org/manga/",
+      "file": "fixtures/manga.html"
+    },
+    {
+      "url": "https://www.mangaread.org/manga/martial-peak/",
+      "file": "fixtures/martial_peak.html"
+    },
+    {
+      "url": "https://www.mangaread.org/manga/the-player-that-cant-level-up/",
+      "file": "fixtures/the_player_that_cant_level_up.html"
+    },
+    {
+      "url": "https://www.mangaread.org/manga/the-player-that-cant-level-up/ajax/chapters/",
+      "file": "fixtures/chapters.html"
+    },
+    {
+      "url": "https://www.mangaread.org/manga/the-player-that-cant-level-up/chapter-253/",
+      "file": "fixtures/chapter_253.html"
+    }
+  ],
+  "cases": [
+    {
+      "name": "popular 1",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Martial Peak",
+        "mangas.0.url": "/manga/martial-peak/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "search posts to the same admin-ajax.php (one fixture for the archive calls)",
+      "call": "search",
+      "args": [
+        1,
+        "martial"
+      ],
+      "expect": {
+        "mangas.length": 25,
+        "mangas.0.title": "Martial Peak",
+        "mangas.0.url": "/manga/martial-peak/",
+        "hasNextPage": true
+      }
+    },
+    {
+      "name": "details /manga/martial-peak/",
+      "call": "details",
+      "args": [
+        {
+          "url": "/manga/martial-peak/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "title": "Martial Peak",
+        "author": "Momo (II)",
+        "status": 1
+      }
+    },
+    {
+      "name": "chapters /manga/the-player-that-cant-level-up/",
+      "call": "chapters",
+      "args": [
+        {
+          "url": "/manga/the-player-that-cant-level-up/",
+          "title": ""
+        }
+      ],
+      "expect": {
+        "length": 253,
+        "0.name": "Chapter 253",
+        "0.url": "/manga/the-player-that-cant-level-up/chapter-253/"
+      }
+    },
+    {
+      "name": "pages /manga/the-player-that-cant-level-up/chapter-253/",
+      "call": "pages",
+      "args": [
+        {
+          "url": "/manga/the-player-that-cant-level-up/chapter-253/",
+          "name": ""
+        }
+      ],
+      "expect": {
+        "length": 96,
+        "0.imageUrl": "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_603bd791f05a1/81c928f0b1883842108820c1aada8c99/0.jpg"
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "popular",
+      "call": "popular",
+      "args": [
+        1
+      ],
+      "expect": {
+        "mangas.length": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}
