@@ -1,10 +1,10 @@
 # Source catalog
 
-Current inventory: **51 manga extensions**, **9 published media sources**, and **1 unpublished broken media
-experiment** (61 packages total). The tables below are the canonical human-readable inventory; the generated
-`dist/index.json` and `dist/media.json` remain the publishing authority.
+Current inventory: **51 manga extensions**, **11 published media sources**, **3 novel sources**, and **1 unpublished
+broken media experiment** (66 packages total). The tables below are the canonical human-readable inventory; the
+generated `dist/index.json`, `dist/media.json` and `dist/novels.json` remain the publishing authority.
 
-Every extension here was ported by hand from
+Manga extensions here were ported by hand from
 [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source). The commit column is
 the upstream commit the port was taken from (also in each `extension.json`, and in
 `sdk/themes/<theme>/theme.json` for themes). See which ports are behind upstream with:
@@ -108,3 +108,15 @@ DonghuaStream imports them, the same way the AniKoto family shares `anikoto/sibl
 | LuciferDonghua | `en.luciferdonghua` | `src/en/luciferdonghua` | 21 | ported from yuzono/anime-extensions; first port of the AnimeStream theme (`animestream.ts`, shared with DonghuaStream); fixture and full live flow verified; Dailymotion/Rumble HLS and Ok.ru MP4 renditions; VidHide mirror not ported (packed-JS, one of four mirrors) |
 | DonghuaStream | `en.donghuastream` | `src/en/donghuastream` | 25 | ported from yuzono/anime-extensions; shares LuciferDonghua's AnimeStream base; fixture and full live flow verified; Dailymotion/Rumble HLS and Ok.ru MP4 renditions; StreamPlay mirror not ported (packed-JS, one of four mirrors) |
 | AnimeCube | `zh.animecube` | `providers/animecube.js` | 1.0.5 | ported, **broken and not published**: animecube.live was redesigned (November 2026) and its sources API is now obfuscated and token-gated; synthetic fixtures (reconstructed from what v1.0.5 parses) and compat tests only |
+
+## Novel and whole-book sources (3 published)
+
+These are clean-room LNReader-format adapters for authorized/private catalogs. They ship with
+`https://example.invalid` and do nothing until the user enters a Base URL in the source settings.
+They implement Yorin's optional `getBookFiles()` method; downloads remain native in Yorin.
+
+| Source | ID | Catalog shape | Configuration |
+|---|---|---|---|
+| Configurable Book Table | `configurableBookTable` | HTML result tables | Base URL and search-path template |
+| Configurable Book Cards | `configurableBookCards` | `z-bookcard`/custom cards | Base URL and search-path template |
+| Configurable Book Shelf | `configurableBookShelf` | `.book-card`/list cards | Base URL and search-path template |

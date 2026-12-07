@@ -1,20 +1,22 @@
 # ext-index
 
-JavaScript extensions for manga readers that run them in JavaScriptCore or another embedded JS engine. Manga
+JavaScript extensions for manga, anime and novel readers that run them in JavaScriptCore, QuickJS or another embedded JS engine. Manga
 extensions are TypeScript ports of sources from [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source),
-each built into a single JavaScript file; media (anime) sources share a small runtime, `media-prelude.js`.
+each built into a single JavaScript file; media (anime) sources share a small runtime, `media-prelude.js`, and novel
+sources use Yorin's LNReader-compatible plugin contract.
 
 Not affiliated with Tachiyomi, Mihon, TachiyomiJ2K, Keiyoushi or any app that can read this index. This repository
 hosts code only: it does not host, store or distribute any manga, anime or other content.
 
 ## What is available
 
-The repository currently contains **63 extension packages**:
+The repository currently contains **66 extension packages**:
 
 | Kind | Published | Languages | Notes |
 | --- | ---: | --- | --- |
 | Manga | **51** | English, Spanish, multilingual | Includes MangaDex (62 language sources), MangaFire (7), Kagane (18), and Comick |
 | Anime / media | **11** | Arabic, English, Spanish | Search, details, episodes and playable streams |
+| Novel / book files | **3** | Configurable | LNReader-compatible adapters for authorized table, card and bookshelf catalogs with EPUB/PDF files |
 | Unpublished experiments | **1** | Chinese | AnimeCube is retained for fixtures and compatibility work but is marked broken and excluded from `media.json` |
 
 See **[SOURCES.md](SOURCES.md)** for the complete table of every package, its language, upstream,
@@ -23,12 +25,13 @@ porting status, test coverage, and known limitations.
 ## Repository URLs
 
 Paste a URL into a compatible app's repository settings. Each list is maintained by its own project; this repository
-only builds the first two.
+builds the first three.
 
 | What | Format | URL |
 | --- | --- | --- |
 | **Manga (this repo)** | JS extension index | `https://raw.githubusercontent.com/harold0011/ext-index/repo/index.json` |
 | **Anime (this repo)** | media index | `https://raw.githubusercontent.com/harold0011/ext-index/repo/media.json` |
+| **Novels / books (this repo)** | LNReader plugin index | `https://raw.githubusercontent.com/harold0011/ext-index/repo/novels.json` |
 | Aidoku community sources | Aidoku source list (`.aix`) | `https://aidoku-community.github.io/sources/index.min.json` |
 | Keiyoushi extensions | Mihon/Tachiyomi APK repo (Android) | `https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json` |
 
@@ -65,6 +68,8 @@ src/media/<lang>/<name>/ one media extension; both kinds still publish as <lang>
   fixtures/            saved responses from the site
   tests.json           what the port should return for those fixtures
   "kind": "media"      marks media metadata; see docs/ADDING-A-MEDIA-SOURCE.md
+src/novel/<lang>/<name>/ one LNReader/Yorin novel source with novel.json and index.ts
+assets/novel-source.svg shared icon for configurable novel adapters
 test/compat/zangetsu/  unmodified Zangetsu provider scripts (MIT, (c) Spyou), run through the prelude
 scripts/               build, Node test harness, validation, scaffolding and debugging tools
 docs/                  ADDING-A-SOURCE.md (the guide) and ARCHITECTURE.md
@@ -95,6 +100,7 @@ npm test                                  # SDK tests and every extension's fixt
 npm run live -- <ext>                     # popular → details → chapters → pages on the real site
 npm run live -- <media> --probe           # media: search → detail → episode → streams, and what the player gets
 npm run test:compat                       # raw Zangetsu providers through the media prelude
+npm run build:novels                      # build LNReader plugins and novels.json
 npm run check                             # typecheck, tests, validation: what CI runs
 npm run status                            # versions, upstream commits, tests per extension
 npm run upstream                          # which ports are behind keiyoushi
@@ -105,6 +111,8 @@ standalone), writing a custom source in the standard layout, the Kotlin → SDK 
 tests, updating a port from upstream and debugging a broken one.
 **[docs/ADDING-A-MEDIA-SOURCE.md](docs/ADDING-A-MEDIA-SOURCE.md)** covers media (anime) sources and
 **[docs/MEDIA-HOST.md](docs/MEDIA-HOST.md)** the bridge the apps implement for them.
+**[docs/ADDING-A-NOVEL-SOURCE.md](docs/ADDING-A-NOVEL-SOURCE.md)** covers LNReader-compatible novel
+plugins, configurable base URLs, and Yorin's optional whole-book EPUB/PDF method.
 **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** describes the SDK layers, the host contract, the
 build and publish pipeline, themes and the Node harness (with its known differences from the app).
 

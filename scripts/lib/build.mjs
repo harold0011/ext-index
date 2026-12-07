@@ -10,6 +10,7 @@ import * as esbuild from "esbuild";
 import { distDir, findExtensions, readMeta, root } from "./extensions.mjs";
 import { generateId } from "../source-id.mjs";
 import { LoadedMedia, MEDIA_API, PRELUDE_FILE } from "./media-runner.mjs";
+import { buildNovels } from "./novels.mjs";
 
 export const isMedia = (meta) => meta?.kind === "media";
 
@@ -193,7 +194,8 @@ export async function build(only = [], { quiet = false } = {}) {
     await writeFile(path.join(distDir, "media.json"), JSON.stringify(media, null, 2) + "\n");
     // The prelude the media scripts were built and tested against; the apps bundle the same file.
     await copyFile(PRELUDE_FILE, path.join(distDir, "media-prelude.js"));
-    if (!quiet) console.log(`wrote dist/index.json with ${index.length} extension(s) and dist/media.json with ${media.length} media source(s)`);
+    const novels = await buildNovels({ quiet });
+    if (!quiet) console.log(`wrote dist/index.json with ${index.length} extension(s), dist/media.json with ${media.length} media source(s), and dist/novels.json with ${novels.length} novel source(s)`);
   }
   return Object.assign(index, { media });
 }

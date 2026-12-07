@@ -1,0 +1,59 @@
+# Adding a novel or whole-book source
+
+Novel sources use Yorin's LNReader-compatible CommonJS plugin contract. They are published through
+`novels.json`, separately from manga's `index.json` and anime's `media.json`.
+
+## Layout
+
+```text
+src/novel/<lang>/<name>/
+  novel.json
+  index.ts
+```
+
+`novel.json` provides the stable `id`, display name, full language name, semantic version and public
+site placeholder. Never change a published ID: Yorin derives library identity from it.
+
+The plugin default-exports an instance implementing `popularNovels`, `searchNovels`, `parseNovel`
+and `parseChapter`. A download-only catalog returns `chapters: []` and may implement Yorin's optional:
+
+```ts
+getBookFiles(path): Promise<Array<{
+  url: string;
+  format: "epub" | "pdf";
+  name?: string;
+  size?: number;
+  headers?: Record<string, string>;
+}>>
+```
+
+Return metadata only. Yorin validates the result and streams the file natively. Never download or
+Base64-encode an EPUB/PDF inside JavaScript.
+
+## Configurable adapters
+
+The three bundled adapters intentionally contain no live catalog domain. Install the novel repository,
+open the source settings, and enter the authorized site's origin in **Base URL**. The default search path is:
+
+```text
+/search?q={query}&page={page}
+```
+
+Change it in settings when the site uses a different route. `{query}` is URL-encoded and `{page}` is numeric.
+
+- **Configurable Book Table** parses common result tables.
+- **Configurable Book Cards** parses custom `z-bookcard` or article cards.
+- **Configurable Book Shelf** parses `.book-card`, `.book-item` and list-card layouts.
+
+All three parse common detail fields and links whose URL, text or `data-format` identifies EPUB or PDF.
+If a private site differs, add selectors to the relevant shape without committing the private URL or fixtures.
+
+## Build and test
+
+```sh
+npm run build:novels
+npm run test:unit
+```
+
+Fixture tests load the compiled CommonJS bundles with the same supported module names and replay synthetic
+table, card, detail, EPUB and PDF metadata. CI never contacts a configured site.

@@ -11,12 +11,13 @@ static signal looking fine.
 
 ## Repository invariants
 
-- Manga lives in `src/manga/<lang>/<name>/`; anime/video lives in `src/media/<lang>/<name>/`.
+- Manga lives in `src/manga/<lang>/<name>/`; anime/video lives in `src/media/<lang>/<name>/`; LNReader/Yorin novel plugins live in `src/novel/<lang>/<name>/`.
 - Published package names stay `<lang>.<name>`. Moving source files must never change package IDs, source IDs,
   script URLs, icon URLs, manifests, or hashes unless an intentional extension update requires it.
 - Existing repository URLs must remain compatible:
   - manga: `https://raw.githubusercontent.com/harold0011/ext-index/repo/index.json`
   - media: `https://raw.githubusercontent.com/harold0011/ext-index/repo/media.json`
+  - novels: `https://raw.githubusercontent.com/harold0011/ext-index/repo/novels.json`
 - Build output normalizes internal `src/manga/` and `src/media/` paths to the historical published form. Do not
   remove that normalization without proving byte-for-byte compatibility.
 - The consuming app handles browser headers, cookies, Cloudflare WebView challenges, and image requests. Do not
@@ -83,3 +84,4 @@ remain authoritative for JavaScriptCore and its native host.
 - Preserve unrelated user changes and never rewrite published history.
 - Do not commit secrets, login cookies, personal fixture data, generated dependency folders, or local configuration.
 - A successful push to `main` triggers the workflow that rebuilds the `repo` branch; do not edit that branch by hand.
+- Configurable novel adapters must default to `https://example.invalid`; private site URLs belong only in Yorin's per-plugin settings and must never be committed.
