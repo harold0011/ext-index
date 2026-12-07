@@ -25,7 +25,7 @@ async function plugin(id, searchFixture, detailFixture = "book-detail.html") {
       if (name === "@libs/storage") return { storage: { get: (key) => settings[key] } };
       if (name === "@libs/fetch") {
         return {
-          fetchText: async (url) => (String(url).includes("/search?") ? search : detail),
+          fetchText: async (url) => (/\/(?:book|md5)\/|\/ads\.php/.test(new URL(String(url)).pathname + new URL(String(url)).search) ? detail : search),
         };
       }
       throw new Error(`Unexpected module ${name}`);
@@ -79,9 +79,39 @@ test("configurableAnnaCatalog parses Anna-style cards, details and slow download
   assert.equal(files[0].format, "epub");
 });
 
+for (const id of ["configurableZLibraryCatalog", "configurableZLibraryCatalogAlt"]) {
+  test(`${id} independently parses Z-style cards, details and downloads`, async () => {
+    const source = await plugin(id, "cards-search.html", "zlibrary-detail.html");
+    assert.equal(source.pluginSettings.searchPath.value, "/s/{query}?page={page}");
+    const results = await source.searchNovels("fixture", 1);
+    assert.equal(results[0].name, "Card Book One");
+    const novel = await source.parseNovel(results[0].path);
+    assert.equal(novel.name, "Z-Style Fixture Novel");
+    assert.equal(novel.author, "Fixture Z Author");
+    const files = await source.getBookFiles(results[0].path);
+    assert.equal(files.length, 1);
+    assert.equal(files[0].url, "https://books.example.test/dl/fixture-download-id");
+    assert.equal(files[0].format, "pdf");
+  });
+}
+
+test("configurableLibgenCatalog parses Libgen-style tables, ads details and downloads", async () => {
+  const source = await plugin("configurableLibgenCatalog", "libgen-search.html", "libgen-detail.html");
+  assert.equal(source.pluginSettings.searchPath.value, "/index.php?req={query}&page={page}&res=100");
+  const results = await source.searchNovels("fixture", 1);
+  assert.equal(results[0].name, "Libgen Fixture Novel");
+  assert.equal(results[0].path, "/ads.php?md5=0123456789abcdef0123456789abcdef");
+  const novel = await source.parseNovel(results[0].path);
+  assert.equal(novel.name, "Libgen Fixture Novel");
+  assert.equal(novel.author, "Fixture Libgen Author");
+  const files = await source.getBookFiles(results[0].path);
+  assert.equal(files.length, 1);
+  assert.equal(files[0].format, "epub");
+});
+
 test("novels.json contains stable absolute install metadata", async () => {
   const manifest = await buildNovels({ quiet: true });
-  assert.equal(manifest.length, 4);
-  assert.equal(new Set(manifest.map((entry) => entry.id)).size, 4);
+  assert.equal(manifest.length, 7);
+  assert.equal(new Set(manifest.map((entry) => entry.id)).size, 7);
   assert.ok(manifest.every((entry) => entry.url.startsWith("https://") && entry.iconUrl.startsWith("https://") && entry.hasSettings));
 });

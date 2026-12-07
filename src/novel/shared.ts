@@ -3,12 +3,13 @@ const { fetchText } = require("@libs/fetch");
 const { storage } = require("@libs/storage");
 const { load } = require("cheerio");
 
-export type CatalogShape = "table" | "cards" | "bookshelf" | "anna";
+export type CatalogShape = "table" | "cards" | "bookshelf" | "anna" | "libgen" | "zlibrary";
 
 interface AdapterOptions {
   id: string;
   name: string;
   shape: CatalogShape;
+  searchPath?: string;
 }
 const PLACEHOLDER_SITE = "https://example.invalid";
 
@@ -64,7 +65,7 @@ export function createBookPlugin(options: AdapterOptions): any {
     readonly icon = "novel-source.svg";
     readonly pluginSettings = {
       baseUrl: { value: "", label: "Base URL", type: "Text" },
-      searchPath: { value: "/search?q={query}&page={page}", label: "Search path template", type: "Text" },
+      searchPath: { value: options.searchPath ?? "/search?q={query}&page={page}", label: "Search path template", type: "Text" },
     };
 
     get site(): string {
@@ -85,7 +86,21 @@ export function createBookPlugin(options: AdapterOptions): any {
     private parseList(html: string): Array<{ name: string; path: string; cover?: string }> {
       const $ = load(html);
       const out: Array<{ name: string; path: string; cover?: string }> = [];
-      if (options.shape === "table") {
+      if (options.shape === "libgen") {
+        $("#tablelibgen tr, table.c tbody tr").each((_: number, row: any) => {
+          const cells = $(row).find("td");
+          if (cells.length < 5) return;
+          const modern = cells.length >= 9 && $(row).closest("#tablelibgen").length > 0;
+          const titleCell = cells.eq(modern ? 0 : 2);
+          const titleLink = modern
+            ? titleCell.find('a[href*="series.php"], a[href*="index.php?"]').first()
+            : titleCell.find("a").first();
+          const name = cleanText(titleLink.text() || titleCell.text());
+          const downloadLink = $(row).find('a[href*="ads.php?md5="], a[href*="md5="]').last();
+          const href = downloadLink.attr("href")?.trim() || titleLink.attr("href")?.trim();
+          if (href && name) out.push({ name, path: pathOf(href) });
+        });
+      } else if (options.shape === "table") {
         $("#tablelibgen tr, table.catalog tbody tr, table.c tbody tr").each((_: number, row: any) => {
           const cells = $(row).find("td");
           if (!cells.length) return;
@@ -93,6 +108,14 @@ export function createBookPlugin(options: AdapterOptions): any {
           const href = link.attr("href")?.trim();
           const name = link.text().trim() || $(cells[0]).text().trim();
           if (href && name) out.push({ name, path: pathOf(href), cover: attr($, row, "img", "src") || undefined });
+        });
+      } else if (options.shape === "zlibrary") {
+        $("z-bookcard").each((_: number, card: any) => {
+          if ($(card).closest("[hidden], [aria-hidden=true]").length) return;
+          const href = $(card).attr("href")?.trim();
+          const name = cleanText($(card).find('[slot="title"]').first().text());
+          const cover = attr($, card, "img", "data-src") || attr($, card, "img", "src");
+          if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
         });
       } else if (options.shape === "cards") {
         $("z-bookcard, [data-book-card], article.book-card").each((_: number, card: any) => {
@@ -139,6 +162,35 @@ export function createBookPlugin(options: AdapterOptions): any {
 
     async parseNovel(novelPath: string): Promise<any> {
       const $ = load(await fetchText(absolute(this.baseUrl(), novelPath)));
+      if (options.shape === "zlibrary") {
+        const name = cleanText($('h1[itemprop="name"]').first().text());
+        const cover = $('img[src*="covers"], main img, article img').first().attr("src")?.trim();
+        return {
+          path: novelPath,
+          name: name || $("title").text().trim() || "Untitled",
+          cover: cover ? absolute(this.baseUrl(), cover) : undefined,
+          author: cleanText($(".authors a").first().text()) || undefined,
+          summary: cleanText($("#bookDescriptionBox").text()) || undefined,
+          chapters: [],
+        };
+      }
+      if (options.shape === "libgen") {
+        const root = $("table#main").first();
+        const metadata = cleanText(root.find("tr").filter((_: number, row: any) => /Title:/.test($(row).text()) && /Author/.test($(row).text())).first().text());
+        const field = (label: string): string => {
+          const labels = "Title|Series|Author\\(s\\)|Author|Publisher|Year|ISBN|Language|Size|Pages";
+          return new RegExp(`${label}:\\s*(.*?)(?=(?:${labels}):|$)`, "i").exec(metadata)?.[1]?.trim() ?? "";
+        };
+        const cover = root.find("img").first().attr("src")?.trim();
+        return {
+          path: novelPath,
+          name: field("Title") || $("title").text().trim() || "Untitled",
+          cover: cover ? absolute(this.baseUrl(), cover) : undefined,
+          author: field("Author\\(s\\)") || field("Author") || undefined,
+          summary: undefined,
+          chapters: [],
+        };
+      }
       if (options.shape === "anna") {
         const root = $("div.main-inner").first();
         const title = cleanText(root.find("div.font-semibold.text-2xl").first().clone().children("span").remove().end().text());
@@ -177,10 +229,16 @@ export function createBookPlugin(options: AdapterOptions): any {
       const $ = load(await fetchText(absolute(this.baseUrl(), novelPath)));
       const files: any[] = [];
       const annaInfo = options.shape === "anna" ? cleanText($("div.main-inner div.text-gray-800").first().clone().children("script, style").remove().end().text()) : "";
+      const zlibraryInfo = options.shape === "zlibrary" ? cleanText($(".bookProperty").filter((_: number, row: any) => $(row).find(".property_label").text().trim().toLowerCase().startsWith("file:")).find(".property_value").first().text()) : "";
       $('a[href]').each((_: number, link: any) => {
         const href = $(link).attr("href")?.trim() ?? "";
         const isAnnaDownload = options.shape === "anna" && href.includes("/slow_download/");
-        const format = fileFormat(href, `${$(link).attr("data-format") ?? ""} ${$(link).text()} ${isAnnaDownload ? annaInfo : ""}`);
+        const isZlibraryDownload = options.shape === "zlibrary" && /^\/dl\//.test(href);
+        const isLibgenDownload = options.shape === "libgen" && /get\.php\?md5=/i.test(href);
+        if (options.shape === "zlibrary" && !isZlibraryDownload) return;
+        if (options.shape === "libgen" && !isLibgenDownload) return;
+        const declared = `${$(link).attr("data-format") ?? ""} ${$(link).text()} ${isAnnaDownload ? annaInfo : ""} ${isZlibraryDownload ? zlibraryInfo : ""}`;
+        const format = fileFormat(href, declared) ?? (isLibgenDownload ? "epub" : null);
         if (!href || !format) return;
         const sizeText = $(link).attr("data-size")?.trim();
         const size = sizeText && /^\d+$/.test(sizeText) ? Number(sizeText) : undefined;

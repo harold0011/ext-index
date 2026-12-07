@@ -1,7 +1,7 @@
 # Source catalog
 
-Current inventory: **51 manga extensions**, **11 published media sources**, **4 novel sources**, and **1 unpublished
-broken media experiment** (67 packages total). The tables below are the canonical human-readable inventory; the
+Current inventory: **51 manga extensions**, **11 published media sources**, **7 novel sources**, and **1 unpublished
+broken media experiment** (70 packages total). The tables below are the canonical human-readable inventory; the
 generated `dist/index.json`, `dist/media.json` and `dist/novels.json` remain the publishing authority.
 
 Manga extensions here were ported by hand from
@@ -109,7 +109,7 @@ DonghuaStream imports them, the same way the AniKoto family shares `anikoto/sibl
 | DonghuaStream | `en.donghuastream` | `src/en/donghuastream` | 25 | ported from yuzono/anime-extensions; shares LuciferDonghua's AnimeStream base; fixture and full live flow verified; Dailymotion/Rumble HLS and Ok.ru MP4 renditions; StreamPlay mirror not ported (packed-JS, one of four mirrors) |
 | AnimeCube | `zh.animecube` | `providers/animecube.js` | 1.0.5 | ported, **broken and not published**: animecube.live was redesigned (November 2026) and its sources API is now obfuscated and token-gated; synthetic fixtures (reconstructed from what v1.0.5 parses) and compat tests only |
 
-## Novel and whole-book sources (4 published)
+## Novel and whole-book sources (7 published)
 
 These are clean-room LNReader-format adapters for authorized/private catalogs. They ship with
 `https://example.invalid` and do nothing until the user enters a Base URL in the source settings.
@@ -121,3 +121,6 @@ They implement Yorin's optional `getBookFiles()` method; downloads remain native
 | Configurable Book Cards | `configurableBookCards` | `z-bookcard`/custom cards | Base URL and search-path template |
 | Configurable Book Shelf | `configurableBookShelf` | `.book-card`/list cards | Base URL and search-path template |
 | Configurable Anna-Style Catalog | `configurableAnnaCatalog` | `/md5/` cards and `main-inner` details | Base URL and search-path template |
+| Configurable Libgen-Style Catalog | `configurableLibgenCatalog` | Result tables and `ads.php?md5=` details | Base URL and search-path template |
+| Configurable Z-Style Catalog | `configurableZLibraryCatalog` | `z-bookcard`, `/book/` details and `/dl/` files | Base URL and search-path template |
+| Configurable Z-Style Catalog 2 | `configurableZLibraryCatalogAlt` | Second independent Z-style configuration | Separate Base URL and search-path template |
