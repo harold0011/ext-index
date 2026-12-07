@@ -10,13 +10,13 @@ hosts code only: it does not host, store or distribute any manga, anime or other
 
 ## What is available
 
-The repository currently contains **66 extension packages**:
+The repository currently contains **67 extension packages**:
 
 | Kind | Published | Languages | Notes |
 | --- | ---: | --- | --- |
 | Manga | **51** | English, Spanish, multilingual | Includes MangaDex (62 language sources), MangaFire (7), Kagane (18), and Comick |
 | Anime / media | **11** | Arabic, English, Spanish | Search, details, episodes and playable streams |
-| Novel / book files | **3** | Configurable | LNReader-compatible adapters for authorized table, card and bookshelf catalogs with EPUB/PDF files |
+| Novel / book files | **4** | Configurable | LNReader-compatible adapters for authorized table, card, bookshelf and Anna-style catalogs with EPUB/PDF files |
 | Unpublished experiments | **1** | Chinese | AnimeCube is retained for fixtures and compatibility work but is marked broken and excluded from `media.json` |
 
 See **[SOURCES.md](SOURCES.md)** for the complete table of every package, its language, upstream,

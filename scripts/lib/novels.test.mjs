@@ -9,11 +9,11 @@ import { distDir, root } from "./extensions.mjs";
 
 const fixture = (name) => readFile(path.join(root, "test/fixtures/novels", name), "utf8");
 
-async function plugin(id, searchFixture) {
+async function plugin(id, searchFixture, detailFixture = "book-detail.html") {
   await buildNovels({ quiet: true });
   const code = await readFile(path.join(distDir, "novels", `${id}.js`), "utf8");
   const settings = { baseUrl: "https://books.example.test", searchPath: "/search?q={query}&page={page}" };
-  const detail = await fixture("book-detail.html");
+  const detail = await fixture(detailFixture);
   const search = await fixture(searchFixture);
   const context = {
     module: { exports: {} },
@@ -62,9 +62,26 @@ for (const [id, fixtureName, expectedName] of [
   });
 }
 
+test("configurableAnnaCatalog parses Anna-style cards, details and slow downloads", async () => {
+  const source = await plugin("configurableAnnaCatalog", "anna-search.html", "anna-detail.html");
+  const results = await source.searchNovels("fixture", 1);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].name, "Anna Theme Book One");
+  assert.equal(results[0].path, "/md5/0123456789abcdef0123456789abcdef");
+  assert.equal(results[0].cover, "https://books.example.test/covers/anna-fixture.jpg");
+  const novel = await source.parseNovel(results[0].path);
+  assert.equal(novel.name, "Anna Fixture Novel");
+  assert.equal(novel.author, "Anna Fixture Author");
+  assert.equal(novel.summary, "A synthetic description for the configurable adapter.");
+  const files = await source.getBookFiles(results[0].path);
+  assert.equal(files.length, 1);
+  assert.equal(files[0].url, "https://books.example.test/slow_download/0123456789abcdef0123456789abcdef/0");
+  assert.equal(files[0].format, "epub");
+});
+
 test("novels.json contains stable absolute install metadata", async () => {
   const manifest = await buildNovels({ quiet: true });
-  assert.equal(manifest.length, 3);
-  assert.equal(new Set(manifest.map((entry) => entry.id)).size, 3);
+  assert.equal(manifest.length, 4);
+  assert.equal(new Set(manifest.map((entry) => entry.id)).size, 4);
   assert.ok(manifest.every((entry) => entry.url.startsWith("https://") && entry.iconUrl.startsWith("https://") && entry.hasSettings));
 });

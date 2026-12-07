@@ -32,7 +32,7 @@ Base64-encode an EPUB/PDF inside JavaScript.
 
 ## Configurable adapters
 
-The three bundled adapters intentionally contain no live catalog domain. Install the novel repository,
+The four bundled adapters intentionally contain no live catalog domain. Install the novel repository,
 open the source settings, and enter the authorized site's origin in **Base URL**. The default search path is:
 
 ```text
@@ -44,8 +44,10 @@ Change it in settings when the site uses a different route. `{query}` is URL-enc
 - **Configurable Book Table** parses common result tables.
 - **Configurable Book Cards** parses custom `z-bookcard` or article cards.
 - **Configurable Book Shelf** parses `.book-card`, `.book-item` and list-card layouts.
+- **Configurable Anna-Style Catalog** parses `/md5/` result cards, `main-inner` details and
+  `/slow_download/` links whose EPUB/PDF format is declared in the book metadata.
 
-All three parse common detail fields and links whose URL, text or `data-format` identifies EPUB or PDF.
+The first three parse common detail fields and links whose URL, text or `data-format` identifies EPUB or PDF.
 If a private site differs, add selectors to the relevant shape without committing the private URL or fixtures.
 
 ## Build and test

@@ -3,7 +3,7 @@ const { fetchText } = require("@libs/fetch");
 const { storage } = require("@libs/storage");
 const { load } = require("cheerio");
 
-export type CatalogShape = "table" | "cards" | "bookshelf";
+export type CatalogShape = "table" | "cards" | "bookshelf" | "anna";
 
 interface AdapterOptions {
   id: string;
@@ -52,6 +52,10 @@ function fileFormat(url: string, declared = ""): "epub" | "pdf" | null {
   return null;
 }
 
+function cleanText(value: string): string {
+  return value.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/\s+/g, " ").trim();
+}
+
 export function createBookPlugin(options: AdapterOptions): any {
   return new (class ConfigurableBookPlugin {
     readonly id = options.id;
@@ -97,13 +101,30 @@ export function createBookPlugin(options: AdapterOptions): any {
           const cover = attr($, card, "img", "data-src") || attr($, card, "img", "src");
           if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
         });
-      } else {
+      } else if (options.shape === "bookshelf") {
         $(".book-card, .book-item, li.book").each((_: number, card: any) => {
           const href = attr($, card, 'a[href*="/md5/"], a[href*="/book/"], a.book-title', "href");
           const name = text($, card, ".book-title, h2, h3") || $(card).find("img").attr("data-title")?.trim() || "";
           const cover = attr($, card, "img", "data-src") || attr($, card, "img", "src");
           if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
         });
+      } else {
+        let cards = $("div.flex.pt-3.pb-3.border-b").toArray();
+        if (!cards.length) {
+          cards = $('a[href*="/md5/"]').map((_: number, link: any) => $(link).closest("div").get(0)).get();
+        }
+        const seen = new Set<string>();
+        for (const card of cards) {
+          const titleLink = $(card).find('a.js-vim-focus[href*="/md5/"]').first();
+          const link = titleLink.length ? titleLink : $(card).find('a[href*="/md5/"]').filter((_: number, element: any) => cleanText($(element).text()).length > 0).first();
+          const href = link.attr("href")?.trim() ?? "";
+          if (!href || seen.has(href)) continue;
+          const name = cleanText(link.text());
+          if (!name) continue;
+          seen.add(href);
+          const cover = $(card).find('a[href*="/md5/"] img').first().attr("src")?.trim();
+          out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
+        }
       }
       return out;
     }
@@ -118,6 +139,22 @@ export function createBookPlugin(options: AdapterOptions): any {
 
     async parseNovel(novelPath: string): Promise<any> {
       const $ = load(await fetchText(absolute(this.baseUrl(), novelPath)));
+      if (options.shape === "anna") {
+        const root = $("div.main-inner").first();
+        const title = cleanText(root.find("div.font-semibold.text-2xl").first().clone().children("span").remove().end().text());
+        const author = cleanText(root.find('a[href^="/search?q="].text-base').first().text());
+        const cover = root.find('div[id^="list_cover_"] img').first().attr("src")?.trim();
+        const descriptionLabel = root.find("div.js-md5-top-box-description div.text-xs.text-gray-500.uppercase").filter((_: number, element: any) => $(element).text().trim().toLowerCase() === "description").first();
+        const summary = cleanText(descriptionLabel.next().text());
+        return {
+          path: novelPath,
+          name: title || $("title").text().trim() || "Untitled",
+          cover: cover ? absolute(this.baseUrl(), cover) : undefined,
+          author: author || undefined,
+          summary: summary || undefined,
+          chapters: [],
+        };
+      }
       const root = $("main, article, .book-details, .book-info").first().length ? $("main, article, .book-details, .book-info").first() : $.root();
       const name = text($, root, "h1, .book-title, [slot=title]") || $("title").text().trim() || "Untitled";
       const cover = attr($, root, ".book-cover img, img.cover, img", "data-src") || attr($, root, ".book-cover img, img.cover, img", "src");
@@ -139,16 +176,18 @@ export function createBookPlugin(options: AdapterOptions): any {
     async getBookFiles(novelPath: string): Promise<any[]> {
       const $ = load(await fetchText(absolute(this.baseUrl(), novelPath)));
       const files: any[] = [];
+      const annaInfo = options.shape === "anna" ? cleanText($("div.main-inner div.text-gray-800").first().clone().children("script, style").remove().end().text()) : "";
       $('a[href]').each((_: number, link: any) => {
         const href = $(link).attr("href")?.trim() ?? "";
-        const format = fileFormat(href, `${$(link).attr("data-format") ?? ""} ${$(link).text()}`);
+        const isAnnaDownload = options.shape === "anna" && href.includes("/slow_download/");
+        const format = fileFormat(href, `${$(link).attr("data-format") ?? ""} ${$(link).text()} ${isAnnaDownload ? annaInfo : ""}`);
         if (!href || !format) return;
         const sizeText = $(link).attr("data-size")?.trim();
         const size = sizeText && /^\d+$/.test(sizeText) ? Number(sizeText) : undefined;
         files.push({
           url: absolute(this.baseUrl(), href),
           format,
-          name: $(link).attr("download")?.trim() || $(link).text().trim() || undefined,
+          name: $(link).attr("download")?.trim() || cleanText($(link).text()) || `${options.name} ${format.toUpperCase()}`,
           ...(size !== undefined ? { size } : {}),
           headers: { Referer: this.baseUrl() },
         });
