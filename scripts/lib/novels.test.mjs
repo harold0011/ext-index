@@ -117,13 +117,18 @@ for (const id of ["configurableZLibraryCatalog", "configurableZLibraryCatalogAlt
     assert.equal(source.pluginSettings.searchPath.value, "/s/{query}?page={page}");
     const results = await source.searchNovels("fixture", 1);
     assert.equal(results[0].name, "Card Book One");
+    assert.equal(results[0].cover, "https://books.example.test/covers/card.jpg");
     const novel = await source.parseNovel(results[0].path);
     assert.equal(novel.name, "Z-Style Fixture Novel");
     assert.equal(novel.author, "Fixture Z Author");
+    assert.equal(novel.cover, "https://books.example.test/covers/z-fixture.jpg");
     const files = await source.getBookFiles(results[0].path);
     assert.equal(files.length, 1);
     assert.equal(files[0].url, "https://books.example.test/dl/fixture-download-id");
     assert.equal(files[0].format, "pdf");
+    assert.equal(files[0].name, "Z-Style Fixture Novel.pdf");
+    assert.equal(files[0].size, 2516582);
+    assert.equal(files[0].headers.Referer, "https://books.example.test/book/card-one");
     const resolved = await source.resolveBookFile(files[0], results[0].path);
     assert.equal(resolved.url, "https://books.example.test/dl/fixture-download-id");
     assert.equal(resolved.headers.Referer, "https://books.example.test/book/card-one");

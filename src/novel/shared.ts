@@ -32,6 +32,20 @@ function attr($: any, root: any, selectors: string, name: string): string {
   return "";
 }
 
+function imageSource($: any, root: any, selectors = "img"): string {
+  const attributes = ["data-src", "data-lazy-src", "data-original", "data-cover", "src"];
+  for (const name of attributes) {
+    const value = attr($, root, selectors, name);
+    if (value && !value.startsWith("data:image/")) return value;
+  }
+  for (const name of ["cover", "data-cover", "image", "data-image"]) {
+    const value = String($(root).attr(name) ?? "").trim();
+    if (value && !value.startsWith("data:image/")) return value;
+  }
+  const style = String($(root).find(selectors).first().attr("style") ?? "");
+  return /background-image\s*:\s*url\(["']?([^"')]+)["']?\)/i.exec(style)?.[1]?.trim() ?? "";
+}
+
 function absolute(base: string, value: string): string {
   try {
     return new URL(value, `${base}/`).toString();
@@ -56,6 +70,15 @@ function fileFormat(url: string, declared = ""): "epub" | "pdf" | null {
   return null;
 }
 
+function byteSize(value: string): number | undefined {
+  const match = /(?:^|[,;\s])(\d+(?:\.\d+)?)\s*(B|KB|KIB|MB|MIB|GB|GIB)\b/i.exec(value);
+  if (!match) return undefined;
+  const amount = Number(match[1]);
+  const powers: Record<string, number> = { B: 0, KB: 1, KIB: 1, MB: 2, MIB: 2, GB: 3, GIB: 3 };
+  const size = Math.round(amount * (1024 ** powers[match[2].toUpperCase()]));
+  return Number.isSafeInteger(size) ? size : undefined;
+}
+
 function cleanText(value: string): string {
   return value.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/\s+/g, " ").trim();
 }
@@ -68,7 +91,7 @@ export function createBookPlugin(options: AdapterOptions): any {
   return new (class ConfigurableBookPlugin {
     readonly id = options.id;
     readonly name = options.name;
-    readonly version = "1.0.3";
+    readonly version = "1.0.4";
     readonly icon = "novel-source.svg";
     readonly pluginSettings = {
       baseUrl: { value: "", label: "Base URL", type: "Text" },
@@ -131,21 +154,21 @@ export function createBookPlugin(options: AdapterOptions): any {
           if ($(card).closest("[hidden], [aria-hidden=true]").length) return;
           const href = $(card).attr("href")?.trim();
           const name = cleanText($(card).find('[slot="title"]').first().text());
-          const cover = attr($, card, "img", "data-src") || attr($, card, "img", "src");
+          const cover = imageSource($, card);
           if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
         });
       } else if (options.shape === "cards") {
         $("z-bookcard, [data-book-card], article.book-card").each((_: number, card: any) => {
           const href = $(card).attr("href") || attr($, card, 'a[href*="/book/"], a[href*="/md5/"]', "href");
           const name = text($, card, '[slot="title"], .book-title, h2, h3') || $(card).attr("data-title") || "";
-          const cover = attr($, card, "img", "data-src") || attr($, card, "img", "src");
+          const cover = imageSource($, card);
           if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
         });
       } else if (options.shape === "bookshelf") {
         $(".book-card, .book-item, li.book").each((_: number, card: any) => {
           const href = attr($, card, 'a[href*="/md5/"], a[href*="/book/"], a.book-title', "href");
           const name = text($, card, ".book-title, h2, h3") || $(card).find("img").attr("data-title")?.trim() || "";
-          const cover = attr($, card, "img", "data-src") || attr($, card, "img", "src");
+          const cover = imageSource($, card);
           if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
         });
       } else {
@@ -181,7 +204,8 @@ export function createBookPlugin(options: AdapterOptions): any {
       const $ = load(await fetchText(absolute(this.baseUrl(), novelPath)));
       if (options.shape === "zlibrary") {
         const name = cleanText($('h1[itemprop="name"]').first().text());
-        const cover = $('img[src*="covers"], main img, article img').first().attr("src")?.trim();
+        const root = $("main, article").first().length ? $("main, article").first() : $.root();
+        const cover = imageSource($, root, 'img[src*="cover"], img[data-src*="cover"], img[data-lazy-src*="cover"], img[data-original*="cover"], img');
         return {
           path: novelPath,
           name: name || $("title").text().trim() || "Untitled",
@@ -243,10 +267,12 @@ export function createBookPlugin(options: AdapterOptions): any {
     }
 
     async getBookFiles(novelPath: string): Promise<any[]> {
-      const $ = load(await fetchText(absolute(this.baseUrl(), novelPath)));
+      const pageUrl = absolute(this.baseUrl(), novelPath);
+      const $ = load(await fetchText(pageUrl));
       const files: any[] = [];
       const annaInfo = options.shape === "anna" ? cleanText($("div.main-inner div.text-gray-800").first().clone().children("script, style").remove().end().text()) : "";
       const zlibraryInfo = options.shape === "zlibrary" ? cleanText($(".bookProperty").filter((_: number, row: any) => $(row).find(".property_label").text().trim().toLowerCase().startsWith("file:")).find(".property_value").first().text()) : "";
+      const pageTitle = cleanText($('h1[itemprop="name"], h1, .book-title').first().text());
       $('a[href]').each((_: number, link: any) => {
         const href = $(link).attr("href")?.trim() ?? "";
         const isAnnaDownload = options.shape === "anna" && href.includes("/slow_download/");
@@ -257,14 +283,16 @@ export function createBookPlugin(options: AdapterOptions): any {
         const declared = `${$(link).attr("data-format") ?? ""} ${$(link).text()} ${isAnnaDownload ? annaInfo : ""} ${isZlibraryDownload ? zlibraryInfo : ""}`;
         const format = fileFormat(href, declared) ?? (isLibgenDownload ? "epub" : null);
         if (!href || !format) return;
-        const sizeText = $(link).attr("data-size")?.trim();
-        const size = sizeText && /^\d+$/.test(sizeText) ? Number(sizeText) : undefined;
+        const sizeText = $(link).attr("data-size")?.trim() ?? "";
+        const size = /^\d+$/.test(sizeText) ? Number(sizeText) : byteSize(`${sizeText} ${isZlibraryDownload ? zlibraryInfo : ""}`);
+        const linkName = $(link).attr("download")?.trim() || cleanText($(link).text());
+        const genericName = /^(?:download|slow download|fast download|read)$/i.test(linkName);
         files.push({
           url: absolute(this.baseUrl(), href),
           format,
-          name: $(link).attr("download")?.trim() || cleanText($(link).text()) || `${options.name} ${format.toUpperCase()}`,
+          name: genericName && pageTitle ? `${pageTitle}.${format}` : linkName || `${pageTitle || options.name}.${format}`,
           ...(size !== undefined ? { size } : {}),
-          headers: { Referer: this.baseUrl() },
+          headers: { Referer: pageUrl },
         });
       });
       return files;
