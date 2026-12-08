@@ -1,5 +1,5 @@
 // Clean-room configurable LNReader/Yorin book-file adapter; no provider code or live catalog URL is embedded.
-const { fetchText } = require("@libs/fetch");
+const { fetchApi, fetchText } = require("@libs/fetch");
 const { storage } = require("@libs/storage");
 const { load } = require("cheerio");
 declare const setTimeout: (callback: () => void, milliseconds: number) => unknown;
@@ -68,7 +68,7 @@ export function createBookPlugin(options: AdapterOptions): any {
   return new (class ConfigurableBookPlugin {
     readonly id = options.id;
     readonly name = options.name;
-    readonly version = "1.0.1";
+    readonly version = "1.0.2";
     readonly icon = "novel-source.svg";
     readonly pluginSettings = {
       baseUrl: { value: "", label: "Base URL", type: "Text" },
@@ -296,13 +296,25 @@ export function createBookPlugin(options: AdapterOptions): any {
         return String(element.attr("href") ?? element.attr("data-url") ?? element.attr("data-href") ?? "").trim();
       };
 
-      let href = findLink(await fetchText(candidateUrl));
+      const fetchWaitingPage = async (): Promise<string> => {
+        // Waiting pages may deliberately answer 403/503 while still carrying the final link. fetchText rejects
+        // before a plugin can inspect such a body; fetchApi mirrors a browser navigation and leaves status handling
+        // to this resolver. If the body is a real check page it contains no matching link, so the thrown error is
+        // still reported as a challenge by Yorin's runtime.
+        if (typeof fetchApi === "function") {
+          const response = await fetchApi(candidateUrl, { headers: candidate.headers ?? {} });
+          return await response.text();
+        }
+        return await fetchText(candidateUrl);
+      };
+
+      let href = findLink(await fetchWaitingPage());
       if (!href) {
         const rawSeconds = Number(storage.get("waitingSeconds") ?? this.pluginSettings.waitingSeconds.value);
         const seconds = Number.isFinite(rawSeconds) ? Math.max(0, Math.min(50, rawSeconds)) : 0;
         if (seconds > 0) {
           await delay(seconds * 1000);
-          href = findLink(await fetchText(candidateUrl));
+          href = findLink(await fetchWaitingPage());
         }
       }
       if (!href) throw new Error("The waiting page did not expose a downloadable file link.");

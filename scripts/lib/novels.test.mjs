@@ -89,7 +89,10 @@ test("configurableAnnaCatalog resolves a waiting page to its final file", async 
     require(name) {
       if (name === "cheerio") return { load };
       if (name === "@libs/storage") return { storage: { get: () => undefined } };
-      if (name === "@libs/fetch") return { fetchText: async () => waitingPage };
+      if (name === "@libs/fetch") return {
+        fetchText: async () => { throw new Error("resolveBookFile must inspect non-2xx waiting pages through fetchApi"); },
+        fetchApi: async () => ({ status: 503, ok: false, text: async () => waitingPage }),
+      };
       throw new Error(`Unexpected module ${name}`);
     },
   };

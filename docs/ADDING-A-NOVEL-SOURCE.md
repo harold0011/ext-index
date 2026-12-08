@@ -35,7 +35,9 @@ When a candidate is an HTML waiting page rather than the file, the shared adapte
 for the final anchor and **Waiting-page delay in seconds** when the page only exposes it after a server-side
 wait. The resolver fetches the page again after at most 50 seconds, returns the final URL, and sets the
 waiting page as its `Referer`; Yorin still performs the actual download natively. Anna-style waiting pages
-have built-in selectors and default to a 15-second retry.
+have built-in selectors and default to a 15-second retry. Resolution uses `fetchApi` so a waiting page that
+deliberately responds with HTML and HTTP 403/503 can still expose its link; an actual browser-check page has no
+matching link and continues through Yorin's normal challenge flow.
 
 ## Configurable adapters
 
