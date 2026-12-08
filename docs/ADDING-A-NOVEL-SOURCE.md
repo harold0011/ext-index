@@ -84,5 +84,10 @@ Open `http://127.0.0.1:4178`, choose the matching adapter, and enter the Base UR
 query. The tester runs the compiled plugin and displays its search covers, parsed details and whole-book file
 metadata. It binds only to localhost and does not save the entered URL, cookies or responses.
 
+If the site returns a browser check to the Node tester, enable **Use pasted HTML**. Complete the check manually
+in a normal browser or the app, paste the resulting search page source, and run the search. Then replace the text
+with the selected book's detail page source before clicking its result. This tests parsing without attempting to
+bypass the site's check or moving browser cookies into the tester.
+
 Fixture tests load the compiled CommonJS bundles with the same supported module names and replay synthetic
 table, card, detail, EPUB and PDF metadata. CI never contacts a configured site.

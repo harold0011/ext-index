@@ -40,7 +40,7 @@ async function bodyOf(req) {
   let size = 0;
   for await (const part of req) {
     size += part.length;
-    if (size > 64 * 1024) throw new Error("Request is too large.");
+    if (size > 5 * 1024 * 1024) throw new Error("Request is too large (5 MiB maximum).");
     parts.push(part);
   }
   return JSON.parse(Buffer.concat(parts).toString("utf8") || "{}");
@@ -68,13 +68,17 @@ function requester(baseUrl) {
   return request;
 }
 
-async function loadPlugin({ adapter, baseUrl, searchPath, waitingPageSelector = "", waitingSeconds = "0" }) {
+async function loadPlugin({ adapter, baseUrl, searchPath, waitingPageSelector = "", waitingSeconds = "0", responseHtml = "" }) {
   if (!adapters.has(adapter)) throw new Error("Unknown adapter.");
   const settings = { baseUrl, searchPath, waitingPageSelector, waitingSeconds };
   const request = requester(baseUrl);
   const code = await readFile(path.join(distDir, "novels", `${adapter}.js`), "utf8");
-  const fetchApi = async (url, options = {}) => request(url, options);
+  const pastedHtml = String(responseHtml || "");
+  const fetchApi = async (url, options = {}) => pastedHtml
+    ? new Response(pastedHtml, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } })
+    : request(url, options);
   const fetchText = async (url, options = {}) => {
+    if (pastedHtml) return pastedHtml;
     const response = await request(url, options);
     const text = await response.text();
     if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${new URL(String(url), `${baseUrl}/`).pathname}`);
