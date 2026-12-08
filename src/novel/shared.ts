@@ -68,7 +68,7 @@ export function createBookPlugin(options: AdapterOptions): any {
   return new (class ConfigurableBookPlugin {
     readonly id = options.id;
     readonly name = options.name;
-    readonly version = "1.0.2";
+    readonly version = "1.0.3";
     readonly icon = "novel-source.svg";
     readonly pluginSettings = {
       baseUrl: { value: "", label: "Base URL", type: "Text" },
@@ -270,9 +270,45 @@ export function createBookPlugin(options: AdapterOptions): any {
       return files;
     }
 
-    async resolveBookFile(candidate: any, _novelPath: string): Promise<any> {
+    async resolveBookFile(candidate: any, novelPath: string): Promise<any> {
       const candidateUrl = String(candidate?.url ?? "").trim();
       if (!/^https?:\/\//i.test(candidateUrl)) throw new Error("The download candidate must be an absolute HTTP(S) URL.");
+
+      const fetchPage = async (url: string): Promise<string> => {
+        if (typeof fetchApi === "function") {
+          const response = await fetchApi(url, { headers: candidate.headers ?? {} });
+          return await response.text();
+        }
+        return await fetchText(url);
+      };
+
+      // These engines mint short-lived links on their detail page. Re-read it at the instant Download is pressed,
+      // just as their browser flow does, instead of reusing the candidate cached when the file sheet was opened.
+      if (options.shape === "zlibrary") {
+        const pageUrl = absolute(this.baseUrl(), novelPath);
+        const $ = load(await fetchPage(pageUrl));
+        let link = $('a[href^="/dl/"]').filter((_: number, element: any) => $(element).closest("template").length === 0).first();
+        if (!link.length) link = $('a[href^="/dl/"]').first();
+        const href = link.attr("href")?.trim();
+        if (!href) throw new Error("The book page did not expose a fresh download link.");
+        return {
+          ...candidate,
+          url: new URL(href, pageUrl).toString(),
+          headers: { ...(candidate.headers ?? {}), Referer: pageUrl },
+        };
+      }
+
+      if (options.shape === "libgen") {
+        const pageUrl = absolute(this.baseUrl(), novelPath);
+        const $ = load(await fetchPage(pageUrl));
+        const href = $('a[href*="get.php?md5="]').first().attr("href")?.trim();
+        if (!href) throw new Error("The book page did not expose a fresh keyed download link.");
+        return {
+          ...candidate,
+          url: new URL(href, pageUrl).toString(),
+          headers: { ...(candidate.headers ?? {}), Referer: pageUrl },
+        };
+      }
 
       const configuredSelector = String(storage.get("waitingPageSelector") ?? this.pluginSettings.waitingPageSelector.value).trim();
       const isKnownWaitingPage = candidateUrl.includes("/slow_download/");
@@ -301,11 +337,7 @@ export function createBookPlugin(options: AdapterOptions): any {
         // before a plugin can inspect such a body; fetchApi mirrors a browser navigation and leaves status handling
         // to this resolver. If the body is a real check page it contains no matching link, so the thrown error is
         // still reported as a challenge by Yorin's runtime.
-        if (typeof fetchApi === "function") {
-          const response = await fetchApi(candidateUrl, { headers: candidate.headers ?? {} });
-          return await response.text();
-        }
-        return await fetchText(candidateUrl);
+        return await fetchPage(candidateUrl);
       };
 
       let href = findLink(await fetchWaitingPage());

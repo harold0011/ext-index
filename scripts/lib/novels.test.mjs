@@ -25,8 +25,10 @@ async function plugin(id, searchFixture, detailFixture = "book-detail.html") {
       if (name === "cheerio") return { load };
       if (name === "@libs/storage") return { storage: { get: (key) => settings[key] } };
       if (name === "@libs/fetch") {
+        const responseFor = (url) => (/\/(?:book|md5)\/|\/ads\.php/.test(new URL(String(url)).pathname + new URL(String(url)).search) ? detail : search);
         return {
-          fetchText: async (url) => (/\/(?:book|md5)\/|\/ads\.php/.test(new URL(String(url)).pathname + new URL(String(url)).search) ? detail : search),
+          fetchText: async (url) => responseFor(url),
+          fetchApi: async (url) => ({ status: 200, ok: true, text: async () => responseFor(url) }),
         };
       }
       throw new Error(`Unexpected module ${name}`);
@@ -122,6 +124,9 @@ for (const id of ["configurableZLibraryCatalog", "configurableZLibraryCatalogAlt
     assert.equal(files.length, 1);
     assert.equal(files[0].url, "https://books.example.test/dl/fixture-download-id");
     assert.equal(files[0].format, "pdf");
+    const resolved = await source.resolveBookFile(files[0], results[0].path);
+    assert.equal(resolved.url, "https://books.example.test/dl/fixture-download-id");
+    assert.equal(resolved.headers.Referer, "https://books.example.test/book/card-one");
   });
 }
 
@@ -137,6 +142,9 @@ test("configurableLibgenCatalog parses Libgen-style tables, ads details and down
   const files = await source.getBookFiles(results[0].path);
   assert.equal(files.length, 1);
   assert.equal(files[0].format, "epub");
+  const resolved = await source.resolveBookFile(files[0], results[0].path);
+  assert.equal(resolved.url, "https://books.example.test/get.php?md5=0123456789abcdef0123456789abcdef&key=fixture&format=epub");
+  assert.equal(resolved.headers.Referer, "https://books.example.test/ads.php?md5=0123456789abcdef0123456789abcdef");
 });
 
 test("novels.json contains stable absolute install metadata", async () => {

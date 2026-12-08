@@ -39,6 +39,10 @@ have built-in selectors and default to a 15-second retry. Resolution uses `fetch
 deliberately responds with HTML and HTTP 403/503 can still expose its link; an actual browser-check page has no
 matching link and continues through Yorin's normal challenge flow.
 
+Z-style and Libgen-style adapters also re-fetch the book page inside `resolveBookFile()` and extract a fresh
+`/dl/` or keyed `get.php` link immediately before every native download. These addresses are intentionally not
+cached: the site may expire them between opening the file sheet and pressing Download.
+
 ## Configurable adapters
 
 The seven bundled adapters intentionally contain no live catalog domain. Install the novel repository,
