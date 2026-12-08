@@ -91,7 +91,7 @@ export function createBookPlugin(options: AdapterOptions): any {
   return new (class ConfigurableBookPlugin {
     readonly id = options.id;
     readonly name = options.name;
-    readonly version = "1.0.4";
+    readonly version = "1.0.5";
     readonly icon = "novel-source.svg";
     readonly pluginSettings = {
       baseUrl: { value: "", label: "Base URL", type: "Text" },
@@ -204,8 +204,11 @@ export function createBookPlugin(options: AdapterOptions): any {
       const $ = load(await fetchText(absolute(this.baseUrl(), novelPath)));
       if (options.shape === "zlibrary") {
         const name = cleanText($('h1[itemprop="name"]').first().text());
-        const root = $("main, article").first().length ? $("main, article").first() : $.root();
-        const cover = imageSource($, root, 'img[src*="cover"], img[data-src*="cover"], img[data-lazy-src*="cover"], img[data-original*="cover"], img');
+        const details = $(".details-book").first();
+        const cover = details.length
+          ? imageSource($, details, "img.image, .details-book-cover-container img, z-cover img")
+          : imageSource($, $.root(), 'img[src*="/covers"], img[data-src*="/covers"], img[data-lazy-src*="/covers"]')
+            || String($('meta[property="og:image"]').attr("content") ?? "").trim();
         return {
           path: novelPath,
           name: name || $("title").text().trim() || "Untitled",
