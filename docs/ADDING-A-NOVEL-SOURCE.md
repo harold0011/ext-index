@@ -74,5 +74,15 @@ npm run build:novels
 npm run test:unit
 ```
 
+For an authorized private deployment, launch the local visual tester:
+
+```sh
+npm run novel:tester
+```
+
+Open `http://127.0.0.1:4178`, choose the matching adapter, and enter the Base URL, search template and
+query. The tester runs the compiled plugin and displays its search covers, parsed details and whole-book file
+metadata. It binds only to localhost and does not save the entered URL, cookies or responses.
+
 Fixture tests load the compiled CommonJS bundles with the same supported module names and replay synthetic
 table, card, detail, EPUB and PDF metadata. CI never contacts a configured site.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yorin Novel Source Tester</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 Inter, ui-sans-serif, system-ui, sans-serif; --ink:#f4f5f7; --muted:#9aa3b2; --panel:#151922; --line:#2a3140; --accent:#8b7cff; --good:#54d49a; --bad:#ff7474; }
+    * { box-sizing:border-box } body { margin:0; color:var(--ink); background:radial-gradient(circle at 15% 0,#27214a 0,transparent 30rem),#0b0d12; min-height:100vh }
+    main { width:min(1180px,calc(100% - 32px)); margin:0 auto; padding:42px 0 80px }
+    header { margin-bottom:28px } h1 { font-size:clamp(2rem,5vw,3.7rem); line-height:1; letter-spacing:-.055em; margin:0 0 14px } header p { color:var(--muted); max-width:720px; margin:0 }
+    .panel { background:color-mix(in srgb,var(--panel) 94%,transparent); border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 18px 70px #0006 }
+    form { display:grid; grid-template-columns:1.3fr 1fr; gap:14px } label { display:grid; gap:7px; font-size:.9rem; color:var(--muted) } input,select,button { font:inherit; color:var(--ink) }
+    input,select { width:100%; background:#0e1118; border:1px solid var(--line); border-radius:10px; padding:11px 12px; outline:none } input:focus,select:focus { border-color:var(--accent); box-shadow:0 0 0 3px #8b7cff25 }
+    .wide { grid-column:1/-1 }.actions { display:flex; align-items:end; gap:10px }.actions label { flex:1 }
+    button { border:0; border-radius:10px; padding:11px 17px; background:var(--accent); font-weight:750; cursor:pointer; white-space:nowrap } button.secondary { background:#252b38 } button:disabled { opacity:.55; cursor:wait }
+    #status { min-height:26px; margin:18px 2px 0; color:var(--muted) } #status.error { color:var(--bad) }
+    .results { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin-top:18px }
+    .card { text-align:left; padding:0; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:14px; display:grid; grid-template-columns:82px 1fr; min-height:124px }
+    .card:hover { border-color:#6f65c5; transform:translateY(-1px) }.cover { width:82px; height:124px; object-fit:cover; background:#242a36 }
+    .card-copy { padding:12px; min-width:0 }.card-title { display:block; font-weight:750; white-space:normal }.path { display:block; color:var(--muted); font-size:.78rem; margin-top:8px; overflow:hidden; text-overflow:ellipsis }
+    .detail { margin-top:18px; display:grid; grid-template-columns:minmax(180px,240px) 1fr; gap:20px }.detail img { width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:12px; background:#242a36 }
+    h2 { margin:0 0 8px; letter-spacing:-.025em }.meta { color:var(--muted); margin:4px 0 }.files { margin-top:18px; display:grid; gap:9px }.file { border:1px solid var(--line); border-radius:10px; padding:11px 13px; display:flex; gap:12px; align-items:center }.badge { background:#312b58; color:#cfc9ff; border-radius:7px; padding:3px 8px; font-size:.8rem; font-weight:800 }.file code { color:var(--muted); overflow-wrap:anywhere; font-size:.78rem }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#090b10; border:1px solid var(--line); border-radius:12px; padding:14px; color:#bdc6d6; max-height:360px; overflow:auto }
+    details { margin-top:18px } summary { cursor:pointer; color:var(--muted) }
+    @media(max-width:700px){ form,.detail{grid-template-columns:1fr}.wide{grid-column:auto}.actions{align-items:stretch;flex-direction:column}.results{grid-template-columns:1fr} }
+  </style>
+</head>
+<body><main>
+  <header><h1>Novel source tester</h1><p>Run the real configurable adapter against an authorized site. Nothing is saved; closing this tab forgets the URL.</p></header>
+  <section class="panel">
+    <form id="form">
+      <label>Base URL<input id="baseUrl" type="url" placeholder="https://books.example.test" required autocomplete="off"></label>
+      <label>Adapter<select id="adapter"><option value="configurableZLibraryCatalog">Z-style</option><option value="configurableZLibraryCatalogAlt">Z-style slot 2</option><option value="configurableAnnaCatalog">Anna-style</option><option value="configurableLibgenCatalog">Libgen-style</option><option value="configurableBookCards">Generic cards</option><option value="configurableBookShelf">Generic shelf</option><option value="configurableBookTable">Generic table</option></select></label>
+      <label class="wide">Search path template<input id="searchPath" value="/s/{query}?page={page}" required></label>
+      <div class="actions wide"><label>Search query<input id="query" value="test" required></label><label>Page<input id="page" type="number" value="1" min="1"></label><button id="run">Test search</button></div>
+    </form>
+    <div id="status" role="status"></div>
+  </section>
+  <section id="results" class="results"></section>
+  <section id="details"></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), form = $("form"), status = $("status"), results = $("results"), details = $("details"), run = $("run");
+  const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const config = () => ({ baseUrl: $("baseUrl").value, adapter: $("adapter").value, searchPath: $("searchPath").value });
+  async function call(payload) { const response = await fetch("/api/test", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({...config(),...payload}) }); const data = await response.json(); if (!response.ok) throw new Error(data.error || "Test failed"); return data; }
+  function busy(text) { status.className=""; status.textContent=text; run.disabled=true } function done(text){ status.className=""; status.textContent=text; run.disabled=false } function fail(error){ status.className="error"; status.textContent=error.message; run.disabled=false }
+  form.addEventListener("submit", async event => { event.preventDefault(); results.innerHTML=""; details.innerHTML=""; busy("Fetching and parsing search results…"); try { const data=await call({action:"search",query:$("query").value,page:$("page").value}); done(`${data.count} result${data.count===1?"":"s"}. Select one to test its details and files.`); results.innerHTML=data.results.map((item,i)=>`<button class="card secondary" data-index="${i}">${item.cover?`<img class="cover" src="${escapeHtml(item.cover)}" alt="" referrerpolicy="origin">`:`<span class="cover"></span>`}<span class="card-copy"><span class="card-title">${escapeHtml(item.name)}</span><span class="path">${escapeHtml(item.path)}</span></span></button>`).join(""); [...results.querySelectorAll(".card")].forEach((button,i)=>button.onclick=()=>showDetail(data.results[i])); } catch(error){ fail(error) } });
+  async function showDetail(item){ details.innerHTML=""; busy(`Loading ${item.name}…`); try { const data=await call({action:"details",path:item.path}); const n=data.novel, cover=n.cover||item.cover; done(`Parsed details and ${data.files.length} downloadable file${data.files.length===1?"":"s"}.`); details.innerHTML=`<div class="panel detail">${cover?`<img src="${escapeHtml(cover)}" alt="${escapeHtml(n.name)} cover" referrerpolicy="origin">`:`<div></div>`}<div><h2>${escapeHtml(n.name)}</h2><p class="meta">${escapeHtml(n.author||"No author returned")}</p><p>${escapeHtml(n.summary||"No description returned")}</p><div class="files">${data.files.length?data.files.map(f=>`<div class="file"><span class="badge">${escapeHtml((f.format||"file").toUpperCase())}</span><div><strong>${escapeHtml(f.name||"Unnamed file")}</strong><div class="meta">${f.size!=null?`${escapeHtml((f.size/1048576).toFixed(2))} MiB · `:""}<code>${escapeHtml(f.url)}</code></div></div></div>`).join(""):`<p class="meta">No book files returned.</p>`}</div><details><summary>Raw adapter output</summary><pre>${escapeHtml(JSON.stringify(data,null,2))}</pre></details></div></div>`; } catch(error){ fail(error) } }
+  $("adapter").addEventListener("change",()=>{ const id=$("adapter").value; $("searchPath").value=id.includes("ZLibrary")?"/s/{query}?page={page}":id.includes("Libgen")?"/index.php?req={query}&page={page}&res=100":"/search?q={query}&page={page}" });
+</script></body></html>
