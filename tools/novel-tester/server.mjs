@@ -116,6 +116,18 @@ async function api(req, res) {
   throw new Error("Unknown action.");
 }
 
+async function imageProxy(url, res) {
+  const baseUrl = safeBaseUrl(url.searchParams.get("base"));
+  const imageUrl = new URL(String(url.searchParams.get("url") || ""));
+  if (!/^https?:$/.test(imageUrl.protocol) || imageUrl.username || imageUrl.password) throw new Error("Invalid cover URL.");
+  const response = await requester(baseUrl)(imageUrl, { headers: { Referer: `${baseUrl}/`, Accept: "image/avif,image/webp,image/*,*/*;q=0.8" } });
+  const type = response.headers.get("content-type") || "";
+  if (!response.ok || !type.toLowerCase().startsWith("image/")) throw new Error(`Cover returned ${response.status} ${type || "without an image content type"}.`);
+  const data = Buffer.from(await response.arrayBuffer());
+  res.writeHead(200, { "content-type": type, "content-length": data.length, "cache-control": "no-store" });
+  res.end(data);
+}
+
 await buildNovels({ quiet: true });
 const html = await readFile(path.join(directory, "index.html"));
 const server = createServer(async (req, res) => {
@@ -125,6 +137,7 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8", "content-length": html.length, "cache-control": "no-store" });
       return res.end(html);
     }
+    if (req.method === "GET" && url.pathname === "/api/image") return await imageProxy(url, res);
     if (req.method === "POST" && url.pathname === "/api/test") return await api(req, res);
     json(res, 404, { error: "Not found" });
   } catch (error) {
