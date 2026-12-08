@@ -30,6 +30,13 @@ getBookFiles(path): Promise<Array<{
 Return metadata only. Yorin validates the result and streams the file natively. Never download or
 Base64-encode an EPUB/PDF inside JavaScript.
 
+When a candidate is an HTML waiting page rather than the file, the shared adapters also expose
+`resolveBookFile(candidate, novelPath)`. Set **Waiting-page download link selector** to the CSS selector
+for the final anchor and **Waiting-page delay in seconds** when the page only exposes it after a server-side
+wait. The resolver fetches the page again after at most 50 seconds, returns the final URL, and sets the
+waiting page as its `Referer`; Yorin still performs the actual download natively. Anna-style waiting pages
+have built-in selectors and default to a 15-second retry.
+
 ## Configurable adapters
 
 The seven bundled adapters intentionally contain no live catalog domain. Install the novel repository,

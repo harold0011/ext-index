@@ -2,6 +2,7 @@
 const { fetchText } = require("@libs/fetch");
 const { storage } = require("@libs/storage");
 const { load } = require("cheerio");
+declare const setTimeout: (callback: () => void, milliseconds: number) => unknown;
 
 export type CatalogShape = "table" | "cards" | "bookshelf" | "anna" | "libgen" | "zlibrary";
 
@@ -10,6 +11,8 @@ interface AdapterOptions {
   name: string;
   shape: CatalogShape;
   searchPath?: string;
+  waitingPageSelector?: string;
+  waitingSeconds?: number;
 }
 const PLACEHOLDER_SITE = "https://example.invalid";
 
@@ -57,15 +60,29 @@ function cleanText(value: string): string {
   return value.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/\s+/g, " ").trim();
 }
 
+function delay(milliseconds: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
 export function createBookPlugin(options: AdapterOptions): any {
   return new (class ConfigurableBookPlugin {
     readonly id = options.id;
     readonly name = options.name;
-    readonly version = "1.0.0";
+    readonly version = "1.0.1";
     readonly icon = "novel-source.svg";
     readonly pluginSettings = {
       baseUrl: { value: "", label: "Base URL", type: "Text" },
       searchPath: { value: options.searchPath ?? "/search?q={query}&page={page}", label: "Search path template", type: "Text" },
+      waitingPageSelector: {
+        value: options.waitingPageSelector ?? "",
+        label: "Waiting-page download link selector",
+        type: "Text",
+      },
+      waitingSeconds: {
+        value: String(options.waitingSeconds ?? 0),
+        label: "Waiting-page delay in seconds",
+        type: "Text",
+      },
     };
 
     get site(): string {
@@ -251,6 +268,52 @@ export function createBookPlugin(options: AdapterOptions): any {
         });
       });
       return files;
+    }
+
+    async resolveBookFile(candidate: any, _novelPath: string): Promise<any> {
+      const candidateUrl = String(candidate?.url ?? "").trim();
+      if (!/^https?:\/\//i.test(candidateUrl)) throw new Error("The download candidate must be an absolute HTTP(S) URL.");
+
+      const configuredSelector = String(storage.get("waitingPageSelector") ?? this.pluginSettings.waitingPageSelector.value).trim();
+      const isKnownWaitingPage = candidateUrl.includes("/slow_download/");
+      if (!configuredSelector && !isKnownWaitingPage) return candidate;
+
+      const selector = configuredSelector || [
+        'p.mb-4.text-xl.font-bold a[href]',
+        'div.mb-4.text-xl.font-bold a.js-partner-download-link[href]',
+        'a.js-partner-download-link[href]',
+        'a[href*="/fast_download/"]',
+        'a[href*="/auto_download/"]',
+        'a[href$=".epub"]',
+        'a[href*=".epub?"]',
+        'a[href$=".pdf"]',
+        'a[href*=".pdf?"]',
+      ].join(", ");
+
+      const findLink = (html: string): string => {
+        const $ = load(html);
+        const element = $(selector).first();
+        return String(element.attr("href") ?? element.attr("data-url") ?? element.attr("data-href") ?? "").trim();
+      };
+
+      let href = findLink(await fetchText(candidateUrl));
+      if (!href) {
+        const rawSeconds = Number(storage.get("waitingSeconds") ?? this.pluginSettings.waitingSeconds.value);
+        const seconds = Number.isFinite(rawSeconds) ? Math.max(0, Math.min(50, rawSeconds)) : 0;
+        if (seconds > 0) {
+          await delay(seconds * 1000);
+          href = findLink(await fetchText(candidateUrl));
+        }
+      }
+      if (!href) throw new Error("The waiting page did not expose a downloadable file link.");
+
+      const url = new URL(href, candidateUrl).toString();
+      return {
+        ...candidate,
+        url,
+        format: candidate.format ?? fileFormat(url) ?? undefined,
+        headers: { ...(candidate.headers ?? {}), Referer: candidateUrl },
+      };
     }
 
     resolveUrl(path: string): string {

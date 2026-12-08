@@ -20,6 +20,7 @@ async function plugin(id, searchFixture, detailFixture = "book-detail.html") {
     exports: {},
     URL,
     encodeURIComponent,
+    setTimeout,
     require(name) {
       if (name === "cheerio") return { load };
       if (name === "@libs/storage") return { storage: { get: (key) => settings[key] } };
@@ -77,6 +78,32 @@ test("configurableAnnaCatalog parses Anna-style cards, details and slow download
   assert.equal(files.length, 1);
   assert.equal(files[0].url, "https://books.example.test/slow_download/0123456789abcdef0123456789abcdef/0");
   assert.equal(files[0].format, "epub");
+});
+
+test("configurableAnnaCatalog resolves a waiting page to its final file", async () => {
+  await buildNovels({ quiet: true });
+  const code = await readFile(path.join(distDir, "novels", "configurableAnnaCatalog.js"), "utf8");
+  const waitingPage = await fixture("waiting-page.html");
+  const context = {
+    module: { exports: {} }, exports: {}, URL, encodeURIComponent, setTimeout,
+    require(name) {
+      if (name === "cheerio") return { load };
+      if (name === "@libs/storage") return { storage: { get: () => undefined } };
+      if (name === "@libs/fetch") return { fetchText: async () => waitingPage };
+      throw new Error(`Unexpected module ${name}`);
+    },
+  };
+  context.exports = context.module.exports;
+  vm.createContext(context);
+  vm.runInContext(code, context);
+  const source = context.module.exports.default;
+  const resolved = await source.resolveBookFile({
+    url: "https://books.example.test/slow_download/fixture/0/0",
+    format: "epub",
+    name: "Fixture EPUB",
+  }, "/md5/fixture");
+  assert.equal(resolved.url, "https://books.example.test/files/resolved-fixture.epub");
+  assert.equal(resolved.headers.Referer, "https://books.example.test/slow_download/fixture/0/0");
 });
 
 for (const id of ["configurableZLibraryCatalog", "configurableZLibraryCatalogAlt"]) {
