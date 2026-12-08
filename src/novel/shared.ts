@@ -79,6 +79,18 @@ function byteSize(value: string): number | undefined {
   return Number.isSafeInteger(size) ? size : undefined;
 }
 
+function zDownloadLink($: any): any {
+  const primary = $('a.dlButton[href^="/dl/"], .book-details-button a[href^="/dl/"]').filter((_: number, element: any) => {
+    const link = $(element);
+    return link.closest("template").length === 0 && link.attr("hidden") === undefined && link.attr("aria-hidden") !== "true";
+  }).first();
+  if (primary.length) return primary;
+  return $('a[href^="/dl/"]').filter((_: number, element: any) => {
+    const link = $(element);
+    return link.closest("template").length === 0 && link.attr("hidden") === undefined && link.attr("aria-hidden") !== "true";
+  }).first();
+}
+
 function cleanText(value: string): string {
   return value.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/\s+/g, " ").trim();
 }
@@ -91,7 +103,7 @@ export function createBookPlugin(options: AdapterOptions): any {
   return new (class ConfigurableBookPlugin {
     readonly id = options.id;
     readonly name = options.name;
-    readonly version = "1.0.5";
+    readonly version = "1.0.6";
     readonly icon = "novel-source.svg";
     readonly pluginSettings = {
       baseUrl: { value: "", label: "Base URL", type: "Text" },
@@ -276,7 +288,8 @@ export function createBookPlugin(options: AdapterOptions): any {
       const annaInfo = options.shape === "anna" ? cleanText($("div.main-inner div.text-gray-800").first().clone().children("script, style").remove().end().text()) : "";
       const zlibraryInfo = options.shape === "zlibrary" ? cleanText($(".bookProperty").filter((_: number, row: any) => $(row).find(".property_label").text().trim().toLowerCase().startsWith("file:")).find(".property_value").first().text()) : "";
       const pageTitle = cleanText($('h1[itemprop="name"], h1, .book-title').first().text());
-      $('a[href]').each((_: number, link: any) => {
+      const candidateLinks = options.shape === "zlibrary" ? zDownloadLink($).toArray() : $('a[href]').toArray();
+      $(candidateLinks).each((_: number, link: any) => {
         const href = $(link).attr("href")?.trim() ?? "";
         const isAnnaDownload = options.shape === "anna" && href.includes("/slow_download/");
         const isZlibraryDownload = options.shape === "zlibrary" && /^\/dl\//.test(href);
@@ -289,7 +302,9 @@ export function createBookPlugin(options: AdapterOptions): any {
         const sizeText = $(link).attr("data-size")?.trim() ?? "";
         const size = /^\d+$/.test(sizeText) ? Number(sizeText) : byteSize(`${sizeText} ${isZlibraryDownload ? zlibraryInfo : ""}`);
         const linkName = $(link).attr("download")?.trim() || cleanText($(link).text());
-        const genericName = /^(?:download|slow download|fast download|read)$/i.test(linkName);
+        const genericName = /^(?:download|slow download|fast download|read)$/i.test(linkName)
+          || $(link).hasClass("dlButton")
+          || new RegExp(`^${format}(?:\\s*[,|•-])`, "i").test(linkName);
         files.push({
           url: absolute(this.baseUrl(), href),
           format,
@@ -318,8 +333,7 @@ export function createBookPlugin(options: AdapterOptions): any {
       if (options.shape === "zlibrary") {
         const pageUrl = absolute(this.baseUrl(), novelPath);
         const $ = load(await fetchPage(pageUrl));
-        let link = $('a[href^="/dl/"]').filter((_: number, element: any) => $(element).closest("template").length === 0).first();
-        if (!link.length) link = $('a[href^="/dl/"]').first();
+        const link = zDownloadLink($);
         const href = link.attr("href")?.trim();
         if (!href) throw new Error("The book page did not expose a fresh download link.");
         return {

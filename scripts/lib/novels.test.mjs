@@ -125,8 +125,8 @@ for (const id of ["configurableZLibraryCatalog", "configurableZLibraryCatalogAlt
     const files = await source.getBookFiles(results[0].path);
     assert.equal(files.length, 1);
     assert.equal(files[0].url, "https://books.example.test/dl/fixture-download-id");
-    assert.equal(files[0].format, "pdf");
-    assert.equal(files[0].name, "Z-Style Fixture Novel.pdf");
+    assert.equal(files[0].format, "epub");
+    assert.equal(files[0].name, "Z-Style Fixture Novel.epub");
     assert.equal(files[0].size, 2516582);
     assert.equal(files[0].headers.Referer, "https://books.example.test/book/card-one");
     const resolved = await source.resolveBookFile(files[0], results[0].path);
