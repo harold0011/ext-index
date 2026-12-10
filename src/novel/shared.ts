@@ -4,7 +4,7 @@ const { storage } = require("@libs/storage");
 const { load } = require("cheerio");
 declare const setTimeout: (callback: () => void, milliseconds: number) => unknown;
 
-export type CatalogShape = "table" | "cards" | "bookshelf" | "anna" | "libgen" | "zlibrary";
+export type CatalogShape = "anna" | "libgen" | "zlibrary";
 
 interface AdapterOptions {
   id: string;
@@ -15,14 +15,6 @@ interface AdapterOptions {
   waitingSeconds?: number;
 }
 const PLACEHOLDER_SITE = "https://example.invalid";
-
-function text($: any, root: any, selectors: string): string {
-  for (const selector of selectors.split(",")) {
-    const value = $(root).find(selector.trim()).first().text().trim();
-    if (value) return value;
-  }
-  return "";
-}
 
 function attr($: any, root: any, selectors: string, name: string): string {
   for (const selector of selectors.split(",")) {
@@ -103,7 +95,7 @@ export function createBookPlugin(options: AdapterOptions): any {
   return new (class ConfigurableBookPlugin {
     readonly id = options.id;
     readonly name = options.name;
-    readonly version = "1.0.6";
+    readonly version = "1.0.7";
     readonly icon = "novel-source.svg";
     readonly pluginSettings = {
       baseUrl: { value: "", label: "Base URL", type: "Text" },
@@ -152,34 +144,11 @@ export function createBookPlugin(options: AdapterOptions): any {
           const href = downloadLink.attr("href")?.trim() || titleLink.attr("href")?.trim();
           if (href && name) out.push({ name, path: pathOf(href) });
         });
-      } else if (options.shape === "table") {
-        $("#tablelibgen tr, table.catalog tbody tr, table.c tbody tr").each((_: number, row: any) => {
-          const cells = $(row).find("td");
-          if (!cells.length) return;
-          const link = $(row).find('a[href*="md5="], a[href*="/book/"], a.book-title, td a').first();
-          const href = link.attr("href")?.trim();
-          const name = link.text().trim() || $(cells[0]).text().trim();
-          if (href && name) out.push({ name, path: pathOf(href), cover: attr($, row, "img", "src") || undefined });
-        });
       } else if (options.shape === "zlibrary") {
         $("z-bookcard").each((_: number, card: any) => {
           if ($(card).closest("[hidden], [aria-hidden=true]").length) return;
           const href = $(card).attr("href")?.trim();
           const name = cleanText($(card).find('[slot="title"]').first().text());
-          const cover = imageSource($, card);
-          if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
-        });
-      } else if (options.shape === "cards") {
-        $("z-bookcard, [data-book-card], article.book-card").each((_: number, card: any) => {
-          const href = $(card).attr("href") || attr($, card, 'a[href*="/book/"], a[href*="/md5/"]', "href");
-          const name = text($, card, '[slot="title"], .book-title, h2, h3') || $(card).attr("data-title") || "";
-          const cover = imageSource($, card);
-          if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
-        });
-      } else if (options.shape === "bookshelf") {
-        $(".book-card, .book-item, li.book").each((_: number, card: any) => {
-          const href = attr($, card, 'a[href*="/md5/"], a[href*="/book/"], a.book-title', "href");
-          const name = text($, card, ".book-title, h2, h3") || $(card).find("img").attr("data-title")?.trim() || "";
           const cover = imageSource($, card);
           if (href && name) out.push({ name, path: pathOf(href), cover: cover ? absolute(this.baseUrl(), cover) : undefined });
         });
@@ -247,32 +216,18 @@ export function createBookPlugin(options: AdapterOptions): any {
           chapters: [],
         };
       }
-      if (options.shape === "anna") {
-        const root = $("div.main-inner").first();
-        const title = cleanText(root.find("div.font-semibold.text-2xl").first().clone().children("span").remove().end().text());
-        const author = cleanText(root.find('a[href^="/search?q="].text-base').first().text());
-        const cover = root.find('div[id^="list_cover_"] img').first().attr("src")?.trim();
-        const descriptionLabel = root.find("div.js-md5-top-box-description div.text-xs.text-gray-500.uppercase").filter((_: number, element: any) => $(element).text().trim().toLowerCase() === "description").first();
-        const summary = cleanText(descriptionLabel.next().text());
-        return {
-          path: novelPath,
-          name: title || $("title").text().trim() || "Untitled",
-          cover: cover ? absolute(this.baseUrl(), cover) : undefined,
-          author: author || undefined,
-          summary: summary || undefined,
-          chapters: [],
-        };
-      }
-      const root = $("main, article, .book-details, .book-info").first().length ? $("main, article, .book-details, .book-info").first() : $.root();
-      const name = text($, root, "h1, .book-title, [slot=title]") || $("title").text().trim() || "Untitled";
-      const cover = attr($, root, ".book-cover img, img.cover, img", "data-src") || attr($, root, ".book-cover img, img.cover, img", "src");
+      const root = $("div.main-inner").first();
+      const title = cleanText(root.find("div.font-semibold.text-2xl").first().clone().children("span").remove().end().text());
+      const author = cleanText(root.find('a[href^="/search?q="].text-base').first().text());
+      const cover = root.find('div[id^="list_cover_"] img').first().attr("src")?.trim();
+      const descriptionLabel = root.find("div.js-md5-top-box-description div.text-xs.text-gray-500.uppercase").filter((_: number, element: any) => $(element).text().trim().toLowerCase() === "description").first();
+      const summary = cleanText(descriptionLabel.next().text());
       return {
         path: novelPath,
-        name,
+        name: title || $("title").text().trim() || "Untitled",
         cover: cover ? absolute(this.baseUrl(), cover) : undefined,
-        author: text($, root, ".author, [rel=author], [slot=author]") || undefined,
-        summary: text($, root, ".description, .summary, [itemprop=description]") || undefined,
-        genres: $(root).find(".genres a, a[rel=tag]").map((_: number, element: any) => $(element).text().trim()).get().filter(Boolean).join(", ") || undefined,
+        author: author || undefined,
+        summary: summary || undefined,
         chapters: [],
       };
     }

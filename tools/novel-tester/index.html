@@ -32,7 +32,7 @@
   <section class="panel">
     <form id="form">
       <label>Base URL<input id="baseUrl" type="url" placeholder="https://books.example.test" required autocomplete="off"></label>
-      <label>Adapter<select id="adapter"><option value="configurableZLibraryCatalog">Z-style</option><option value="configurableZLibraryCatalogAlt">Z-style slot 2</option><option value="configurableAnnaCatalog">Anna-style</option><option value="configurableLibgenCatalog">Libgen-style</option><option value="configurableBookCards">Generic cards</option><option value="configurableBookShelf">Generic shelf</option><option value="configurableBookTable">Generic table</option></select></label>
+      <label>Adapter<select id="adapter"><option value="configurableZLibraryCatalog">Z-style</option><option value="configurableAnnaCatalog">Anna-style</option><option value="configurableLibgenCatalog">Libgen-style</option></select></label>
       <label class="wide">Search path template<input id="searchPath" value="/s/{query}?page={page}" required></label>
       <label class="paste-toggle wide"><input id="pasteMode" type="checkbox">Use pasted HTML instead of contacting the site</label>
       <label class="wide" id="htmlLabel" hidden>Current page HTML<textarea id="responseHtml" placeholder="Paste the search-results HTML, press Test search, then replace it with a selected book’s detail HTML before clicking that result."></textarea><span class="hint">This does not bypass the check. Open the page normally, complete it yourself, then copy the resulting page source here. The HTML remains only in this tab/request.</span></label>

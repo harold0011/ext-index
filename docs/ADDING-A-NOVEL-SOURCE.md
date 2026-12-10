@@ -45,7 +45,7 @@ cached: the site may expire them between opening the file sheet and pressing Dow
 
 ## Configurable adapters
 
-The seven bundled adapters intentionally contain no live catalog domain. Install the novel repository,
+The three bundled adapters intentionally contain no live catalog domain. Install the novel repository,
 open the source settings, and enter the authorized site's origin in **Base URL**. The default search path is:
 
 ```text
@@ -54,18 +54,24 @@ open the source settings, and enter the authorized site's origin in **Base URL**
 
 Change it in settings when the site uses a different route. `{query}` is URL-encoded and `{page}` is numeric.
 
-- **Configurable Book Table** parses common result tables.
-- **Configurable Book Cards** parses custom `z-bookcard` or article cards.
-- **Configurable Book Shelf** parses `.book-card`, `.book-item` and list-card layouts.
 - **Configurable Anna-Style Catalog** parses `/md5/` result cards, `main-inner` details and
   `/slow_download/` links whose EPUB/PDF format is declared in the book metadata.
 - **Configurable Libgen-Style Catalog** parses result tables, `ads.php?md5=` details and `get.php` files.
 - **Configurable Z-Style Catalog** parses `z-bookcard` results, `/book/` details and `/dl/` files.
-- **Configurable Z-Style Catalog 2** is a second independent Z-style slot for a different Base URL or
-  search template.
-
-The first three parse common detail fields and links whose URL, text or `data-format` identifies EPUB or PDF.
 If a private site differs, add selectors to the relevant shape without committing the private URL or fixtures.
+
+### Changing a published name or default URL
+
+Each source's display name appears in two files and must stay identical:
+
+- `src/novel/en/configurableanna/novel.json` and its sibling `index.ts`
+- `src/novel/en/configurablezlibrary/novel.json` and its sibling `index.ts`
+- `src/novel/en/configurablelibgen/novel.json` and its sibling `index.ts`
+
+Change `name`, but do not change the published `id`. The repository/declared site is the `site` value in that
+source's `novel.json`. The runtime fallback used when the Base URL setting is empty is `PLACEHOLDER_SITE` in
+`src/novel/shared.ts`; it intentionally remains `https://example.invalid`. A private URL should normally stay in
+Yorin's per-source Base URL setting rather than being committed.
 
 ## Build and test
 

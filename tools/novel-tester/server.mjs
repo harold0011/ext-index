@@ -11,8 +11,7 @@ const directory = path.dirname(fileURLToPath(import.meta.url));
 const host = "127.0.0.1";
 const port = Number(process.env.YORIN_NOVEL_TESTER_PORT || 4178);
 const adapters = new Set([
-  "configurableAnnaCatalog", "configurableBookCards", "configurableBookShelf", "configurableBookTable",
-  "configurableLibgenCatalog", "configurableZLibraryCatalog", "configurableZLibraryCatalogAlt",
+  "configurableAnnaCatalog", "configurableLibgenCatalog", "configurableZLibraryCatalog",
 ]);
 
 function safeBaseUrl(value) {
