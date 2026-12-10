@@ -1,0 +1,32 @@
+[
+  {
+    "id": "configurableAnnaCatalog",
+    "name": "Anna",
+    "site": "https://annas-archive.gl",
+    "lang": "English",
+    "version": "1.0.8",
+    "url": "https://raw.githubusercontent.com/harold0011/ext-index/repo/novels/configurableAnnaCatalog.js",
+    "iconUrl": "https://raw.githubusercontent.com/harold0011/ext-index/repo/novels/icons/configurableAnnaCatalog.svg",
+    "hasSettings": true
+  },
+  {
+    "id": "configurableLibgenCatalog",
+    "name": "Libgen-style",
+    "site": "https://libgen.gl",
+    "lang": "English",
+    "version": "1.0.8",
+    "url": "https://raw.githubusercontent.com/harold0011/ext-index/repo/novels/configurableLibgenCatalog.js",
+    "iconUrl": "https://raw.githubusercontent.com/harold0011/ext-index/repo/novels/icons/configurableLibgenCatalog.svg",
+    "hasSettings": true
+  },
+  {
+    "id": "configurableZLibraryCatalog",
+    "name": "Z-style",
+    "site": "https://z-lib.gd",
+    "lang": "English",
+    "version": "1.0.8",
+    "url": "https://raw.githubusercontent.com/harold0011/ext-index/repo/novels/configurableZLibraryCatalog.js",
+    "iconUrl": "https://raw.githubusercontent.com/harold0011/ext-index/repo/novels/icons/configurableZLibraryCatalog.svg",
+    "hasSettings": true
+  }
+]
