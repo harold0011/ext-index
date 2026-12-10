@@ -43,6 +43,8 @@ export async function buildNovels({ quiet = false } = {}) {
   const manifest = [];
   for (const source of await discover()) {
     const file = `${source.meta.id}.js`;
+    const icon = `${source.meta.id}.svg`;
+    await copyFile(path.join(source.dir, "icon.svg"), path.join(iconDir, icon));
     await esbuild.build({
       entryPoints: [path.join(source.dir, "index.ts")],
       outfile: path.join(outDir, file),
@@ -63,7 +65,7 @@ export async function buildNovels({ quiet = false } = {}) {
       lang: source.meta.lang,
       version: source.meta.version,
       url: `${rawRoot}/novels/${file}`,
-      iconUrl: `${rawRoot}/novels/icons/novel-source.svg`,
+      iconUrl: `${rawRoot}/novels/icons/${icon}`,
       hasSettings: true,
     });
     if (!quiet) console.log(`built novel ${source.meta.id} v${source.meta.version}`);

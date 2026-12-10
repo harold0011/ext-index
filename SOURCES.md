@@ -117,6 +117,6 @@ They implement Yorin's optional `getBookFiles()` method; downloads remain native
 
 | Source | ID | Catalog shape | Configuration |
 |---|---|---|---|
-| Configurable Anna-Style Catalog | `configurableAnnaCatalog` | `/md5/` cards and `main-inner` details | Base URL and search-path template |
-| Configurable Libgen-Style Catalog | `configurableLibgenCatalog` | Result tables and `ads.php?md5=` details | Base URL and search-path template |
-| Configurable Z-Style Catalog | `configurableZLibraryCatalog` | `z-bookcard`, `/book/` details and `/dl/` files | Base URL and search-path template |
+| Anna | `configurableAnnaCatalog` | `/md5/` cards and `main-inner` details | Base URL and search-path template |
+| Libgen-style | `configurableLibgenCatalog` | Result tables and `ads.php?md5=` details | Base URL and search-path template |
+| Z-style | `configurableZLibraryCatalog` | `z-bookcard`, `/book/` details and `/dl/` files | Base URL and search-path template |

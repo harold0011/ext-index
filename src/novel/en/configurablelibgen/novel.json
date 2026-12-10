@@ -1,7 +1,7 @@
 {
   "id": "configurableLibgenCatalog",
-  "name": "Configurable Libgen-Style Catalog",
+  "name": "Libgen-style",
   "lang": "English",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "site": "https://example.invalid"
 }

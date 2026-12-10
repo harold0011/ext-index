@@ -69,7 +69,8 @@ src/media/<lang>/<name>/ one media extension; both kinds still publish as <lang>
   tests.json           what the port should return for those fixtures
   "kind": "media"      marks media metadata; see docs/ADDING-A-MEDIA-SOURCE.md
 src/novel/<lang>/<name>/ one LNReader/Yorin novel source with novel.json and index.ts
-assets/novel-source.svg shared icon for configurable novel adapters
+src/novel/<lang>/<name>/icon.svg per-source novel repository icon
+assets/novel-source.svg fallback icon for configurable novel adapters
 test/compat/zangetsu/  unmodified Zangetsu provider scripts (MIT, (c) Spyou), run through the prelude
 scripts/               build, Node test harness, validation, scaffolding and debugging tools
 docs/                  ADDING-A-SOURCE.md (the guide) and ARCHITECTURE.md

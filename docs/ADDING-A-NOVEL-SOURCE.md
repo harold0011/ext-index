@@ -54,10 +54,10 @@ open the source settings, and enter the authorized site's origin in **Base URL**
 
 Change it in settings when the site uses a different route. `{query}` is URL-encoded and `{page}` is numeric.
 
-- **Configurable Anna-Style Catalog** parses `/md5/` result cards, `main-inner` details and
+- **Anna** parses `/md5/` result cards, `main-inner` details and
   `/slow_download/` links whose EPUB/PDF format is declared in the book metadata.
-- **Configurable Libgen-Style Catalog** parses result tables, `ads.php?md5=` details and `get.php` files.
-- **Configurable Z-Style Catalog** parses `z-bookcard` results, `/book/` details and `/dl/` files.
+- **Libgen-style** parses result tables, `ads.php?md5=` details and `get.php` files.
+- **Z-style** parses `z-bookcard` results, `/book/` details and `/dl/` files.
 If a private site differs, add selectors to the relevant shape without committing the private URL or fixtures.
 
 ### Changing a published name or default URL

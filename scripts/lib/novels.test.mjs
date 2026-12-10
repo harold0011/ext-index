@@ -129,5 +129,7 @@ test("novels.json contains stable absolute install metadata", async () => {
   const manifest = await buildNovels({ quiet: true });
   assert.equal(manifest.length, 3);
   assert.equal(new Set(manifest.map((entry) => entry.id)).size, 3);
+  assert.equal(new Set(manifest.map((entry) => entry.iconUrl)).size, 3);
+  assert.deepEqual(manifest.map((entry) => entry.name).sort(), ["Anna", "Libgen-style", "Z-style"]);
   assert.ok(manifest.every((entry) => entry.url.startsWith("https://") && entry.iconUrl.startsWith("https://") && entry.hasSettings));
 });

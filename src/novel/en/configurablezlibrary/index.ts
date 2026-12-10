@@ -3,7 +3,7 @@ import { createBookPlugin } from "../../shared.js";
 
 export default createBookPlugin({
   id: "configurableZLibraryCatalog",
-  name: "Configurable Z-Style Catalog",
+  name: "Z-style",
   shape: "zlibrary",
   searchPath: "/s/{query}?page={page}",
 });

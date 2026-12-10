@@ -3,7 +3,7 @@ import { createBookPlugin } from "../../shared.js";
 
 export default createBookPlugin({
   id: "configurableAnnaCatalog",
-  name: "Configurable Anna-Style Catalog",
+  name: "Anna",
   shape: "anna",
   waitingSeconds: 15,
 });
